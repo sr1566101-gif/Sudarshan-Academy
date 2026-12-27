@@ -35,12 +35,10 @@
     }
     .brand-title { font-size: 16px; font-weight: 700; line-height: 1.15; }
     .brand-sub { font-size: 11px; color: var(--muted); }
-
     .xp-pill {
       background: rgba(245, 158, 11, 0.14);
       border: 1px solid rgba(245, 158, 11, 0.4);
-      color: #fbbf24;
-      padding: 6px 12px; border-radius: 999px;
+      color: #fbbf24; padding: 6px 12px; border-radius: 999px;
       font-size: 12px; font-weight: 700;
     }
 
@@ -49,243 +47,143 @@
     .panel.active { display: block; }
 
     /* HOME */
-    .label-caps {
-      font-size: 12px; font-weight: 700; letter-spacing: 0.6px;
-      color: #cbd5e1; margin-bottom: 12px; text-transform: uppercase;
-    }
+    .label-caps { font-size: 12px; font-weight: 700; letter-spacing: 0.6px; color: #cbd5e1; margin-bottom: 12px; text-transform: uppercase; }
     .pill-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 18px; }
     .pill-card {
-      border-radius: 16px; padding: 16px 14px;
-      display: flex; align-items: center; gap: 10px;
-      color: #fff; font-weight: 700; font-size: 15px;
-      cursor: pointer; border: none; text-align: left;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+      border-radius: 16px; padding: 16px 14px; display: flex; align-items: center; gap: 10px;
+      color: #fff; font-weight: 700; font-size: 15px; cursor: pointer; border: none; text-align: left;
     }
-    .pill-card:active { transform: scale(0.98); }
-    .pill-icon {
-      width: 34px; height: 34px; border-radius: 10px;
-      background: rgba(255,255,255,0.22);
-      display: grid; place-items: center; font-size: 17px; flex-shrink: 0;
-    }
+    .pill-icon { width: 34px; height: 34px; border-radius: 10px; background: rgba(255,255,255,0.22); display: grid; place-items: center; font-size: 17px; }
     .p-history { background: linear-gradient(135deg, #5b46e8, #4338ca); }
     .p-geo { background: linear-gradient(135deg, #059669, #047857); }
     .p-polity { background: linear-gradient(135deg, #ea580c, #c2410c); }
     .p-hindi { background: linear-gradient(135deg, #e11d48, #be123c); }
     .p-eng { background: linear-gradient(135deg, #0284c7, #0369a1); }
     .p-hs { background: linear-gradient(135deg, #f59e0b, #d97706); }
-
-    .home-note {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 16px; padding: 14px; color: var(--muted); font-size: 13px;
-    }
+    .home-note { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 14px; color: var(--muted); font-size: 13px; }
 
     /* STUDY */
     .continue-card {
-      background: linear-gradient(135deg, #1b2236, #111827);
-      border: 1px solid rgba(255,255,255,0.12);
-      border-radius: 18px; padding: 14px;
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      margin-bottom: 16px;
+      background: linear-gradient(135deg, #1b2236, #111827); border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 18px; padding: 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 16px;
     }
     .continue-left { display: flex; align-items: center; gap: 12px; }
-    .continue-btn {
-      background: #f97316; color: #fff; border: none;
-      padding: 9px 14px; border-radius: 999px; font-weight: 700; font-size: 12px; cursor: pointer;
-    }
-
+    .continue-btn { background: #f97316; color: #fff; border: none; padding: 9px 14px; border-radius: 999px; font-weight: 700; font-size: 12px; cursor: pointer; }
     .section-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
     .section-head h2 { font-size: 17px; font-weight: 700; }
     .section-head span { font-size: 12px; color: #38bdf8; font-weight: 600; }
-
     .glow-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 14px; }
     .glow-card { border-radius: 18px; padding: 14px; cursor: pointer; border: 1px solid rgba(255,255,255,0.12); }
     .glow-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px; }
-    .glow-icon {
-      width: 42px; height: 42px; border-radius: 12px;
-      background: rgba(0,0,0,0.28); display: grid; place-items: center; font-size: 20px;
-    }
-    .ch-pill {
-      font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
-      border: 1px solid currentColor; background: rgba(0,0,0,0.25);
-    }
+    .glow-icon { width: 42px; height: 42px; border-radius: 12px; background: rgba(0,0,0,0.28); display: grid; place-items: center; font-size: 20px; }
+    .ch-pill { font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px; border: 1px solid currentColor; background: rgba(0,0,0,0.25); }
     .glow-card h3 { font-size: 17px; margin-bottom: 3px; }
     .glow-meta { font-size: 12px; color: #cbd5e1; margin-bottom: 12px; }
     .glow-foot { display: flex; justify-content: space-between; font-size: 12px; color: #cbd5e1; margin-bottom: 7px; }
-    .bar { height: 5px; background: rgba(255,255,255,0.14); border-radius: 999px; overflow: hidden; }
+    .bar { height: 6px; background: rgba(255,255,255,0.12); border-radius: 999px; overflow: hidden; }
     .bar > div { height: 100%; border-radius: 999px; transition: width 0.25s ease; }
 
     .g-history { background: linear-gradient(145deg, #2b1e12, #14110f); border-color: rgba(245,158,11,0.35); }
     .g-history .ch-pill { color: #fbbf24; }
     .g-history .bar > div { background: #f59e0b; }
-
     .g-geo { background: linear-gradient(145deg, #0b2d26, #0b1618); border-color: rgba(16,185,129,0.35); }
     .g-geo .ch-pill { color: #34d399; }
     .g-geo .bar > div { background: #10b981; }
-
     .g-polity { background: linear-gradient(145deg, #1a1c46, #101226); border-color: rgba(129,140,248,0.35); }
     .g-polity .ch-pill { color: #a5b4fc; }
     .g-polity .bar > div { background: #6366f1; }
-
     .g-hindi { background: linear-gradient(145deg, #361423, #190e17); border-color: rgba(244,63,94,0.35); }
     .g-hindi .ch-pill { color: #fb7185; }
     .g-hindi .bar > div { background: #f43f5e; }
-
     .g-eng { background: linear-gradient(145deg, #0c2b3b, #0d1522); border-color: rgba(56,189,248,0.35); }
     .g-eng .ch-pill { color: #38bdf8; }
     .g-eng .bar > div { background: #0ea5e9; }
-
     .g-hs { background: linear-gradient(145deg, #2c1843, #140e22); border-color: rgba(192,132,252,0.35); }
     .g-hs .ch-pill { color: #c084fc; }
     .g-hs .bar > div { background: #a855f7; }
 
     .mini-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
-    .mini-card {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 16px; padding: 14px; cursor: pointer;
-    }
+    .mini-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 14px; cursor: pointer; }
+    .tagline-banner { background: rgba(15, 23, 42, 0.85); border: 1px dashed rgba(148, 163, 184, 0.35); border-radius: 16px; padding: 16px 14px; text-align: center; color: #cbd5e1; font-size: 13px; }
 
-    .tagline-banner {
-      background: rgba(15, 23, 42, 0.85);
-      border: 1px dashed rgba(148, 163, 184, 0.35);
-      border-radius: 16px; padding: 16px 14px;
-      text-align: center; color: #cbd5e1; font-size: 13px; margin-bottom: 12px;
-    }
-
-    /* CHAPTERS LIST */
-    .back-btn {
-      display: inline-flex; align-items: center; gap: 6px;
-      background: rgba(255,255,255,0.08); color: #f8fafc;
-      border: 1px solid rgba(255,255,255,0.14);
-      padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 600;
-      cursor: pointer; margin-bottom: 14px;
-    }
+    /* CHAPTERS */
+    .back-btn { display: inline-flex; align-items: center; gap: 6px; background: rgba(255,255,255,0.08); color: #f8fafc; border: 1px solid rgba(255,255,255,0.14); padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 600; cursor: pointer; margin-bottom: 14px; }
     .page-title { font-size: 21px; font-weight: 800; margin-bottom: 12px; }
-    .chapter-card {
-      background: var(--surface-2); border: 1px solid var(--border);
-      border-radius: 16px; padding: 14px; margin-bottom: 12px; cursor: pointer;
-    }
-    .chapter-name {
-      font-size: 16px; font-weight: 700; color: #fff;
-      display: flex; justify-content: space-between; align-items: center;
-      margin-bottom: 12px;
-    }
+    .chapter-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 16px; padding: 14px; margin-bottom: 12px; cursor: pointer; }
+    .chapter-name { font-size: 16px; font-weight: 700; color: #fff; display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
     .chapter-name small { font-size: 11px; color: #38bdf8; font-weight: 700; }
     .ch-actions { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
-    .act-btn {
-      border: none; border-radius: 999px; padding: 8px 4px;
-      font-size: 11px; font-weight: 700; color: #fff; cursor: pointer;
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-    }
+    .act-btn { border: none; border-radius: 999px; padding: 8px 4px; font-size: 11px; font-weight: 700; color: #fff; cursor: pointer; }
     .act-quiz { background: linear-gradient(135deg, #6366f1, #4f46e5); }
     .act-notes { background: linear-gradient(135deg, #10b981, #059669); }
     .act-dl { background: rgba(14, 165, 233, 0.2); border: 1px solid rgba(56, 189, 248, 0.35); color: #7dd3fc; }
     .act-mind { background: rgba(139, 92, 246, 0.18); border: 1px solid rgba(196, 181, 253, 0.3); color: #ddd6fe; }
 
-    /* OBJECTIVE TEST SCREEN (Screenshot style) */
-    .test-top {
-      display: flex; justify-content: space-between; align-items: center; gap: 10px;
-      margin-bottom: 12px;
-    }
-    .timer-pill {
-      background: #131c31; border: 1px solid #273554;
-      color: #e2e8f0; padding: 8px 14px; border-radius: 999px;
-      font-size: 13px; font-weight: 700;
-    }
-    .submit-btn {
-      background: #5b46e8; color: #fff; border: none;
-      padding: 9px 18px; border-radius: 12px; font-size: 13px; font-weight: 700; cursor: pointer;
-    }
+    /* TEST SCREEN */
+    .test-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
+    .timer-pill { background: #131c31; border: 1px solid #273554; color: #e2e8f0; padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 700; }
+    .submit-btn { background: #5b46e8; color: #fff; border: none; padding: 9px 18px; border-radius: 12px; font-size: 13px; font-weight: 700; cursor: pointer; }
     .test-sub { font-size: 14px; color: #60a5fa; font-weight: 700; margin-bottom: 12px; }
-
-    .q-palette {
-      display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 14px;
-    }
-    .q-num {
-      min-width: 38px; height: 34px; border-radius: 10px;
-      background: #111a2e; border: 1px solid #263452; color: #cbd5e1;
-      font-size: 13px; font-weight: 700; cursor: pointer; flex-shrink: 0;
-    }
+    .q-palette { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 14px; }
+    .q-num { min-width: 38px; height: 34px; border-radius: 10px; background: #111a2e; border: 1px solid #263452; color: #cbd5e1; font-size: 13px; font-weight: 700; cursor: pointer; flex-shrink: 0; }
     .q-num.active { border: 2px solid #ef4444; color: #fff; background: #1e1629; }
     .q-num.answered { background: rgba(99, 102, 241, 0.25); border-color: #818cf8; color: #fff; }
-
     .q-meta-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; align-items: center; }
-    .meta-chip {
-      background: #141e36; border: 1px solid #263556; color: #93c5fd;
-      padding: 5px 11px; border-radius: 999px; font-size: 12px; font-weight: 700;
-    }
-    .meta-vvi {
-      background: rgba(245, 158, 11, 0.14); border: 1px solid rgba(245, 158, 11, 0.45);
-      color: #fbbf24; padding: 5px 11px; border-radius: 999px; font-size: 12px; font-weight: 700;
-    }
-
+    .meta-chip { background: #141e36; border: 1px solid #263556; color: #93c5fd; padding: 5px 11px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+    .meta-vvi { background: rgba(245, 158, 11, 0.14); border: 1px solid rgba(245, 158, 11, 0.45); color: #fbbf24; padding: 5px 11px; border-radius: 999px; font-size: 12px; font-weight: 700; }
     .q-text { font-size: 18px; font-weight: 700; line-height: 1.45; margin-bottom: 12px; color: #fff; }
-    .review-row {
-      display: inline-flex; align-items: center; gap: 8px;
-      font-size: 13px; color: #cbd5e1; margin-bottom: 14px; cursor: pointer;
-    }
-
-    .opt-card {
-      background: #0d1527; border: 1px solid #22304d; border-radius: 14px;
-      padding: 14px; margin-bottom: 10px;
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      cursor: pointer; transition: border-color 0.15s ease, background 0.15s ease;
-    }
+    .review-row { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: #cbd5e1; margin-bottom: 14px; cursor: pointer; }
+    .opt-card { background: #0d1527; border: 1px solid #22304d; border-radius: 14px; padding: 14px; margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; }
     .opt-card.selected { border-color: #6366f1; background: rgba(99, 102, 241, 0.16); }
     .opt-left { display: flex; align-items: center; gap: 12px; font-size: 15px; font-weight: 600; }
-    .opt-idx { color: #94a3b8; font-weight: 700; }
-    .radio-dot {
-      width: 20px; height: 20px; border-radius: 999px;
-      border: 2px solid #475569; position: relative; flex-shrink: 0;
-    }
+    .radio-dot { width: 20px; height: 20px; border-radius: 999px; border: 2px solid #475569; position: relative; flex-shrink: 0; }
     .opt-card.selected .radio-dot { border-color: #818cf8; }
-    .opt-card.selected .radio-dot::after {
-      content: ""; position: absolute; inset: 4px; border-radius: 999px; background: #818cf8;
-    }
-
+    .opt-card.selected .radio-dot::after { content: ""; position: absolute; inset: 4px; border-radius: 999px; background: #818cf8; }
     .nav-test-row { display: grid; grid-template-columns: 1fr 1.4fr; gap: 12px; margin-top: 14px; }
-    .btn-prev {
-      background: #172036; color: #94a3b8; border: 1px solid #283554;
-      padding: 13px; border-radius: 14px; font-weight: 700; font-size: 14px; cursor: pointer;
-    }
-    .btn-save-next {
-      background: linear-gradient(135deg, #6366f1, #4f46e5); color: #fff; border: none;
-      padding: 13px; border-radius: 14px; font-weight: 700; font-size: 14px; cursor: pointer;
-    }
+    .btn-prev { background: #172036; color: #94a3b8; border: 1px solid #283554; padding: 13px; border-radius: 14px; font-weight: 700; font-size: 14px; cursor: pointer; }
+    .btn-save-next { background: linear-gradient(135deg, #6366f1, #4f46e5); color: #fff; border: none; padding: 13px; border-radius: 14px; font-weight: 700; font-size: 14px; cursor: pointer; }
 
-    .card-box {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 16px; padding: 14px; margin-bottom: 12px;
-    }
-    .empty {
-      background: var(--surface); border: 1px dashed var(--border);
-      border-radius: 16px; padding: 24px 14px; text-align: center; color: var(--muted); font-size: 13px;
-    }
-    .btn-amber {
-      background: var(--amber); color: #111827; border: none;
-      padding: 10px 14px; border-radius: 10px; font-weight: 700; font-size: 13px; cursor: pointer;
-    }
+    /* CONFIRM SUBMIT MODAL */
+    .modal-backdrop { display: none; position: fixed; inset: 0; z-index: 60; background: rgba(2, 6, 23, 0.82); backdrop-filter: blur(5px); align-items: center; justify-content: center; padding: 16px; }
+    .modal-backdrop.open { display: flex; }
+    .confirm-box { width: 100%; max-width: 400px; background: #0f172a; border: 1px solid rgba(245, 158, 11, 0.35); border-radius: 22px; padding: 22px 18px; text-align: center; }
+    .confirm-icon { width: 54px; height: 54px; margin: 0 auto 12px; border-radius: 999px; background: rgba(245,158,11,0.14); border: 1px solid rgba(245,158,11,0.45); display: grid; place-items: center; font-size: 24px; }
+    .confirm-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 16px 0; }
+    .stat-pill { background: #0b1222; border-radius: 14px; padding: 10px; font-size: 13px; font-weight: 700; }
+    .stat-pill.ok { border: 1px solid rgba(16,185,129,0.5); color: #34d399; }
+    .stat-pill.skip { border: 1px solid rgba(245,158,11,0.45); color: #fbbf24; }
+    .confirm-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .btn-back { background: #1e293b; color: #f8fafc; border: none; padding: 12px; border-radius: 14px; font-weight: 700; cursor: pointer; }
+    .btn-yes { background: linear-gradient(135deg, #f59e0b, #ea580c); color: #111827; border: none; padding: 12px; border-radius: 14px; font-weight: 800; cursor: pointer; }
+
+    /* RESULT REPORT SCREEN */
+    .res-top-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0; }
+    .btn-outline { background: #111a2e; border: 1px solid #283554; color: #fff; padding: 11px; border-radius: 12px; font-weight: 700; cursor: pointer; }
+    .btn-violet { background: #5b46e8; border: none; color: #fff; padding: 11px; border-radius: 12px; font-weight: 700; cursor: pointer; }
+    .seg-tabs { display: grid; grid-template-columns: repeat(3, 1fr); background: #0d1527; border: 1px solid var(--border); border-radius: 14px; padding: 4px; margin-bottom: 14px; }
+    .seg-btn { background: none; border: none; color: var(--muted); padding: 9px; border-radius: 10px; font-weight: 700; font-size: 13px; cursor: pointer; }
+    .seg-btn.active { background: #5b46e8; color: #fff; }
+    .xp-banner { background: linear-gradient(135deg, #282314, #141827); border: 1px solid rgba(245,158,11,0.45); border-radius: 16px; padding: 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
+    .legend-badge { background: rgba(245,158,11,0.18); border: 1px solid rgba(245,158,11,0.5); color: #fbbf24; padding: 5px 10px; border-radius: 999px; font-size: 11px; font-weight: 800; white-space: nowrap; }
+    .sr-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+    .sr-card { background: #0d1527; border: 1px solid #243352; border-radius: 16px; padding: 16px; text-align: center; }
+    .sr-val { font-size: 28px; font-weight: 900; margin-top: 4px; }
+    .metric-card { background: #0d1527; border: 1px solid var(--border); border-radius: 16px; padding: 14px; margin-bottom: 14px; }
+    .m-row { margin-bottom: 12px; }
+    .m-head { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; margin-bottom: 6px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 9px 6px; border-bottom: 1px solid #1e293b; text-align: left; }
+    th { color: var(--muted); font-size: 12px; }
+
+    .card-box { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 14px; margin-bottom: 12px; }
+    .empty { background: var(--surface); border: 1px dashed var(--border); border-radius: 16px; padding: 24px 14px; text-align: center; color: var(--muted); font-size: 13px; }
+    .btn-amber { background: var(--amber); color: #111827; border: none; padding: 10px 14px; border-radius: 10px; font-weight: 700; font-size: 13px; cursor: pointer; }
 
     /* Bottom Nav */
-    .bottom-nav {
-      position: fixed; bottom: 0; left: 0; right: 0; z-index: 30;
-      background: #0b1222; border-top: 1px solid var(--border);
-      display: grid; grid-template-columns: repeat(5, 1fr);
-      align-items: center; padding: 8px 4px;
-    }
-    .nav-btn {
-      background: none; border: none; color: var(--muted);
-      display: flex; flex-direction: column; align-items: center; gap: 3px;
-      font-size: 10px; font-weight: 600; cursor: pointer;
-    }
+    .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; z-index: 30; background: #0b1222; border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(5, 1fr); align-items: center; padding: 8px 4px; }
+    .nav-btn { background: none; border: none; color: var(--muted); display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 10px; font-weight: 600; cursor: pointer; }
     .nav-btn.active { color: #38bdf8; }
-    .power-btn {
-      width: 54px; height: 54px; margin: -24px auto 0;
-      border-radius: 999px; border: 3px solid #0b1222;
-      background: radial-gradient(circle at 30% 30%, #fbbf24, #ea580c);
-      color: #fff; font-weight: 800; font-size: 10px;
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      box-shadow: 0 0 22px rgba(249, 115, 22, 0.55); cursor: pointer;
-    }
+    .power-btn { width: 54px; height: 54px; margin: -24px auto 0; border-radius: 999px; border: 3px solid #0b1222; background: radial-gradient(circle at 30% 30%, #fbbf24, #ea580c); color: #fff; font-weight: 800; font-size: 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; box-shadow: 0 0 22px rgba(249, 115, 22, 0.55); cursor: pointer; }
   </style>
 </head>
 <body>
@@ -313,9 +211,7 @@
         <button class="pill-card p-eng" onclick="switchTab('study')"><span class="pill-icon">📝</span><span>English</span></button>
         <button class="pill-card p-hs" onclick="switchTab('study')"><span class="pill-icon">🏠</span><span>Home Science</span></button>
       </div>
-      <div class="home-note">
-        Sabhi progress abhi <strong>0%</strong> se shuru hai. <strong>History</strong> par click karke chapter chunein aur objective test dein.
-      </div>
+      <div class="home-note">Sabhi progress abhi <strong>0%</strong> se shuru hai. History chapter test submit karke Score, Rank aur Leaderboard dekhein.</div>
     </section>
 
     <!-- STUDY -->
@@ -330,24 +226,9 @@
         </div>
         <button class="continue-btn" onclick="openHistoryChapters()">Jari Rakhein →</button>
       </div>
-
       <div class="section-head"><h2>📚 सभी विषय चुनें</h2><span>Notes • Quiz • VVI</span></div>
       <div class="glow-grid" id="glowGrid"></div>
-
-      <div class="mini-row">
-        <div class="mini-card" onclick="openHistoryChapters()">
-          <div style="font-weight:700;font-size:14px;">🏛️ History Chapters</div>
-          <div style="font-size:11px;color:var(--muted);">Objective test kholein</div>
-        </div>
-        <div class="mini-card" onclick="openObjectiveTest('Political Science', 'संविधान का निर्माण')">
-          <div style="font-weight:700;font-size:14px;">⚡ Polity Objective</div>
-          <div style="font-size:11px;color:var(--muted);">Test start karein</div>
-        </div>
-      </div>
-
-      <div class="tagline-banner">
-        सिर्फ़ पढ़ना नहीं — क्विज़ खेलकर खुद को टेस्ट करो, दिमाग़ 3 गुना तेज़ याद रखता है। 🧠
-      </div>
+      <div class="tagline-banner">सिर्फ़ पढ़ना नहीं — क्विज़ खेलकर खुद को टेस्ट करो, दिमाग़ 3 गुना तेज़ याद रखता है। 🧠</div>
     </section>
 
     <!-- HISTORY CHAPTERS -->
@@ -357,38 +238,43 @@
       <div id="historyChapterList"></div>
     </section>
 
-    <!-- OBJECTIVE TEST SCREEN -->
+    <!-- OBJECTIVE TEST -->
     <section id="tab-test" class="panel">
       <div class="test-top">
         <div class="timer-pill">🕒 <span id="timerText">49:45</span></div>
-        <button class="submit-btn" onclick="submitTest()">Submit Test</button>
+        <button class="submit-btn" onclick="openConfirmSubmit()">Submit Test</button>
       </div>
       <div class="test-sub" id="testSubTitle">History • ईंटें, मनके तथा अस्थियाँ</div>
-
       <div class="q-palette" id="qPalette"></div>
-
       <div class="q-meta-row">
         <span class="meta-chip" id="qIndexChip">1</span>
         <span class="meta-chip">Marks: +1 0</span>
         <span class="meta-chip">Type: Single</span>
         <span class="meta-vvi">★ NCERT VVI</span>
       </div>
-
       <div class="q-text" id="qText"></div>
-
-      <label class="review-row">
-        <input type="checkbox" id="reviewCheck" onchange="toggleReview()" />
-        <span>Mark for Review</span>
-      </label>
-
+      <label class="review-row"><input type="checkbox" id="reviewCheck" onchange="toggleReview()" /><span>Mark for Review</span></label>
       <div id="optionsList"></div>
-
       <div class="nav-test-row">
         <button class="btn-prev" onclick="prevQuestion()">Previous</button>
         <button class="btn-save-next" onclick="saveAndNext()">Save & Next</button>
       </div>
+    </section>
 
-      <div class="card-box" id="resultBox" style="display:none;margin-top:14px;"></div>
+    <!-- RESULT REPORT -->
+    <section id="tab-result" class="panel">
+      <div class="page-title" id="resTitle">ईंटें, मनके तथा अस्थियाँ (History)</div>
+      <div style="font-size:12px;color:var(--muted);" id="resMeta"></div>
+      <div class="res-top-btns">
+        <button class="btn-outline" onclick="openHistoryChapters()">← Chapters</button>
+        <button class="btn-violet" onclick="openObjectiveTest(lastReport.subject, lastReport.chapter)">↻ Reattempt</button>
+      </div>
+      <div class="seg-tabs">
+        <button class="seg-btn active" id="seg-summary" onclick="switchReportTab('summary')">Summary</button>
+        <button class="seg-btn" id="seg-leaderboard" onclick="switchReportTab('leaderboard')">Leaderboard</button>
+        <button class="seg-btn" id="seg-solutions" onclick="switchReportTab('solutions')">Solutions</button>
+      </div>
+      <div id="reportBody"></div>
     </section>
 
     <!-- DOWNLOADS -->
@@ -411,6 +297,23 @@
     </section>
   </main>
 
+  <!-- CONFIRM SUBMIT POPUP -->
+  <div class="modal-backdrop" id="confirmModal">
+    <div class="confirm-box">
+      <div class="confirm-icon">📝</div>
+      <h3 style="font-size:20px;margin-bottom:6px;">टेस्ट Submit करें?</h3>
+      <p style="font-size:13px;color:var(--muted);" id="confirmMsg"></p>
+      <div class="confirm-stats">
+        <div class="stat-pill ok">हल किए गए<br/><span id="solvedCount">✓ 0</span></div>
+        <div class="stat-pill skip">छूटे हुए<br/><span id="skippedCount">⏳ 0</span></div>
+      </div>
+      <div class="confirm-actions">
+        <button class="btn-back" onclick="closeConfirmSubmit()">वापस जाएँ</button>
+        <button class="btn-yes" onclick="finalizeSubmitTest()">हाँ, Submit करें</button>
+      </div>
+    </div>
+  </div>
+
   <nav class="bottom-nav">
     <button class="nav-btn active" data-tab="home" onclick="switchTab('home')">🏠<span>Home</span></button>
     <button class="nav-btn" data-tab="study" onclick="switchTab('study')">📚<span>Study</span></button>
@@ -430,53 +333,25 @@
     ];
 
     const historyChapters = [
-      "ईंटें, मनके तथा अस्थियाँ",
-      "राजा, किसान और नगर",
-      "बंधुत्व, जाति तथा वर्ग",
-      "विचारक, विश्वास और इमारतें",
-      "यात्रियों के नज़रिए",
-      "भक्ति–सूफी परंपराएँ",
-      "एक साम्राज्य की राजधानी: विजयनगर",
-      "किसान, जमींदार और राज्य",
-      "शासक और विभिन्न इतिवृत्त",
-      "उपनिवेशवाद और देहात",
-      "विद्रोही और राज",
-      "औपनिवेशिक शहर",
-      "महात्मा गाँधी और राष्ट्रीय आंदोलन",
-      "विभाजन को समझना",
-      "संविधान का निर्माण"
+      "ईंटें, मनके तथा अस्थियाँ", "राजा, किसान और नगर", "बंधुत्व, जाति तथा वर्ग",
+      "विचारक, विश्वास और इमारतें", "यात्रियों के नज़रिए", "भक्ति–सूफी परंपराएँ",
+      "एक साम्राज्य की राजधानी: विजयनगर", "किसान, जमींदार और राज्य", "शासक और विभिन्न इतिवृत्त",
+      "उपनिवेशवाद और देहात", "विद्रोही और राज", "औपनिवेशिक शहर",
+      "महात्मा गाँधी और राष्ट्रीय आंदोलन", "विभाजन को समझना", "संविधान का निर्माण"
     ];
 
-    const sampleQuestions = [
-      {
-        q: "सेलखड़ी (Steatite) मुख्यतः किन क्षेत्रों से प्राप्त की जाती थी?",
-        opts: ["असम व बंगाल", "दक्षिण राजस्थान व उत्तरी गुजरात", "केरल", "हिमाचल"],
-        ans: 1
-      },
-      {
-        q: "हड़प्पा सभ्यता का सबसे प्रसिद्ध पुरास्थल कौन-सा है?",
-        opts: ["लोथल", "कालीबंगा", "मोहनजोदड़ो", "धोलावीरा"],
-        ans: 2
-      },
-      {
-        q: "सिंधु घाटी सभ्यता में 'विशाल स्नानागार' कहाँ मिला है?",
-        opts: ["हड़प्पा", "मोहनजोदड़ो", "राखीगढ़ी", "बनवाली"],
-        ans: 1
-      },
-      {
-        q: "भारतीय पुरातत्व सर्वेक्षण के पहले डायरेक्टर जनरल कौन थे?",
-        opts: ["दयाराम साहनी", "अलेक्जेंडर कनिंघम", "जॉन मार्शल", "आर.ई.एम. व्हीलर"],
-        ans: 1
-      },
-      {
-        q: "लोथल किस राज्य में स्थित है?",
-        opts: ["राजस्थान", "गुजरात", "हरियाणा", "पंजाब"],
-        ans: 1
-      }
+    const questions = [
+      { q: "सेलखड़ी (Steatite) मुख्यतः किन क्षेत्रों से प्राप्त की जाती थी?", opts: ["असम व बंगाल", "दक्षिण राजस्थान व उत्तरी गुजरात", "केरल", "हिमाचल"], ans: 1 },
+      { q: "हड़प्पा सभ्यता का सबसे प्रसिद्ध पुरास्थल कौन-सा है?", opts: ["लोथल", "कालीबंगा", "मोहनजोदड़ो", "धोलावीरा"], ans: 2 },
+      { q: "सिंधु घाटी सभ्यता में 'विशाल स्नानागार' कहाँ मिला है?", opts: ["हड़प्पा", "मोहनजोदड़ो", "राखीगढ़ी", "बनवाली"], ans: 1 },
+      { q: "भारतीय पुरातत्व सर्वेक्षण के पहले डायरेक्टर जनरल कौन थे?", opts: ["दयाराम साहनी", "अलेक्जेंडर कनिंघम", "जॉन मार्शल", "आर.ई.एम. व्हीलर"], ans: 1 },
+      { q: "लोथल किस राज्य में स्थित है?", opts: ["राजस्थान", "गुजरात", "हरियाणा", "पंजाब"], ans: 1 }
     ];
 
-    const KEY = "sudarshan_academy_v5";
+    const KEY = "sudarshan_academy_v6";
     let state = JSON.parse(localStorage.getItem(KEY)) || { xp: 0, records: [] };
+    let lastReport = null;
+    let reportTab = "summary";
 
     let testState = {
       subject: "History",
@@ -484,6 +359,7 @@
       current: 0,
       answers: {},
       review: {},
+      totalSec: 50 * 60,
       secondsLeft: 49 * 60 + 45,
       timerId: null
     };
@@ -497,15 +373,11 @@
     }
 
     function renderGlowGrid() {
-      const grid = document.getElementById("glowGrid");
-      grid.innerHTML = subjects.map(s => {
+      document.getElementById("glowGrid").innerHTML = subjects.map(s => {
         const acc = getAcc(s.id);
         return `
           <div class="glow-card ${s.cls}" onclick="onSubjectClick('${s.id}')">
-            <div class="glow-top">
-              <div class="glow-icon">${s.icon}</div>
-              <span class="ch-pill">${s.ch}</span>
-            </div>
+            <div class="glow-top"><div class="glow-icon">${s.icon}</div><span class="ch-pill">${s.ch}</span></div>
             <h3>${s.name}</h3>
             <div class="glow-meta">${s.meta}</div>
             <div class="glow-foot"><span>${acc > 0 ? acc + '% Accuracy' : 'Start Now'}</span><span>→</span></div>
@@ -516,16 +388,12 @@
     }
 
     function renderHistoryChapters() {
-      const box = document.getElementById("historyChapterList");
-      box.innerHTML = historyChapters.map((title, i) => {
+      document.getElementById("historyChapterList").innerHTML = historyChapters.map((title, i) => {
         const rec = state.records.find(r => r.subject === "History" && r.chapter === title);
         const badge = rec ? `${rec.accuracy}% Accuracy` : "Test →";
         return `
           <div class="chapter-card" onclick="openObjectiveTest('History', '${title.replace(/'/g, "\\'")}')">
-            <div class="chapter-name">
-              <span>${i + 1}. ${title}</span>
-              <small>${badge}</small>
-            </div>
+            <div class="chapter-name"><span>${i + 1}. ${title}</span><small>${badge}</small></div>
             <div class="ch-actions" onclick="event.stopPropagation()">
               <button class="act-btn act-quiz" onclick="openObjectiveTest('History', '${title.replace(/'/g, "\\'")}')">Play Quiz</button>
               <button class="act-btn act-notes" onclick="openObjectiveTest('History', '${title.replace(/'/g, "\\'")}')">Read Notes</button>
@@ -544,13 +412,7 @@
     }
 
     function openObjectiveTest(subject, chapter) {
-      testState.subject = subject;
-      testState.chapter = chapter;
-      testState.current = 0;
-      testState.answers = {};
-      testState.review = {};
-      testState.secondsLeft = 49 * 60 + 45;
-      document.getElementById("resultBox").style.display = "none";
+      testState = { subject, chapter, current: 0, answers: {}, review: {}, totalSec: 50 * 60, secondsLeft: 49 * 60 + 45, timerId: null };
       document.getElementById("testSubTitle").textContent = `${subject} • ${chapter}`;
       switchTab("test");
       renderQuestion();
@@ -569,107 +431,181 @@
     }
 
     function renderQuestion() {
-      const palette = document.getElementById("qPalette");
-      palette.innerHTML = sampleQuestions.map((_, i) => {
-        const cls = [
-          "q-num",
-          i === testState.current ? "active" : "",
-          testState.answers[i] !== undefined ? "answered" : ""
-        ].join(" ");
+      document.getElementById("qPalette").innerHTML = questions.map((_, i) => {
+        const cls = ["q-num", i === testState.current ? "active" : "", testState.answers[i] !== undefined ? "answered" : ""].join(" ");
         return `<button class="${cls}" onclick="goQ(${i})">${i + 1}</button>`;
       }).join("");
 
-      const q = sampleQuestions[testState.current];
+      const q = questions[testState.current];
       document.getElementById("qIndexChip").textContent = testState.current + 1;
       document.getElementById("qText").textContent = q.q;
       document.getElementById("reviewCheck").checked = !!testState.review[testState.current];
 
-      const selected = testState.answers[testState.current];
+      const sel = testState.answers[testState.current];
       document.getElementById("optionsList").innerHTML = q.opts.map((opt, idx) => `
-        <div class="opt-card ${selected === idx ? 'selected' : ''}" onclick="selectOption(${idx})">
-          <div class="opt-left">
-            <span class="opt-idx">${idx + 1}</span>
-            <span>|</span>
-            <span>${opt}</span>
-          </div>
+        <div class="opt-card ${sel === idx ? 'selected' : ''}" onclick="selectOption(${idx})">
+          <div class="opt-left"><span>${idx + 1}</span><span>|</span><span>${opt}</span></div>
           <div class="radio-dot"></div>
         </div>
       `).join("");
     }
 
-    function selectOption(idx) {
-      testState.answers[testState.current] = idx;
-      renderQuestion();
+    function selectOption(idx) { testState.answers[testState.current] = idx; renderQuestion(); }
+    function toggleReview() { testState.review[testState.current] = document.getElementById("reviewCheck").checked; }
+    function goQ(i) { testState.current = i; renderQuestion(); }
+    function prevQuestion() { if (testState.current > 0) { testState.current--; renderQuestion(); } }
+    function saveAndNext() { if (testState.current < questions.length - 1) { testState.current++; renderQuestion(); } else openConfirmSubmit(); }
+
+    function openConfirmSubmit() {
+      const total = questions.length;
+      const solved = Object.keys(testState.answers).length;
+      const skipped = total - solved;
+      document.getElementById("confirmMsg").textContent = `अभी ${skipped} सवाल छूटे हुए हैं। क्या आप टेस्ट Submit करना चाहते हैं?`;
+      document.getElementById("solvedCount").textContent = `✓ ${solved}`;
+      document.getElementById("skippedCount").textContent = `⏳ ${skipped}`;
+      document.getElementById("confirmModal").classList.add("open");
     }
 
-    function toggleReview() {
-      testState.review[testState.current] = document.getElementById("reviewCheck").checked;
+    function closeConfirmSubmit() { document.getElementById("confirmModal").classList.remove("open"); }
+
+    function fmtDuration(sec) {
+      const h = String(Math.floor(sec / 3600)).padStart(2, "0");
+      const m = String(Math.floor((sec % 3600) / 60)).padStart(2, "0");
+      const s = String(sec % 60).padStart(2, "0");
+      return `${h}:${m}:${s}`;
     }
 
-    function goQ(i) {
-      testState.current = i;
-      renderQuestion();
-    }
-
-    function prevQuestion() {
-      if (testState.current > 0) {
-        testState.current--;
-        renderQuestion();
-      }
-    }
-
-    function saveAndNext() {
-      if (testState.current < sampleQuestions.length - 1) {
-        testState.current++;
-        renderQuestion();
-      } else {
-        submitTest();
-      }
-    }
-
-    function submitTest() {
+    function finalizeSubmitTest() {
+      closeConfirmSubmit();
       clearInterval(testState.timerId);
-      let correct = 0;
-      sampleQuestions.forEach((q, i) => {
-        if (testState.answers[i] === q.ans) correct++;
-      });
-      const acc = Math.round((correct / sampleQuestions.length) * 100);
-      const earnedXP = correct * 20;
 
-      const existing = state.records.find(
-        r => r.subject === testState.subject && r.chapter === testState.chapter
-      );
-      if (existing) existing.accuracy = acc;
-      else state.records.push({ subject: testState.subject, chapter: testState.chapter, accuracy: acc });
+      const total = questions.length;
+      let correct = 0, incorrect = 0, skipped = 0;
+      questions.forEach((q, i) => {
+        const ans = testState.answers[i];
+        if (ans === undefined) skipped++;
+        else if (ans === q.ans) correct++;
+        else incorrect++;
+      });
+
+      const attempted = correct + incorrect;
+      const accuracy = attempted ? Math.round((correct / attempted) * 100) : 0;
+      const completed = Math.round((attempted / total) * 100);
+      const earnedXP = Math.max(2, correct * 20);
+      const timeTakenSec = Math.max(1, testState.totalSec - testState.secondsLeft);
+
+      const existing = state.records.find(r => r.subject === testState.subject && r.chapter === testState.chapter);
+      if (existing) existing.accuracy = accuracy;
+      else state.records.push({ subject: testState.subject, chapter: testState.chapter, accuracy });
 
       state.xp += earnedXP;
       saveState();
-      renderAll();
 
-      const box = document.getElementById("resultBox");
-      box.style.display = "block";
-      box.innerHTML = `
-        <div style="font-size:17px;font-weight:800;margin-bottom:6px;">Test Submitted!</div>
-        <div style="font-size:13px;color:#cbd5e1;margin-bottom:10px;">
-          Score: <strong>${correct}/${sampleQuestions.length}</strong> • Accuracy: <strong>${acc}%</strong> • Earned: <strong>+${earnedXP} XP</strong>
-        </div>
-        <button class="btn-amber" onclick="openHistoryChapters()">Chapters Wapas Dekhein</button>
-      `;
+      const rank = Math.max(1, 12 - Math.floor(accuracy / 12));
+      const today = new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
+
+      lastReport = {
+        subject: testState.subject,
+        chapter: testState.chapter,
+        date: today,
+        total, correct, incorrect, skipped, accuracy, completed,
+        earnedXP, rank,
+        timeTaken: fmtDuration(timeTakenSec),
+        answers: { ...testState.answers }
+      };
+
+      reportTab = "summary";
+      renderAll();
+      renderReport();
+      switchTab("result");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function switchReportTab(tab) {
+      reportTab = tab;
+      ["summary", "leaderboard", "solutions"].forEach(id => {
+        document.getElementById("seg-" + id).classList.toggle("active", id === tab);
+      });
+      renderReport();
+    }
+
+    function renderReport() {
+      if (!lastReport) return;
+      const r = lastReport;
+      document.getElementById("resTitle").textContent = `${r.chapter} (${r.subject})`;
+      document.getElementById("resMeta").textContent = `${r.total} Questions • Attempted On: ${r.date}`;
+
+      const body = document.getElementById("reportBody");
+      if (reportTab === "summary") {
+        body.innerHTML = `
+          <div class="xp-banner">
+            <div>
+              <div style="font-size:16px;font-weight:800;color:#fbbf24;">⚡ +${r.earnedXP} XP Earned!</div>
+              <div style="font-size:12px;color:#cbd5e1;">Total: ${state.xp.toLocaleString("en-IN")} XP • Rank dekhne ke liye tap karein →</div>
+            </div>
+            <span class="legend-badge" onclick="switchReportTab('leaderboard')" style="cursor:pointer;">👑 Board Legend</span>
+          </div>
+
+          <div class="sr-grid">
+            <div class="sr-card"><div style="font-size:11px;color:var(--muted);font-weight:700;">SCORE</div><div class="sr-val" style="color:#38bdf8;">${r.correct}/${r.total}</div></div>
+            <div class="sr-card"><div style="font-size:11px;color:var(--muted);font-weight:700;">RANK</div><div class="sr-val" style="color:#fbbf24;">#${r.rank}</div></div>
+          </div>
+
+          <div class="metric-card">
+            <div class="m-row"><div class="m-head"><span style="color:#34d399;">Correct +${r.correct} Marks</span><span>${r.correct}/${r.total}</span></div><div class="bar"><div style="width:${(r.correct/r.total)*100}%;background:#10b981;"></div></div></div>
+            <div class="m-row"><div class="m-head"><span style="color:#fb7185;">Incorrect</span><span>${r.incorrect}/${r.total}</span></div><div class="bar"><div style="width:${(r.incorrect/r.total)*100}%;background:#f43f5e;"></div></div></div>
+            <div class="m-row"><div class="m-head"><span style="color:#fbbf24;">Skipped</span><span>${r.skipped}/${r.total}</span></div><div class="bar"><div style="width:${(r.skipped/r.total)*100}%;background:#f59e0b;"></div></div></div>
+            <div class="m-row"><div class="m-head"><span>Accuracy</span><span>${r.accuracy}%</span></div><div class="bar"><div style="width:${r.accuracy}%;background:#38bdf8;"></div></div></div>
+            <div class="m-row"><div class="m-head"><span>Completed</span><span>${r.completed}%</span></div><div class="bar"><div style="width:${r.completed}%;background:#8b5cf6;"></div></div></div>
+            <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:700;padding-top:4px;"><span>Time Taken</span><span>${r.timeTaken}</span></div>
+          </div>
+
+          <div class="metric-card">
+            <div style="font-size:15px;font-weight:800;margin-bottom:10px;">📊 Comparison</div>
+            <table>
+              <thead><tr><th>Metric</th><th>You</th><th>Topper</th><th>Avg</th></tr></thead>
+              <tbody>
+                <tr><td>Score</td><td>${r.correct}</td><td>${r.total}</td><td>${(r.total*0.6).toFixed(1)}</td></tr>
+                <tr><td>Correct</td><td>${r.correct}</td><td>${r.total}</td><td>${Math.round(r.total*0.6)}</td></tr>
+                <tr><td>Wrong</td><td>${r.incorrect}</td><td>0</td><td>1</td></tr>
+                <tr><td>Skipped</td><td>${r.skipped}</td><td>0</td><td>1</td></tr>
+                <tr><td>Accuracy</td><td>${r.accuracy}%</td><td>100%</td><td>60%</td></tr>
+              </tbody>
+            </table>
+          </div>
+        `;
+      } else if (reportTab === "leaderboard") {
+        const board = [
+          { name: "Aarav Kumar", score: `${r.total}/${r.total}`, acc: "100%" },
+          { name: "Priya Sharma", score: `${Math.max(r.correct, r.total - 1)}/${r.total}`, acc: "80%" },
+          { name: "You (Sudarshan)", score: `${r.correct}/${r.total}`, acc: `${r.accuracy}%` }
+        ].sort((a, b) => parseInt(b.acc) - parseInt(a.acc));
+        body.innerHTML = board.map((b, i) => `
+          <div class="card-box" style="display:flex;justify-content:space-between;align-items:center;">
+            <div><strong>#${i + 1} • ${b.name}</strong><div style="font-size:12px;color:var(--muted);">Score: ${b.score}</div></div>
+            <span style="color:#fbbf24;font-weight:800;">${b.acc}</span>
+          </div>
+        `).join("");
+      } else {
+        body.innerHTML = questions.map((q, i) => {
+          const userAns = r.answers[i];
+          const status = userAns === undefined ? "Skipped" : (userAns === q.ans ? "Correct" : "Incorrect");
+          return `
+            <div class="card-box">
+              <div style="font-size:12px;color:#38bdf8;font-weight:700;margin-bottom:4px;">Q${i + 1} • ${status}</div>
+              <div style="font-weight:700;margin-bottom:6px;">${q.q}</div>
+              <div style="font-size:13px;color:#34d399;">Correct Answer: ${q.opts[q.ans]}</div>
+            </div>
+          `;
+        }).join("");
+      }
     }
 
     function renderRankList() {
-      const box = document.getElementById("rankList");
       const sorted = [...state.records].sort((a, b) => b.accuracy - a.accuracy);
-      if (!sorted.length) {
-        box.innerHTML = `<div class="empty">Abhi koi test submit nahi hua. Accuracy 0% hai.</div>`;
-        return;
-      }
-      box.innerHTML = sorted.map((r, i) => `
-        <div class="card-box" style="display:flex;justify-content:space-between;align-items:center;">
-          <div><strong>#${i + 1} • ${r.chapter}</strong><div style="font-size:11px;color:var(--muted);">${r.subject}</div></div>
-          <span style="color:#38bdf8;font-weight:800;">${r.accuracy}%</span>
-        </div>
-      `).join("");
+      document.getElementById("rankList").innerHTML = sorted.length
+        ? sorted.map((r, i) => `<div class="card-box" style="display:flex;justify-content:space-between;"><div><strong>#${i+1} • ${r.chapter}</strong><div style="font-size:11px;color:var(--muted);">${r.subject}</div></div><span style="color:#38bdf8;font-weight:800;">${r.accuracy}%</span></div>`).join("")
+        : `<div class="empty">Abhi koi test submit nahi hua. Accuracy 0% hai.</div>`;
     }
 
     function onSubjectClick(id) {
