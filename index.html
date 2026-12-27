@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="hi">
 <head>
@@ -7,212 +6,412 @@
   <title>Sudarshan Academy - Learning App</title>
   <style>
     :root {
-      --primary: #4f46e5;
-      --primary-dark: #3730a3;
-      --accent: #f59e0b;
-      --bg: #f4f6fb;
-      --card: #ffffff;
-      --text: #0f172a;
-      --muted: #64748b;
-      --border: #e2e8f0;
+      --bg: #0b1120;
+      --surface: #111827;
+      --border: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --xp: #f59e0b;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    body { background: var(--bg); color: var(--text); padding-bottom: 84px; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 84px; min-height: 100vh; }
 
     /* Top Header */
     .topbar {
       position: sticky; top: 0; z-index: 20;
-      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-      color: #fff; padding: 14px 16px;
+      background: rgba(11, 17, 32, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
       display: flex; align-items: center; justify-content: space-between;
-      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.14);
     }
     .brand { display: flex; align-items: center; gap: 10px; }
     .brand img {
       width: 40px; height: 40px; border-radius: 10px; object-fit: cover;
-      background: #fff; border: 2px solid rgba(255,255,255,0.6);
+      background: #1e293b; border: 1px solid rgba(255,255,255,0.2);
     }
-    .brand-title { font-size: 16px; font-weight: 700; line-height: 1.1; }
-    .brand-sub { font-size: 11px; opacity: 0.85; }
+    .brand-title { font-size: 16px; font-weight: 700; line-height: 1.15; }
+    .brand-sub { font-size: 11px; color: var(--muted); }
 
     .xp-pill {
-      background: rgba(255,255,255,0.16);
-      border: 1px solid rgba(255,255,255,0.28);
-      padding: 6px 10px; border-radius: 999px;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: #fbbf24;
+      padding: 6px 12px; border-radius: 999px;
       font-size: 12px; font-weight: 700; display: flex; align-items: center; gap: 5px;
     }
 
     .container { max-width: 960px; margin: 0 auto; padding: 16px; }
 
-    /* Banner */
-    .banner {
-      background: linear-gradient(120deg, #1e1b4b, #4338ca);
-      color: #fff; border-radius: 18px; padding: 18px;
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
-      margin-bottom: 18px;
+    /* Section Header */
+    .section-head {
+      display: flex; align-items: center; justify-content: space-between;
+      margin: 8px 0 14px;
     }
-    .banner h2 { font-size: 19px; margin-bottom: 4px; }
-    .banner p { font-size: 13px; opacity: 0.9; }
-    .btn {
-      background: var(--accent); color: #111827; border: none;
-      padding: 10px 14px; border-radius: 12px; font-weight: 700; font-size: 13px; cursor: pointer;
-    }
+    .section-head h2 { font-size: 17px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+    .section-head span { font-size: 12px; color: var(--accent); font-weight: 600; }
 
-    .section-title { font-size: 16px; font-weight: 700; margin: 14px 0 10px; }
+    /* Subject Grid (Screenshot style) */
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    @media (min-width: 680px) { .grid { grid-template-columns: repeat(3, 1fr); } }
 
-    /* Subjects Grid */
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
-    .card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
-      padding: 14px; cursor: pointer; transition: transform 0.15s, box-shadow 0.15s;
+    .sub-card {
+      position: relative;
+      border-radius: 18px;
+      padding: 14px;
+      border: 1px solid rgba(255,255,255,0.1);
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+      overflow: hidden;
     }
-    .card:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08); }
-    .badge {
-      width: 38px; height: 38px; border-radius: 12px;
-      display: grid; place-items: center; font-weight: 800; margin-bottom: 10px;
-      background: #eef2ff; color: var(--primary);
+    .sub-card:active { transform: scale(0.98); }
+
+    .sub-top { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 14px; }
+    .sub-icon {
+      width: 42px; height: 42px; border-radius: 12px;
+      display: grid; place-items: center; font-size: 20px;
+      background: rgba(0,0,0,0.28); border: 1px solid rgba(255,255,255,0.1);
     }
-    .card h3 { font-size: 15px; margin-bottom: 4px; }
-    .card p { font-size: 12px; color: var(--muted); }
+    .ch-badge {
+      font-size: 11px; font-weight: 700;
+      padding: 4px 10px; border-radius: 999px;
+      border: 1px solid currentColor;
+      background: rgba(0,0,0,0.25);
+    }
+    .sub-card h3 { font-size: 17px; font-weight: 700; margin-bottom: 3px; }
+    .sub-meta { font-size: 12px; color: #cbd5e1; margin-bottom: 14px; }
+    .sub-status {
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 12px; color: #cbd5e1; margin-bottom: 8px;
+    }
+    .bar { height: 5px; background: rgba(255,255,255,0.12); border-radius: 999px; overflow: hidden; }
+    .bar > div { height: 100%; border-radius: 999px; transition: width 0.3s ease; }
+
+    /* Subject Themes */
+    .theme-history { background: linear-gradient(145deg, #2a1e12, #15120f); border-color: rgba(245, 158, 11, 0.35); }
+    .theme-history .ch-badge { color: #fbbf24; }
+    .theme-history .bar > div { background: #f59e0b; }
+
+    .theme-geo { background: linear-gradient(145deg, #0c2c25, #0c1719); border-color: rgba(16, 185, 129, 0.35); }
+    .theme-geo .ch-badge { color: #34d399; }
+    .theme-geo .bar > div { background: #10b981; }
+
+    .theme-polity { background: linear-gradient(145deg, #1b1d45, #111328); border-color: rgba(129, 140, 248, 0.35); }
+    .theme-polity .ch-badge { color: #a5b4fc; }
+    .theme-polity .bar > div { background: #6366f1; }
+
+    .theme-hindi { background: linear-gradient(145deg, #351523, #1a0f18); border-color: rgba(244, 63, 94, 0.35); }
+    .theme-hindi .ch-badge { color: #fb7185; }
+    .theme-hindi .bar > div { background: #f43f5e; }
+
+    .theme-eng { background: linear-gradient(145deg, #0d2a3a, #0e1623); border-color: rgba(56, 189, 248, 0.35); }
+    .theme-eng .ch-badge { color: #38bdf8; }
+    .theme-eng .bar > div { background: #0ea5e9; }
+
+    .theme-hs { background: linear-gradient(145deg, #2c1942, #150f24); border-color: rgba(192, 132, 252, 0.35); }
+    .theme-hs .ch-badge { color: #c084fc; }
+    .theme-hs .bar > div { background: #a855f7; }
 
     /* Tab Panels */
     .panel { display: none; }
     .panel.active { display: block; }
 
-    .list-item {
-      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
-      padding: 12px 14px; margin-bottom: 10px;
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    /* Study Accuracy Section */
+    .info-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 14px; margin-bottom: 12px;
     }
-    .tag { font-size: 11px; padding: 4px 8px; border-radius: 999px; background: #eef2ff; color: var(--primary); font-weight: 600; }
+    .filter-row { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+    .pill-btn {
+      background: var(--surface); color: var(--muted); border: 1px solid var(--border);
+      padding: 7px 14px; border-radius: 999px; font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    .pill-btn.active { background: var(--accent); color: #0b1120; border-color: var(--accent); }
 
-    .xp-box {
-      background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 16px;
+    .empty-state {
+      text-align: center; padding: 28px 16px; color: var(--muted);
+      background: var(--surface); border: 1px dashed var(--border); border-radius: 16px;
+      font-size: 13px;
     }
-    .progress { height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin: 10px 0; }
-    .progress > div { height: 100%; width: 68%; background: linear-gradient(90deg, var(--primary), var(--accent)); }
+
+    .ch-row {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 12px 14px; margin-bottom: 10px;
+    }
+    .ch-row-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+    .ch-row-title { font-size: 14px; font-weight: 700; }
+    .ch-row-sub { font-size: 11px; color: var(--muted); }
+    .acc-badge {
+      font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14); color: var(--accent);
+    }
+
+    .btn {
+      background: #f59e0b; color: #111827; border: none;
+      padding: 9px 14px; border-radius: 10px; font-weight: 700; font-size: 12px; cursor: pointer;
+    }
+    .btn-ghost {
+      background: rgba(255,255,255,0.06); color: var(--text); border: 1px solid var(--border);
+      padding: 8px 12px; border-radius: 10px; font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+
+    /* Form inside Study */
+    .acc-form { display: grid; gap: 10px; }
+    .acc-form select, .acc-form input {
+      width: 100%; background: #0f172a; color: var(--text);
+      border: 1px solid var(--border); border-radius: 10px;
+      padding: 10px 12px; font-size: 13px; outline: none;
+    }
+    .acc-form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
     /* Bottom Nav */
     .bottom-nav {
       position: fixed; bottom: 0; left: 0; right: 0; z-index: 30;
-      background: #fff; border-top: 1px solid var(--border);
+      background: #0f172a; border-top: 1px solid var(--border);
       display: grid; grid-template-columns: repeat(4, 1fr);
       padding: 8px 6px;
     }
     .nav-btn {
       background: none; border: none; color: var(--muted);
-      display: flex; flex-direction: column; align-items: center; gap: 3px;
+      display: flex; flex-direction: column; align-items: center; gap: 4px;
       font-size: 11px; font-weight: 600; cursor: pointer; padding: 4px;
     }
-    .nav-btn.active { color: var(--primary); }
+    .nav-btn.active { color: var(--accent); }
   </style>
 </head>
 <body>
 
   <header class="topbar">
     <div class="brand">
-      <!-- Apne logo ka path/URL yahan lagayein -->
-      <img src="logo.png" alt="Sudarshan Academy Logo" onerror="this.style.display='none'" />
+      <img src="salogo.png" alt="Sudarshan Academy Logo" onerror="this.style.display='none'" />
       <div>
         <div class="brand-title">Sudarshan Academy</div>
-        <div class="brand-sub">Live Classes • Notes • Tests</div>
+        <div class="brand-sub">Notes • Quiz • VVI</div>
       </div>
     </div>
-    <div class="xp-pill">⚡ <span id="xpHeader">1,240 XP</span></div>
+    <div class="xp-pill">⚡ <span id="xpHeader">0 XP</span></div>
   </header>
 
   <main class="container">
-    <!-- HOME -->
+    <!-- HOME TAB -->
     <section id="tab-home" class="panel active">
-      <div class="banner">
-        <div>
-          <h2>Board & Competitive Batch 2026–27</h2>
-          <p>Daily DPPs, Recorded Lectures aur PDF Notes ek jagah.</p>
-        </div>
-        <button class="btn" onclick="switchTab('study')">Continue Study</button>
+      <div class="section-head">
+        <h2>📚 सभी विषय चुनें</h2>
+        <span>Notes • Quiz • VVI</span>
       </div>
-
-      <h3 class="section-title">Sabhi Subjects</h3>
       <div class="grid" id="subjectGrid"></div>
     </section>
 
-    <!-- STUDY -->
+    <!-- STUDY TAB (Sirf History & Political Science Accuracy) -->
     <section id="tab-study" class="panel">
-      <h3 class="section-title">Study Material & Lectures</h3>
-      <div class="list-item">
-        <div><strong>History — Chapter 1 Notes</strong><br><small style="color:var(--muted)">PDF • 4.2 MB</small></div>
-        <button class="btn" onclick="claimXP(50, 'History Notes')">+50 XP</button>
+      <div class="section-head">
+        <h2>📈 Accuracy Tracker</h2>
+        <span>History & Political Sci.</span>
       </div>
-      <div class="list-item">
-        <div><strong>Polity — Live Revision Class</strong><br><small style="color:var(--muted)">Video • 58 min</small></div>
-        <button class="btn" onclick="claimXP(80, 'Polity Class')">+80 XP</button>
+
+      <div class="info-card">
+        <div style="font-size:13px;font-weight:700;margin-bottom:10px;">Apni Chapter Accuracy Add Karein</div>
+        <div class="acc-form">
+          <div class="acc-form-row">
+            <select id="accSubject">
+              <option value="History">History (इतिहास)</option>
+              <option value="Political Science">Political Sci. (राजनीति विज्ञान)</option>
+            </select>
+            <input type="text" id="accChapter" placeholder="Chapter naam (e.g. Ch 1)" />
+          </div>
+          <div class="acc-form-row">
+            <input type="number" id="accScore" min="0" max="100" placeholder="Accuracy % (0 - 100)" />
+            <button class="btn" onclick="saveAccuracy()">Save Accuracy (+20 XP)</button>
+          </div>
+        </div>
       </div>
-      <div class="list-item">
-        <div><strong>Geography — Map Practice DPP</strong><br><small style="color:var(--muted)">Quiz • 20 Qs</small></div>
-        <button class="btn" onclick="claimXP(60, 'Geography DPP')">+60 XP</button>
+
+      <div class="filter-row">
+        <button class="pill-btn active" onclick="setFilter('All', this)">All (Top Accuracy)</button>
+        <button class="pill-btn" onclick="setFilter('History', this)">History</button>
+        <button class="pill-btn" onclick="setFilter('Political Science', this)">Political Sci.</button>
       </div>
+
+      <div id="accuracyList"></div>
     </section>
 
-    <!-- DOWNLOADS -->
+    <!-- DOWNLOAD TAB -->
     <section id="tab-downloads" class="panel">
-      <h3 class="section-title">Offline Downloads</h3>
-      <div class="list-item">
-        <div><strong>Economics Formula Sheet.pdf</strong><br><small style="color:var(--muted)">Saved Offline</small></div>
-        <span class="tag">Ready</span>
+      <div class="section-head">
+        <h2>⬇️ Offline Downloads</h2>
+        <span>0 Saved</span>
       </div>
-      <div class="list-item">
-        <div><strong>English Grammar Capsule.mp4</strong><br><small style="color:var(--muted)">Saved Offline</small></div>
-        <span class="tag">Ready</span>
+      <div class="empty-state">
+        Abhi koi file download nahi ki gayi hai.<br />Notes save karne ke baad yahan dikhengi.
       </div>
     </section>
 
-    <!-- XP / PROFILE -->
+    <!-- XP TAB -->
     <section id="tab-xp" class="panel">
-      <h3 class="section-title">Your XP & Rank</h3>
-      <div class="xp-box">
+      <div class="section-head">
+        <h2>⚡ Your XP & Progress</h2>
+        <button class="btn-ghost" onclick="resetAll()">Reset to 0</button>
+      </div>
+      <div class="info-card">
         <div style="display:flex;justify-content:space-between;align-items:center;">
           <div>
-            <div style="font-size:13px;color:var(--muted);">Level 7 Scholar</div>
-            <div style="font-size:24px;font-weight:800;" id="xpBig">1,240 XP</div>
+            <div style="font-size:12px;color:var(--muted);" id="xpLevel">Level 1 Beginner</div>
+            <div style="font-size:28px;font-weight:800;margin-top:2px;" id="xpBig">0 XP</div>
           </div>
-          <span class="tag">Top 5%</span>
+          <span class="acc-badge" id="avgAccBadge">0% Avg</span>
         </div>
-        <div class="progress"><div></div></div>
-        <small style="color:var(--muted)">Next level ke liye 260 XP baaki hain. Lecture ya DPP complete karke XP badhayein.</small>
+        <div class="bar" style="height:8px;margin:14px 0 8px;">
+          <div id="xpBar" style="width:0%;background:linear-gradient(90deg,#38bdf8,#f59e0b);"></div>
+        </div>
+        <small style="color:var(--muted)">Study tab mein History ya Political Science ki accuracy add karne par XP aur average apne-aap badhega.</small>
       </div>
     </section>
   </main>
 
   <nav class="bottom-nav">
     <button class="nav-btn active" data-tab="home" onclick="switchTab('home')">🏠<span>Home</span></button>
-    <button class="nav-btn" data-tab="study" onclick="switchTab('study')">📚<span>Study</span></button>
+    <button class="nav-btn" data-tab="study" onclick="switchTab('study')">📊<span>Study</span></button>
     <button class="nav-btn" data-tab="downloads" onclick="switchTab('downloads')">⬇️<span>Download</span></button>
     <button class="nav-btn" data-tab="xp" onclick="switchTab('xp')">⚡<span>XP</span></button>
   </nav>
 
   <script>
-    const subjects = [
-      { name: "History", info: "12 Chapters • Notes & MCQ", code: "HI" },
-      { name: "Geography", info: "10 Chapters • Maps", code: "GE" },
-      { name: "Polity", info: "8 Chapters • Live", code: "PO" },
-      { name: "Economics", info: "9 Chapters • DPPs", code: "EC" },
-      { name: "Hindi", info: "Vyakaran & Sahitya", code: "HN" },
-      { name: "English", info: "Grammar & Writing", code: "EN" },
-      { name: "Maths", info: "Concept + PYQs", code: "MT" },
-      { name: "Science", info: "Diagrams & Tests", code: "SC" }
+    const baseSubjects = [
+      { id: "History", name: "History", meta: "इतिहास • 1500 Qs", ch: "15 Ch", icon: "🏛️", theme: "theme-history" },
+      { id: "Geography", name: "Geography", meta: "भूगोल • 2200 Qs", ch: "22 Ch", icon: "🌍", theme: "theme-geo" },
+      { id: "Political Science", name: "Political Sci.", meta: "राजनीति विज्ञान • 1800 Qs", ch: "18 Ch", icon: "⚖️", theme: "theme-polity" },
+      { id: "Hindi", name: "Hindi", meta: "हिंदी • 145 Qs", ch: "29 Ch", icon: "📖", theme: "theme-hindi" },
+      { id: "English", name: "English", meta: "Rainbow + Story • 270 Qs", ch: "27 Ch", icon: "📝", theme: "theme-eng" },
+      { id: "Home Science", name: "Home Science", meta: "गृह विज्ञान • 1600 Qs", ch: "16 Ch", icon: "🏠", theme: "theme-hs" }
     ];
 
-    let xp = 1240;
+    const STORE_KEY = "sudarshan_academy_data_v1";
+    let state = JSON.parse(localStorage.getItem(STORE_KEY)) || { xp: 0, records: [] };
+    let currentFilter = "All";
 
-    const grid = document.getElementById("subjectGrid");
-    subjects.forEach(s => {
-      const div = document.createElement("div");
-      div.className = "card";
-      div.innerHTML = `<div class="badge">${s.code}</div><h3>${s.name}</h3><p>${s.info}</p>`;
-      div.onclick = () => switchTab("study");
-      grid.appendChild(div);
-    });
+    function persist() {
+      localStorage.setItem(STORE_KEY, JSON.stringify(state));
+    }
+
+    function getSubjectAccuracy(subjectId) {
+      const items = state.records.filter(r => r.subject === subjectId);
+      if (!items.length) return 0;
+      const sum = items.reduce((a, b) => a + b.accuracy, 0);
+      return Math.round(sum / items.length);
+    }
+
+    function renderSubjects() {
+      const grid = document.getElementById("subjectGrid");
+      grid.innerHTML = "";
+      baseSubjects.forEach(s => {
+        const acc = getSubjectAccuracy(s.id);
+        const statusText = acc > 0 ? `${acc}% Active` : "0% • Start Now";
+        const card = document.createElement("div");
+        card.className = `sub-card ${s.theme}`;
+        card.innerHTML = `
+          <div class="sub-top">
+            <div class="sub-icon">${s.icon}</div>
+            <span class="ch-badge">${s.ch}</span>
+          </div>
+          <h3>${s.name}</h3>
+          <div class="sub-meta">${s.meta}</div>
+          <div class="sub-status"><span>${statusText}</span><span>→</span></div>
+          <div class="bar"><div style="width:${acc}%"></div></div>
+        `;
+        card.onclick = () => {
+          if (s.id === "History" || s.id === "Political Science") {
+            document.getElementById("accSubject").value = s.id;
+            switchTab("study");
+          }
+        };
+        grid.appendChild(card);
+      });
+    }
+
+    function renderAccuracyList() {
+      const list = document.getElementById("accuracyList");
+      let items = [...state.records];
+      if (currentFilter !== "All") {
+        items = items.filter(r => r.subject === currentFilter);
+      }
+      // Highest accuracy sabse upar
+      items.sort((a, b) => b.accuracy - a.accuracy);
+
+      if (!items.length) {
+        list.innerHTML = `<div class="empty-state">Abhi 0% accuracy hai.<br/>Upar se <strong>History</strong> ya <strong>Political Science</strong> ka chapter add karein, tab yahan dikhega ki kis chapter mein sabse zyada accuracy hai.</div>`;
+        return;
+      }
+
+      list.innerHTML = items.map((r, i) => `
+        <div class="ch-row">
+          <div class="ch-row-top">
+            <div>
+              <div class="ch-row-title">#${i + 1} • ${r.chapter}</div>
+              <div class="ch-row-sub">${r.subject}</div>
+            </div>
+            <span class="acc-badge">${r.accuracy}% Accuracy</span>
+          </div>
+          <div class="bar"><div style="width:${r.accuracy}%;background:${r.subject === 'History' ? '#f59e0b' : '#6366f1'};"></div></div>
+        </div>
+      `).join("");
+    }
+
+    function renderXP() {
+      const formatted = state.xp.toLocaleString("en-IN") + " XP";
+      document.getElementById("xpHeader").textContent = formatted;
+      document.getElementById("xpBig").textContent = formatted;
+
+      const level = Math.floor(state.xp / 200) + 1;
+      const pct = (state.xp % 200) / 2;
+      document.getElementById("xpLevel").textContent = `Level ${level} Scholar`;
+      document.getElementById("xpBar").style.width = `${pct}%`;
+
+      const avg = state.records.length
+        ? Math.round(state.records.reduce((a, b) => a + b.accuracy, 0) / state.records.length)
+        : 0;
+      document.getElementById("avgAccBadge").textContent = `${avg}% Avg`;
+    }
+
+    function saveAccuracy() {
+      const subject = document.getElementById("accSubject").value;
+      const chapter = document.getElementById("accChapter").value.trim();
+      const accuracy = parseInt(document.getElementById("accScore").value, 10);
+
+      if (!chapter || isNaN(accuracy) || accuracy < 0 || accuracy > 100) {
+        alert("Sahi chapter naam aur 0 se 100 ke beech accuracy dalein.");
+        return;
+      }
+
+      const existing = state.records.find(r => r.subject === subject && r.chapter.toLowerCase() === chapter.toLowerCase());
+      if (existing) {
+        existing.accuracy = accuracy;
+      } else {
+        state.records.push({ subject, chapter, accuracy });
+      }
+
+      state.xp += 20;
+      persist();
+      document.getElementById("accChapter").value = "";
+      document.getElementById("accScore").value = "";
+      renderAll();
+    }
+
+    function setFilter(filter, btn) {
+      currentFilter = filter;
+      document.querySelectorAll(".pill-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderAccuracyList();
+    }
+
+    function resetAll() {
+      if (confirm("Sab kuch 0 par reset karna chahte hain?")) {
+        state = { xp: 0, records: [] };
+        persist();
+        renderAll();
+      }
+    }
 
     function switchTab(tab) {
       document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
@@ -220,13 +419,13 @@
       document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
     }
 
-    function claimXP(amount, title) {
-      xp += amount;
-      const formatted = xp.toLocaleString("en-IN") + " XP";
-      document.getElementById("xpHeader").textContent = formatted;
-      document.getElementById("xpBig").textContent = formatted;
-      alert(`${title} complete! +${amount} XP add ho gaye.`);
+    function renderAll() {
+      renderSubjects();
+      renderAccuracyList();
+      renderXP();
     }
+
+    renderAll();
   </script>
 </body>
 </html>
