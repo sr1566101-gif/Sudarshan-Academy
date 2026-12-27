@@ -8,6 +8,7 @@
     :root {
       --bg: #070d1b;
       --surface: #0f172a;
+      --surface-2: #162036;
       --border: #1e293b;
       --text: #f8fafc;
       --muted: #94a3b8;
@@ -151,13 +152,79 @@
     .tagline-banner {
       background: rgba(15, 23, 42, 0.85);
       border: 1px dashed rgba(148, 163, 184, 0.35);
-      border-radius: 16px;
-      padding: 16px 14px;
-      text-align: center;
-      color: #cbd5e1;
-      font-size: 13px;
+      border-radius: 16px; padding: 16px 14px;
+      text-align: center; color: #cbd5e1; font-size: 13px; margin-bottom: 12px;
+    }
+
+    /* HISTORY CHAPTERS PAGE */
+    .back-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(255,255,255,0.08); color: #f8fafc;
+      border: 1px solid rgba(255,255,255,0.14);
+      padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 600;
+      cursor: pointer; margin-bottom: 14px;
+    }
+    .page-title { font-size: 21px; font-weight: 800; margin-bottom: 12px; }
+    .omr-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: linear-gradient(90deg, rgba(127, 29, 29, 0.45), rgba(88, 28, 135, 0.25));
+      border: 1px solid rgba(248, 113, 113, 0.35);
+      color: #fde68a; font-size: 13px; font-weight: 700;
+      padding: 9px 16px; border-radius: 999px; cursor: pointer; margin-bottom: 16px;
+    }
+
+    .special-wrap {
+      background: linear-gradient(180deg, rgba(22, 32, 54, 0.9), rgba(15, 23, 42, 0.95));
+      border: 1px solid var(--border); border-radius: 18px; padding: 14px; margin-bottom: 16px;
+    }
+    .special-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .special-title { font-size: 13px; font-weight: 700; color: #e2e8f0; }
+    .special-badge {
+      font-size: 11px; font-weight: 700; color: #fbbf24;
+      background: rgba(245,158,11,0.15); border: 1px solid rgba(245,158,11,0.4);
+      padding: 3px 10px; border-radius: 999px;
+    }
+    .special-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .sp-card {
+      border-radius: 14px; padding: 14px 10px; text-align: center; cursor: pointer;
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+    .sp-pyq { background: linear-gradient(155deg, #2d261a, #102a29); border-color: rgba(16, 185, 129, 0.35); }
+    .sp-ai { background: linear-gradient(155deg, #1b224a, #24194a); border-color: rgba(129, 140, 248, 0.35); }
+    .sp-icon { font-size: 24px; margin-bottom: 6px; }
+    .sp-card h4 { font-size: 14px; margin-bottom: 2px; }
+    .sp-card p { font-size: 11px; color: #cbd5e1; margin-bottom: 8px; }
+    .sp-tag {
+      display: inline-block; font-size: 10px; font-weight: 700;
+      padding: 3px 10px; border-radius: 999px; color: #fff;
+    }
+    .sp-tag-green { background: #10b981; }
+    .sp-tag-blue { background: #6366f1; }
+
+    /* Chapter List Cards */
+    .chapter-card {
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 16px; padding: 14px; margin-bottom: 12px;
+    }
+    .chapter-name {
+      font-size: 16px; font-weight: 700; color: #fff;
+      cursor: pointer; display: flex; justify-content: space-between; align-items: center;
       margin-bottom: 12px;
     }
+    .chapter-name small { font-size: 11px; color: #38bdf8; font-weight: 600; }
+    .ch-actions {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
+    }
+    .act-btn {
+      border: none; border-radius: 999px; padding: 8px 4px;
+      font-size: 11px; font-weight: 700; color: #fff; cursor: pointer;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .act-quiz { background: linear-gradient(135deg, #6366f1, #4f46e5); }
+    .act-notes { background: linear-gradient(135deg, #10b981, #059669); }
+    .act-dl { background: rgba(14, 165, 233, 0.2); border: 1px solid rgba(56, 189, 248, 0.35); color: #7dd3fc; }
+    .act-qs { background: rgba(16, 185, 129, 0.2); border: 1px solid rgba(52, 211, 153, 0.35); color: #6ee7b7; }
+    .act-mind { background: rgba(139, 92, 246, 0.18); border: 1px solid rgba(196, 181, 253, 0.3); color: #ddd6fe; }
 
     .card-box {
       background: var(--surface); border: 1px solid var(--border);
@@ -168,7 +235,7 @@
       border-radius: 16px; padding: 24px 14px; text-align: center; color: var(--muted); font-size: 13px;
     }
 
-    /* Modal for History & Political Science Accuracy */
+    /* Chapter Detail Modal & Accuracy Modal */
     .modal-backdrop {
       display: none; position: fixed; inset: 0; z-index: 50;
       background: rgba(0, 0, 0, 0.72); backdrop-filter: blur(4px);
@@ -176,7 +243,7 @@
     }
     .modal-backdrop.open { display: flex; }
     .modal-sheet {
-      width: 100%; max-width: 640px; max-height: 82vh; overflow-y: auto;
+      width: 100%; max-width: 640px; max-height: 85vh; overflow-y: auto;
       background: #0f172a; border-top-left-radius: 22px; border-top-right-radius: 22px;
       border: 1px solid var(--border); padding: 18px 16px 28px;
     }
@@ -241,7 +308,7 @@
     <section id="tab-home" class="panel active">
       <div class="label-caps">Apna Subject Chunein</div>
       <div class="pill-grid">
-        <button class="pill-card p-history" onclick="openAccuracyModal('History')"><span class="pill-icon">🏛️</span><span>History</span></button>
+        <button class="pill-card p-history" onclick="openHistoryChapters()"><span class="pill-icon">🏛️</span><span>History</span></button>
         <button class="pill-card p-geo" onclick="switchTab('study')"><span class="pill-icon">🌍</span><span>Geography</span></button>
         <button class="pill-card p-polity" onclick="openAccuracyModal('Political Science')"><span class="pill-icon">⚖️</span><span>Political Science</span></button>
         <button class="pill-card p-hindi" onclick="switchTab('study')"><span class="pill-icon">📖</span><span>Hindi</span></button>
@@ -249,7 +316,7 @@
         <button class="pill-card p-hs" onclick="switchTab('study')"><span class="pill-icon">🏠</span><span>Home Science</span></button>
       </div>
       <div class="home-note">
-        Sabhi progress abhi <strong>0%</strong> se shuru hai. Study mein <strong>History</strong> ya <strong>Political Science</strong> kholkar chapter accuracy rank dekhein.
+        Sabhi progress abhi <strong>0%</strong> se shuru hai. <strong>History</strong> icon par click karke sabhi chapters dekhein.
       </div>
     </section>
 
@@ -263,7 +330,7 @@
             <div style="font-size:15px;font-weight:700;">History (इतिहास)</div>
           </div>
         </div>
-        <button class="continue-btn" onclick="openAccuracyModal('History')">Jari Rakhein →</button>
+        <button class="continue-btn" onclick="openHistoryChapters()">Jari Rakhein →</button>
       </div>
 
       <div class="section-head">
@@ -273,9 +340,9 @@
       <div class="glow-grid" id="glowGrid"></div>
 
       <div class="mini-row">
-        <div class="mini-card" onclick="openAccuracyModal('History')">
-          <div style="font-weight:700;font-size:14px;">🎬 History Accuracy</div>
-          <div style="font-size:11px;color:var(--muted);">Chapter rank dekhein</div>
+        <div class="mini-card" onclick="openHistoryChapters()">
+          <div style="font-weight:700;font-size:14px;">🏛️ History Chapters</div>
+          <div style="font-size:11px;color:var(--muted);">15 chapters kholein</div>
         </div>
         <div class="mini-card" onclick="openAccuracyModal('Political Science')">
           <div style="font-weight:700;font-size:14px;">⚡ Polity Accuracy</div>
@@ -286,6 +353,36 @@
       <div class="tagline-banner">
         सिर्फ़ पढ़ना नहीं — क्विज़ खेलकर खुद को टेस्ट करो, दिमाग़ 3 गुना तेज़ याद रखता है। 🧠
       </div>
+    </section>
+
+    <!-- HISTORY CHAPTERS PAGE -->
+    <section id="tab-history-chapters" class="panel">
+      <button class="back-btn" onclick="switchTab('home')">← Back to Home</button>
+      <div class="page-title">History (Class 12 Arts) - Chapters</div>
+      <button class="omr-pill" onclick="alert('OMR Sheet Practice jaldi aane wala hai!')">📝 इस विषय को OMR शीट में प्रैक्टिस करें</button>
+
+      <div class="special-wrap">
+        <div class="special-head">
+          <div class="special-title">आज का स्पेशल सेट • History</div>
+          <span class="special-badge">Class 12th Arts</span>
+        </div>
+        <div class="special-grid">
+          <div class="sp-card sp-pyq" onclick="openChapterDetail(1, 'Play Quiz')">
+            <div class="sp-icon">📅</div>
+            <h4>आज के PYQ</h4>
+            <p>15 असली प्रश्न</p>
+            <span class="sp-tag sp-tag-green">✓ Verified</span>
+          </div>
+          <div class="sp-card sp-ai" onclick="openChapterDetail(2, 'Play Quiz')">
+            <div class="sp-icon">✨</div>
+            <h4>AI Practice</h4>
+            <p>10 नए सवाल</p>
+            <span class="sp-tag sp-tag-blue">AI Guru</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="historyChapterList"></div>
     </section>
 
     <!-- DOWNLOADS -->
@@ -307,7 +404,24 @@
     </section>
   </main>
 
-  <!-- Accuracy Modal (Only History & Political Science) -->
+  <!-- Chapter Detail Modal -->
+  <div class="modal-backdrop" id="chapterModal" onclick="if(event.target===this)closeChapterModal()">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3 id="chModalTitle">Chapter</h3>
+        <button class="close-btn" onclick="closeChapterModal()">✕</button>
+      </div>
+      <div class="card-box" id="chModalBody" style="font-size:13px;color:#cbd5e1;line-height:1.5;"></div>
+      <div class="form-grid">
+        <div class="form-2">
+          <input type="number" id="chAccInput" min="0" max="100" placeholder="Accuracy % (0-100)" />
+          <button class="btn-amber" onclick="saveChapterAccuracy()">Save Accuracy (+20 XP)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Accuracy Rank Modal -->
   <div class="modal-backdrop" id="accModal" onclick="if(event.target===this)closeAccuracyModal()">
     <div class="modal-sheet">
       <div class="modal-head">
@@ -349,8 +463,27 @@
       { id: "Home Science", name: "Home Science", meta: "गृह विज्ञान • 1600 Qs", ch: "16 Ch", icon: "🏠", cls: "g-hs" }
     ];
 
-    const KEY = "sudarshan_academy_v3";
+    const historyChapters = [
+      { no: 1, title: "ईंटें, मनके तथा अस्थियाँ", tag: "100 Qs" },
+      { no: 2, title: "राजा, किसान और नगर", tag: "Download" },
+      { no: 3, title: "बंधुत्व, जाति तथा वर्ग", tag: "Download" },
+      { no: 4, title: "विचारक, विश्वास और इमारतें", tag: "Download" },
+      { no: 5, title: "यात्रियों के नज़रिए", tag: "Download" },
+      { no: 6, title: "भक्ति–सूफी परंपराएँ", tag: "Download" },
+      { no: 7, title: "एक साम्राज्य की राजधानी: विजयनगर", tag: "Download" },
+      { no: 8, title: "किसान, जमींदार और राज्य", tag: "Download" },
+      { no: 9, title: "शासक और विभिन्न इतिवृत्त", tag: "Download" },
+      { no: 10, title: "उपनिवेशवाद और देहात", tag: "Download" },
+      { no: 11, title: "विद्रोही और राज", tag: "Download" },
+      { no: 12, title: "औपनिवेशिक शहर", tag: "Download" },
+      { no: 13, title: "महात्मा गाँधी और राष्ट्रीय आंदोलन", tag: "Download" },
+      { no: 14, title: "विभाजन को समझना", tag: "Download" },
+      { no: 15, title: "संविधान का निर्माण", tag: "Download" }
+    ];
+
+    const KEY = "sudarshan_academy_v4";
     let state = JSON.parse(localStorage.getItem(KEY)) || { xp: 0, records: [] };
+    let activeChapter = null;
 
     function saveState() { localStorage.setItem(KEY, JSON.stringify(state)); }
 
@@ -379,10 +512,73 @@
       }).join("");
     }
 
-    function onSubjectClick(id) {
-      if (id === "History" || id === "Political Science") {
-        openAccuracyModal(id);
+    function renderHistoryChapters() {
+      const box = document.getElementById("historyChapterList");
+      box.innerHTML = historyChapters.map(ch => {
+        const rec = state.records.find(r => r.subject === "History" && r.chapter === ch.title);
+        const accLabel = rec ? `${rec.accuracy}% Accuracy` : "Open →";
+        const isQs = ch.tag === "100 Qs";
+        return `
+          <div class="chapter-card">
+            <div class="chapter-name" onclick="openChapterDetail(${ch.no}, 'Chapter Open')">
+              <span>${ch.no}. ${ch.title}</span>
+              <small>${accLabel}</small>
+            </div>
+            <div class="ch-actions">
+              <button class="act-btn act-quiz" onclick="openChapterDetail(${ch.no}, 'Play Quiz')">Play Quiz</button>
+              <button class="act-btn act-notes" onclick="openChapterDetail(${ch.no}, 'Read Notes')">Read Notes</button>
+              <button class="act-btn ${isQs ? 'act-qs' : 'act-dl'}" onclick="openChapterDetail(${ch.no}, '${ch.tag}')">${isQs ? '✓ 100 Qs' : '⬇ Download'}</button>
+              <button class="act-btn act-mind" onclick="openChapterDetail(${ch.no}, 'Mind Map')">Mind Map</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function openHistoryChapters() {
+      renderHistoryChapters();
+      switchTab("history-chapters");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function openChapterDetail(no, mode) {
+      const ch = historyChapters.find(c => c.no === no);
+      if (!ch) return;
+      activeChapter = ch;
+      const rec = state.records.find(r => r.subject === "History" && r.chapter === ch.title);
+      document.getElementById("chModalTitle").textContent = `${ch.no}. ${ch.title}`;
+      document.getElementById("chModalBody").innerHTML = `
+        <strong>Mode:</strong> ${mode}<br/>
+        <strong>Current Accuracy:</strong> ${rec ? rec.accuracy + '%' : '0%'}<br/>
+        Is chapter ke quiz/notes complete karke neeche apna accuracy % save karein.
+      `;
+      document.getElementById("chAccInput").value = rec ? rec.accuracy : "";
+      document.getElementById("chapterModal").classList.add("open");
+    }
+
+    function closeChapterModal() {
+      document.getElementById("chapterModal").classList.remove("open");
+    }
+
+    function saveChapterAccuracy() {
+      if (!activeChapter) return;
+      const val = parseInt(document.getElementById("chAccInput").value, 10);
+      if (isNaN(val) || val < 0 || val > 100) {
+        alert("0 se 100 ke beech accuracy dalein.");
+        return;
       }
+      const existing = state.records.find(r => r.subject === "History" && r.chapter === activeChapter.title);
+      if (existing) existing.accuracy = val;
+      else state.records.push({ subject: "History", chapter: activeChapter.title, accuracy: val });
+      state.xp += 20;
+      saveState();
+      closeChapterModal();
+      renderAll();
+    }
+
+    function onSubjectClick(id) {
+      if (id === "History") openHistoryChapters();
+      else if (id === "Political Science") openAccuracyModal("Political Science");
     }
 
     function openAccuracyModal(subj) {
@@ -456,6 +652,7 @@
       document.getElementById("xpHeader").textContent = state.xp.toLocaleString("en-IN") + " XP";
       document.getElementById("xpBig").textContent = state.xp.toLocaleString("en-IN") + " XP";
       renderGlowGrid();
+      renderHistoryChapters();
       renderAccuracy();
     }
 
