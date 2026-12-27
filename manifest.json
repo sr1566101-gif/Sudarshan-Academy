@@ -1,24 +1,25 @@
-
 {
-  "name": "Sudarshan Academy",
-  "short_name": "Sudarshan",
+  "name": "Sudarshan Academy - Class 12 Quiz Battle",
+  "short_name": "Sudarshan Quiz",
+  "description": "Free Fire style Class 12 quiz battle app with 100 History MCQs.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#070d1b",
-  "theme_color": "#070d1b",
+  "background_color": "#071324",
+  "theme_color": "#0f294a",
+  "orientation": "landscape",
   "icons": [
     {
-      "src": "salogo.png",
+      "src": "icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any"
+      "purpose": "any maskable"
     },
     {
-      "src": "salogo.png",
+      "src": "icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any"
+      "purpose": "any maskable"
     }
   ]
 }
