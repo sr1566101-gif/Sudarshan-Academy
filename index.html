@@ -1,2240 +1,268 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Sudarshan Academy - Class 12 Quiz Battle</title>
+  <title>Sudarshan Academy - Winter Lobby</title>
   <style>
-    /* =====================================================================
-       RESET & DESIGN TOKENS (100% Self-Contained, Zero External Assets)
-    ===================================================================== */
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-      user-select: none;
-    }
-
-    :root {
-      --bg-deep: #041022;
-      --cyan: #38bdf8;
-      --cyan-soft: rgba(56, 189, 248, 0.35);
-      --gold: #facc15;
-      --emerald: #10b981;
-      --rose: #f43f5e;
-      --glass: rgba(7, 22, 44, 0.78);
-      --glass-strong: rgba(5, 16, 34, 0.94);
-      --border: rgba(125, 211, 252, 0.35);
-      --text: #f8fafc;
-      --muted: #bae6fd;
-      --font-ui: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    }
-
-    html, body {
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-      background: var(--bg-deep);
-      color: var(--text);
-      font-family: var(--font-ui);
-    }
-
-    button, input { font-family: inherit; }
-
-    /* =====================================================================
-       WINTER / ICE CASTLE LOBBY BACKGROUND
-    ===================================================================== */
-    #app {
-      position: relative;
-      width: 100vw;
-      height: 100vh;
-      overflow: hidden;
+    * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-tap-highlight-color: transparent; }
+    html, body { width: 100vw; height: 100dvh; overflow: hidden; background: #07162a; font-family: system-ui, -apple-system, sans-serif; color: #fff; }
+    .lobby {
+      position: relative; width: 100%; height: 100%;
       background:
-        radial-gradient(ellipse 90% 50% at 50% 18%, rgba(56, 189, 248, 0.42) 0%, rgba(14, 58, 108, 0.65) 45%, rgba(4, 14, 30, 0.98) 100%),
-        linear-gradient(180deg, #0b2a55 0%, #164e87 38%, #0a2548 70%, #030b18 100%);
-    }
-
-    .aurora {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      background:
-        radial-gradient(ellipse 65% 26% at 50% 6%, rgba(103, 232, 249, 0.34), transparent 70%),
-        radial-gradient(ellipse 40% 20% at 18% 18%, rgba(167, 139, 250, 0.24), transparent 70%),
-        radial-gradient(ellipse 45% 22% at 84% 14%, rgba(34, 211, 238, 0.28), transparent 70%);
-      filter: blur(10px);
-      z-index: 0;
-    }
-
-    .castle-bg {
-      position: absolute;
-      bottom: 24%;
-      left: 50%;
-      transform: translateX(-50%);
-      width: min(92vw, 760px);
-      height: auto;
-      opacity: 0.48;
-      pointer-events: none;
-      z-index: 1;
-    }
-
-    .ice-floor {
-      position: absolute;
-      left: -12%;
-      right: -12%;
-      bottom: -10%;
-      height: 36%;
-      background:
-        radial-gradient(ellipse 60% 60% at 50% 20%, rgba(125, 211, 252, 0.35), transparent 70%),
-        linear-gradient(180deg, rgba(186, 230, 253, 0.26) 0%, rgba(14, 116, 144, 0.32) 45%, rgba(4, 14, 30, 0.96) 100%);
-      border-top: 2px solid rgba(186, 230, 253, 0.42);
-      transform: perspective(520px) rotateX(28deg);
-      pointer-events: none;
-      z-index: 2;
-    }
-
-    .snow-container {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      z-index: 3;
-      overflow: hidden;
-    }
-
-    .snowflake {
-      position: absolute;
-      top: -14px;
-      color: rgba(255, 255, 255, 0.85);
-      animation: snowfall linear infinite;
-    }
-
-    @keyframes snowfall {
-      0% { transform: translateY(-10px) translateX(0); opacity: 0; }
-      15% { opacity: 0.9; }
-      85% { opacity: 0.8; }
-      100% { transform: translateY(105vh) translateX(32px); opacity: 0; }
-    }
-
-    .glass {
-      background: var(--glass);
-      border: 1px solid var(--border);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border-radius: 10px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.42);
-    }
-
-    /* Banner Themes */
-    .banner-frost  { background: linear-gradient(135deg, rgba(14, 116, 144, 0.95), rgba(15, 23, 42, 0.95)); }
-    .banner-gold   { background: linear-gradient(135deg, rgba(161, 98, 7, 0.95), rgba(28, 25, 23, 0.95)); }
-    .banner-fire   { background: linear-gradient(135deg, rgba(185, 28, 28, 0.95), rgba(23, 23, 23, 0.95)); }
-    .banner-royal  { background: linear-gradient(135deg, rgba(109, 40, 217, 0.95), rgba(15, 23, 42, 0.95)); }
-    .banner-aurora { background: linear-gradient(135deg, rgba(16, 185, 129, 0.92), rgba(14, 116, 144, 0.92), rgba(15, 23, 42, 0.95)); }
-    .banner-sunset { background: linear-gradient(135deg, rgba(234, 88, 12, 0.95), rgba(190, 24, 93, 0.92)); }
-    .banner-cyber  { background: linear-gradient(135deg, rgba(2, 132, 199, 0.95), rgba(147, 51, 234, 0.92)); }
-    .banner-dark   { background: linear-gradient(135deg, rgba(30, 41, 59, 0.98), rgba(2, 6, 23, 0.98)); }
-
-    /* =====================================================================
-       LOBBY LAYOUT
-    ===================================================================== */
-    #lobby-screen {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      z-index: 6;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 10px 12px;
-    }
-
-    .top-bar {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 10px;
-      z-index: 20;
-    }
-
-    .profile-card {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      padding: 6px 10px;
-      border-radius: 10px;
-      border: 1.5px solid rgba(255, 255, 255, 0.28);
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
-      cursor: pointer;
-      min-width: 210px;
-      max-width: 300px;
-      transition: transform 0.15s ease, border-color 0.2s ease;
-    }
-    .profile-card:hover { transform: translateY(-1px); border-color: var(--gold); }
-
-    .avatar-box {
-      position: relative;
-      width: 44px;
-      height: 44px;
-      border-radius: 8px;
-      background: rgba(15, 23, 42, 0.8);
-      border: 2px solid var(--gold);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 24px;
-      flex-shrink: 0;
-    }
-    .lvl-badge {
-      position: absolute;
-      bottom: -6px;
-      right: -6px;
-      background: var(--gold);
-      color: #0f172a;
-      font-size: 9px;
-      font-weight: 900;
-      padding: 1px 5px;
-      border-radius: 5px;
-      border: 1px solid #0f172a;
-    }
-    .pin-mini {
-      position: absolute;
-      top: -6px;
-      right: -6px;
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      background: #0f172a;
-      border: 1px solid var(--gold);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 10px;
-    }
-    .profile-info { min-width: 0; flex: 1; }
-    .profile-name {
-      font-size: 13px;
-      font-weight: 800;
-      color: #fff;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .uid-row {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 10px;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-    .uid-row b { color: var(--gold); letter-spacing: 0.6px; }
-    .copy-btn {
-      background: rgba(255, 255, 255, 0.18);
-      border: none;
-      color: #fff;
-      font-size: 9px;
-      font-weight: 800;
-      padding: 2px 5px;
-      border-radius: 4px;
-      cursor: pointer;
-    }
-    .copy-btn:hover { background: var(--gold); color: #0f172a; }
-    .xp-bar {
-      width: 100%;
-      height: 5px;
-      background: rgba(0, 0, 0, 0.45);
-      border-radius: 99px;
-      margin-top: 4px;
-      overflow: hidden;
-    }
-    .xp-fill {
-      height: 100%;
-      background: linear-gradient(90deg, #38bdf8, #facc15);
-      width: 60%;
-      transition: width 0.3s ease;
-    }
-
-    .top-resources {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      flex-wrap: wrap;
-      justify-content: flex-end;
-    }
-    .res-pill {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      padding: 5px 10px;
-      font-size: 12px;
-      font-weight: 800;
-      border-radius: 8px;
-    }
-    .brand-tag {
-      font-size: 11px;
-      font-weight: 900;
-      letter-spacing: 1px;
-      color: var(--gold);
-      padding: 5px 10px;
-      text-transform: uppercase;
-    }
-    .history-shortcut-btn {
-      background: linear-gradient(90deg, #f59e0b, #facc15);
-      color: #0f172a;
-      border: 1.5px solid #fffbeb;
-      border-radius: 8px;
-      padding: 6px 11px;
-      font-size: 11px;
-      font-weight: 900;
-      letter-spacing: 0.4px;
-      cursor: pointer;
-      box-shadow: 0 0 16px rgba(250, 204, 21, 0.72);
-      transition: transform 0.15s ease;
-    }
-    .history-shortcut-btn:hover { transform: scale(1.05); }
-
-    .middle-stage {
-      flex: 1;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      min-height: 0;
-      position: relative;
-    }
-
-    .left-menu {
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-      z-index: 15;
-      width: 116px;
-      flex-shrink: 0;
-    }
-    .menu-btn {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      width: 100%;
-      padding: 9px 10px;
-      color: #fff;
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.5px;
-      cursor: pointer;
-      border-left: 3px solid var(--cyan);
-      transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease;
-      text-align: left;
-    }
-    .menu-btn:hover {
-      transform: translateX(4px);
-      background: rgba(14, 116, 144, 0.78);
-      border-left-color: var(--gold);
-    }
-    .menu-btn .ico { font-size: 15px; }
-
-    .center-stage {
-      flex: 1;
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: flex-end;
-      position: relative;
-      min-width: 0;
-    }
-
-    .squad-row {
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-      gap: clamp(8px, 3vw, 28px);
-      position: relative;
-      z-index: 10;
-    }
-
-    .char-slot {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      position: relative;
-    }
-
-    .character-wrapper {
-      position: relative;
-      width: clamp(135px, 22vh, 200px);
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-      cursor: pointer;
-      transform-origin: bottom center;
-    }
-    .character-wrapper.ally-char {
-      width: clamp(115px, 18.5vh, 168px);
-      cursor: default;
-    }
-    .character-wrapper svg {
-      width: 100%;
-      height: auto;
-      filter: drop-shadow(0 14px 18px rgba(0, 0, 0, 0.65));
-    }
-
-    .pedestal {
-      width: clamp(140px, 23vh, 210px);
-      height: 20px;
-      border-radius: 50%;
-      background: radial-gradient(ellipse at center, rgba(56, 189, 248, 0.58), rgba(56, 189, 248, 0.12) 70%);
-      border: 2px solid rgba(186, 230, 253, 0.72);
-      box-shadow: 0 0 22px rgba(56, 189, 248, 0.75);
-      margin-top: -11px;
-      pointer-events: none;
-    }
-    .pedestal.ally-ped {
-      width: clamp(116px, 19vh, 170px);
-      border-color: rgba(250, 204, 21, 0.65);
-      box-shadow: 0 0 18px rgba(250, 204, 21, 0.55);
-    }
-
-    .slot-nametag {
-      margin-top: 5px;
-      font-size: 10px;
-      font-weight: 800;
-      color: #fff;
-      padding: 2px 9px;
-      border-radius: 99px;
-      display: flex;
-      align-items: center;
-      gap: 5px;
-    }
-    .kick-btn {
-      background: rgba(244, 63, 94, 0.85);
-      color: #fff;
-      border: none;
-      border-radius: 50%;
-      width: 15px;
-      height: 15px;
-      font-size: 9px;
-      font-weight: 900;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    #ally-slot { display: none; }
-
-    /* Idle & Emote Animations */
-    @keyframes idleFloat {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-4px); }
-    }
-    .anim-idle { animation: idleFloat 2.8s ease-in-out infinite; }
-
-    @keyframes emoteNamaste {
-      0%, 100% { transform: translateY(0) scale(1); }
-      35%, 65% { transform: translateY(6px) scale(0.96) rotate(2deg); }
-    }
-    .anim-namaste { animation: emoteNamaste 1s ease-in-out 2; }
-
-    @keyframes emoteWave {
-      0%, 100% { transform: rotate(0deg); }
-      25% { transform: rotate(-4deg); }
-      50% { transform: rotate(4deg); }
-      75% { transform: rotate(-3deg); }
-    }
-    .anim-wave { animation: emoteWave 0.6s ease-in-out 3; }
-    @keyframes armWave {
-      0%, 100% { transform: rotate(0deg); }
-      50% { transform: rotate(-34deg); }
-    }
-    .anim-wave #right-arm-group {
-      transform-origin: 174px 128px;
-      animation: armWave 0.28s ease-in-out 6;
-    }
-
-    @keyframes emoteJump {
-      0%, 100% { transform: translateY(0) scaleY(1); }
-      18% { transform: translateY(6px) scaleY(0.91); }
-      45% { transform: translateY(-40px) scaleY(1.06); }
-      68% { transform: translateY(0) scaleY(0.95); }
-      85% { transform: translateY(-16px) scaleY(1.02); }
-    }
-    .anim-jump { animation: emoteJump 1.1s ease 1; }
-
-    @keyframes emoteDance {
-      0%, 100% { transform: translateX(0) rotate(0deg); }
-      20% { transform: translateX(-11px) rotate(-6deg) translateY(-6px); }
-      40% { transform: translateX(11px) rotate(6deg); }
-      60% { transform: translateX(-11px) rotate(-6deg) translateY(-6px); }
-      80% { transform: translateX(11px) rotate(6deg); }
-    }
-    .anim-dance { animation: emoteDance 0.85s ease-in-out 2; }
-
-    @keyframes emoteSalute {
-      0%, 100% { transform: translateY(0); }
-      25%, 75% { transform: translateY(-3px) scale(1.03); }
-    }
-    .anim-salute { animation: emoteSalute 1.2s ease-in-out 1; }
-    .anim-salute #right-arm-group {
-      transform-origin: 174px 128px;
-      transform: rotate(-42deg);
-    }
-
-    @keyframes emoteCrouch {
-      0%, 100% { transform: translateY(0) scaleY(1); }
-      30%, 70% { transform: translateY(18px) scaleY(0.84) scaleX(1.07); }
-    }
-    .anim-crouch { animation: emoteCrouch 1.1s ease-in-out 1; }
-
-    #speech-bubble {
-      position: absolute;
-      top: 4%;
-      left: 50%;
-      transform: translateX(-50%);
-      padding: 6px 14px;
-      border-radius: 16px;
-      font-size: 12px;
-      font-weight: 900;
-      color: #fef08a;
-      border: 1.5px solid var(--gold);
-      background: rgba(8, 25, 48, 0.94);
-      white-space: nowrap;
-      z-index: 42;
-      display: none;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55);
-    }
-
-    /* =====================================================================
-       CIRCULAR RADIAL EMOTE WHEEL (6 Segments + Center Close)
-    ===================================================================== */
-    #radial-emote-overlay {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -56%);
-      width: 256px;
-      height: 256px;
-      z-index: 45;
-      display: none;
-      align-items: center;
-      justify-content: center;
-    }
-    .radial-ring {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(15, 23, 42, 0.35) 26%, rgba(8, 20, 42, 0.88) 28%, rgba(8, 20, 42, 0.94) 100%);
-      border: 2px solid rgba(125, 211, 252, 0.45);
-      box-shadow: 0 0 36px rgba(0, 0, 0, 0.72), inset 0 0 22px rgba(56, 189, 248, 0.25);
-      backdrop-filter: blur(8px);
-    }
-    .radial-center-btn {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      width: 62px;
-      height: 62px;
-      border-radius: 50%;
-      background: rgba(15, 23, 42, 0.95);
-      border: 2px solid rgba(250, 204, 21, 0.7);
-      color: var(--gold);
-      font-size: 20px;
-      cursor: pointer;
-      z-index: 3;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-    }
-    .radial-center-btn span { font-size: 8px; font-weight: 800; color: #cbd5e1; margin-top: 1px; }
-    .radial-center-btn:hover { background: var(--rose); border-color: #fff; color: #fff; }
-
-    .radial-seg {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      width: 68px;
-      height: 54px;
-      margin: -27px 0 0 -34px;
-      border-radius: 12px;
-      background: rgba(15, 35, 66, 0.92);
-      border: 1px solid rgba(125, 211, 252, 0.35);
-      color: #fff;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 2px;
-      font-size: 10px;
-      font-weight: 800;
-      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
-    }
-    .radial-seg .r-ico { font-size: 19px; line-height: 1; }
-    .radial-seg:hover { background: var(--gold); color: #0f172a; border-color: #fff; z-index: 4; }
-    .r-pos-0 { transform: rotate(0deg)   translateY(-86px) rotate(0deg); }
-    .r-pos-1 { transform: rotate(60deg)  translateY(-86px) rotate(-60deg); }
-    .r-pos-2 { transform: rotate(120deg) translateY(-86px) rotate(-120deg); }
-    .r-pos-3 { transform: rotate(180deg) translateY(-86px) rotate(-180deg); }
-    .r-pos-4 { transform: rotate(240deg) translateY(-86px) rotate(-240deg); }
-    .r-pos-5 { transform: rotate(300deg) translateY(-86px) rotate(-300deg); }
-
-    /* =====================================================================
-       RIGHT-SIDE FRIEND STRIP & EXPANDABLE DRAWER
-    ===================================================================== */
-    .friend-strip {
-      width: 68px;
-      max-height: 62vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 6px 4px;
-      gap: 7px;
-      z-index: 15;
-      flex-shrink: 0;
-    }
-    .strip-toggle {
-      width: 100%;
-      background: rgba(250, 204, 21, 0.2);
-      border: 1px solid rgba(250, 204, 21, 0.6);
-      color: var(--gold);
-      border-radius: 6px;
-      padding: 4px 0;
-      font-size: 13px;
-      font-weight: 900;
-      cursor: pointer;
-    }
-    .strip-toggle:hover { background: var(--gold); color: #0f172a; }
-    .strip-list {
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-      overflow-y: auto;
-      width: 100%;
-      align-items: center;
-    }
-    .strip-item {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      width: 100%;
-      gap: 2px;
-    }
-    .strip-av {
-      position: relative;
-      width: 38px;
-      height: 38px;
-      border-radius: 8px;
-      background: #0f172a;
-      border: 1.5px solid var(--cyan);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 20px;
-      cursor: pointer;
-    }
-    .strip-plus {
-      position: absolute;
-      top: -5px;
-      right: -5px;
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      background: var(--emerald);
-      color: #052e16;
-      border: 1.5px solid #0f172a;
-      font-size: 12px;
-      font-weight: 900;
-      line-height: 1;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .strip-plus:hover { background: var(--gold); }
-    .strip-name {
-      font-size: 8.5px;
-      font-weight: 700;
-      color: var(--muted);
-      max-width: 58px;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-
-    #friend-drawer {
-      position: fixed;
-      top: 0;
-      right: -360px;
-      width: min(340px, 92vw);
-      height: 100vh;
-      background: var(--glass-strong);
-      border-left: 2px solid var(--cyan-soft);
-      z-index: 65;
-      display: flex;
-      flex-direction: column;
-      transition: right 0.25s ease;
-      box-shadow: -12px 0 36px rgba(0, 0, 0, 0.72);
-    }
-    #friend-drawer.open { right: 0; }
-    .drawer-head {
-      padding: 12px;
-      background: rgba(15, 23, 42, 0.95);
-      border-bottom: 1px solid rgba(125, 211, 252, 0.25);
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .drawer-top-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-    .drawer-title { font-size: 13px; font-weight: 900; color: var(--gold); letter-spacing: 0.6px; }
-    .teamcode-btn {
-      background: linear-gradient(90deg, #0284c7, #0369a1);
-      color: #fff;
-      border: 1px solid #38bdf8;
-      border-radius: 6px;
-      padding: 5px 8px;
-      font-size: 10px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-    .teamcode-btn:hover { background: var(--gold); color: #0f172a; border-color: var(--gold); }
-    .drawer-list {
-      flex: 1;
-      overflow-y: auto;
-      padding: 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .rich-friend-card {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 8px;
-      border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
-    }
-    .rfc-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
-    .rfc-av {
-      position: relative;
-      width: 38px;
-      height: 38px;
-      border-radius: 8px;
-      background: rgba(15, 23, 42, 0.85);
-      border: 1.5px solid var(--gold);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 20px;
-      flex-shrink: 0;
-    }
-    .status-dot {
-      position: absolute;
-      bottom: -2px;
-      right: -2px;
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      border: 1.5px solid #0f172a;
-    }
-    .dot-online { background: var(--emerald); }
-    .dot-quiz { background: var(--gold); }
-    .dot-offline { background: #64748b; }
-    .rfc-info { min-width: 0; }
-    .rfc-name { font-size: 12px; font-weight: 800; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .rfc-meta { font-size: 9.5px; color: #e2e8f0; margin-top: 2px; }
-    .invite-glow-btn {
-      background: linear-gradient(180deg, #34d399, #10b981);
-      color: #052e16;
-      border: 1px solid #a7f3d0;
-      border-radius: 7px;
-      padding: 6px 10px;
-      font-size: 11px;
-      font-weight: 900;
-      cursor: pointer;
-      box-shadow: 0 0 12px rgba(16, 185, 129, 0.55);
-      flex-shrink: 0;
-    }
-    .invite-glow-btn:hover { background: var(--gold); border-color: #fff; color: #0f172a; }
-    .drawer-foot {
-      padding: 10px;
-      border-top: 1px solid rgba(125, 211, 252, 0.25);
-      background: rgba(15, 23, 42, 0.95);
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
-
-    /* Bottom Bar */
-    .bottom-bar {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 10px;
-      z-index: 20;
-    }
-    .bottom-info {
-      padding: 6px 12px;
-      font-size: 11px;
-      color: var(--muted);
-      font-weight: 600;
-    }
-    .bottom-info b { color: var(--gold); }
-
-    #start-quiz-btn {
-      background: linear-gradient(180deg, #fef08a 0%, #facc15 50%, #eab308 100%);
-      color: #1c1917;
-      border: 2px solid #fffbeb;
-      border-radius: 10px;
-      padding: 12px 24px;
-      font-size: 15px;
-      font-weight: 900;
-      letter-spacing: 1px;
-      cursor: pointer;
-      box-shadow: 0 0 22px rgba(250, 204, 21, 0.72), inset 0 2px 0 rgba(255, 255, 255, 0.7);
-      animation: startPulse 1.8s ease-in-out infinite;
-      text-transform: uppercase;
-    }
-    #start-quiz-btn.ready-mode {
-      background: linear-gradient(180deg, #6ee7b7 0%, #10b981 55%, #059669 100%);
-      color: #022c22;
-      box-shadow: 0 0 24px rgba(16, 185, 129, 0.85);
-    }
-    @keyframes startPulse {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.03); }
-    }
-
-    /* =====================================================================
-       FULL-SCREEN PROFILE & VAULT OVERLAY
-    ===================================================================== */
-    #profile-screen {
-      position: fixed;
-      inset: 0;
-      z-index: 70;
-      display: none;
-      flex-direction: column;
-      background: linear-gradient(135deg, #061326 0%, #0d2b52 55%, #050f20 100%);
-    }
-    .prof-topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 12px 16px;
-      background: rgba(15, 23, 42, 0.92);
-      border-bottom: 1px solid rgba(125, 211, 252, 0.25);
-    }
-    .prof-layout { flex: 1; display: flex; min-height: 0; overflow: hidden; }
-    .prof-tabs {
-      width: 155px;
-      background: rgba(8, 22, 44, 0.88);
-      border-right: 1px solid rgba(125, 211, 252, 0.2);
-      display: flex;
-      flex-direction: column;
-      padding: 12px 8px;
-      gap: 6px;
-      flex-shrink: 0;
-    }
-    .prof-tab {
-      background: transparent;
-      border: 1px solid transparent;
-      border-left: 3px solid transparent;
-      color: #cbd5e1;
-      padding: 10px;
-      font-size: 11px;
-      font-weight: 800;
-      text-align: left;
-      border-radius: 6px;
-      cursor: pointer;
-    }
-    .prof-tab.active {
-      background: rgba(250, 204, 21, 0.14);
-      border-left-color: var(--gold);
-      color: var(--gold);
-    }
-    .prof-content {
-      flex: 1;
-      padding: 16px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-    .ff-player-card {
-      position: relative;
-      border-radius: 14px;
-      padding: 18px;
-      border: 2px solid rgba(250, 204, 21, 0.55);
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-    .ff-card-left { display: flex; align-items: center; gap: 14px; }
-    .ff-av-big {
-      position: relative;
-      width: 78px;
-      height: 78px;
-      border-radius: 12px;
-      background: rgba(15, 23, 42, 0.85);
-      border: 3px solid var(--gold);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 42px;
-    }
-    .ff-pin-big {
-      position: absolute;
-      top: -10px;
-      right: -10px;
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      background: #0f172a;
-      border: 2px solid var(--gold);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 16px;
-    }
-    .like-btn {
-      background: rgba(244, 63, 94, 0.2);
-      border: 1.5px solid #fb7185;
-      color: #ffe4e6;
-      border-radius: 8px;
-      padding: 7px 12px;
-      font-size: 12px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-    .like-btn:hover { background: #f43f5e; color: #fff; }
-    .emblem-row { display: flex; gap: 10px; flex-wrap: wrap; }
-    .emblem-card {
-      flex: 1;
-      min-width: 110px;
-      background: rgba(15, 23, 42, 0.78);
-      border: 1px solid rgba(125, 211, 252, 0.3);
-      border-radius: 10px;
-      padding: 10px;
-      text-align: center;
-    }
-    .vault-subtabs { display: flex; gap: 8px; flex-wrap: wrap; }
-    .vault-grid {
+        radial-gradient(circle at 50% 62%, rgba(84, 214, 255, 0.25), transparent 45%),
+        linear-gradient(180deg, #1b4b7a 0%, #2c78a8 42%, #8bd6f0 68%, #16557a 100%);
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
-      gap: 10px;
+      grid-template-columns: 210px 1fr 220px;
+      grid-template-rows: 74px 1fr 44px 66px;
+      gap: 8px; padding: 10px 12px;
     }
-    .vault-item {
-      background: rgba(15, 23, 42, 0.82);
-      border: 2px solid rgba(125, 211, 252, 0.28);
-      border-radius: 10px;
-      padding: 10px 6px;
-      text-align: center;
-      cursor: pointer;
-      transition: transform 0.12s ease, border-color 0.15s ease;
-    }
-    .vault-item:hover { transform: translateY(-2px); border-color: var(--cyan); }
-    .vault-item.selected { border-color: var(--gold); background: rgba(250, 204, 21, 0.16); }
-    .vault-banner-swatch {
-      width: 100%;
-      height: 36px;
-      border-radius: 6px;
-      margin-bottom: 5px;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-    }
-
-    /* =====================================================================
-       QUIZ OVERLAY FLOW
-    ===================================================================== */
-    #quiz-screen {
-      position: fixed;
-      inset: 0;
-      z-index: 75;
-      display: none;
-      flex-direction: column;
-      background: linear-gradient(180deg, #071933 0%, #0d2b52 55%, #061428 100%);
-      padding: 14px;
-      overflow-y: auto;
-    }
-    .quiz-container { width: 100%; max-width: 740px; margin: auto; padding: 18px; border-radius: 14px; }
-    .quiz-topbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
-    .quiz-title { font-size: 17px; font-weight: 900; color: var(--gold); letter-spacing: 0.4px; }
-    .btn-ghost {
-      background: rgba(255, 255, 255, 0.12);
-      color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      border-radius: 8px;
-      padding: 7px 12px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .btn-ghost:hover { background: rgba(255, 255, 255, 0.22); }
-    .btn-gold {
-      background: linear-gradient(180deg, #fde047, #eab308);
-      color: #0f172a;
-      border: none;
-      border-radius: 8px;
-      padding: 9px 16px;
-      font-size: 12px;
-      font-weight: 900;
-      cursor: pointer;
-    }
-
-    .grid-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 11px; margin-top: 10px; }
-    .select-card {
-      background: rgba(15, 23, 42, 0.78);
-      border: 1.5px solid rgba(56, 189, 248, 0.4);
-      border-radius: 12px;
-      padding: 15px 10px;
-      text-align: center;
-      cursor: pointer;
-      transition: transform 0.15s ease, border-color 0.2s ease;
-    }
-    .select-card:hover { transform: translateY(-3px); border-color: var(--gold); background: rgba(14, 116, 144, 0.45); }
-    .select-card .card-ico { font-size: 28px; margin-bottom: 6px; }
-    .select-card .card-title { font-size: 14px; font-weight: 800; color: #fff; }
-    .select-card .card-sub { font-size: 11px; color: var(--muted); margin-top: 3px; }
-
-    .battle-hud { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
-    .hp-wrap { flex: 1; min-width: 140px; }
-    .hp-label { display: flex; justify-content: space-between; font-size: 11px; font-weight: 800; margin-bottom: 4px; }
-    .hp-track { width: 100%; height: 12px; background: #0f172a; border-radius: 99px; border: 1px solid rgba(255, 255, 255, 0.25); overflow: hidden; }
-    .hp-bar { height: 100%; width: 100%; background: linear-gradient(90deg, #ef4444, #22c55e); transition: width 0.3s ease; }
-    .timer-pill { padding: 6px 12px; border-radius: 8px; background: rgba(15, 23, 42, 0.9); border: 1.5px solid var(--cyan); font-size: 14px; font-weight: 900; color: var(--gold); }
-    .question-box { background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(125, 211, 252, 0.3); border-radius: 12px; padding: 16px; margin-bottom: 14px; }
-    .q-meta { font-size: 11px; color: var(--cyan); font-weight: 700; margin-bottom: 6px; }
-    .q-text { font-size: 16px; font-weight: 800; line-height: 1.45; color: #fff; }
-    .options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .opt-btn {
-      background: rgba(15, 23, 42, 0.82);
-      border: 1.5px solid rgba(125, 211, 252, 0.35);
-      color: #f8fafc;
-      border-radius: 10px;
-      padding: 12px;
-      font-size: 13px;
-      font-weight: 700;
-      text-align: left;
-      cursor: pointer;
-    }
-    .opt-btn:hover:not(:disabled) { border-color: var(--gold); background: rgba(30, 64, 175, 0.45); }
-    .opt-correct { background: rgba(16, 185, 129, 0.32) !important; border-color: #34d399 !important; }
-    .opt-wrong { background: rgba(244, 63, 94, 0.32) !important; border-color: #fb7185 !important; }
-    .feedback-bar { margin-top: 12px; min-height: 22px; font-size: 13px; font-weight: 800; text-align: center; }
-
-    .result-box { text-align: center; padding: 14px 8px; }
-    .result-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 16px 0; }
-    .stat-card { background: rgba(15, 23, 42, 0.78); border: 1px solid rgba(125, 211, 252, 0.25); border-radius: 10px; padding: 10px; }
-    .stat-val { font-size: 20px; font-weight: 900; color: var(--gold); }
-    .stat-lbl { font-size: 10px; color: var(--muted); margin-top: 2px; }
-
-    /* Modals & Toast */
-    #modal-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(2, 6, 23, 0.78);
-      backdrop-filter: blur(4px);
-      z-index: 85;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 14px;
-    }
-    .modal-box { width: 100%; max-width: 440px; max-height: 85vh; display: flex; flex-direction: column; border: 1.5px solid rgba(250, 204, 21, 0.55); overflow: hidden; }
-    .modal-head { display: flex; align-items: center; justify-content: space-between; padding: 12px 14px; background: rgba(15, 23, 42, 0.94); border-bottom: 1px solid rgba(125, 211, 252, 0.25); }
-    .modal-title { font-size: 14px; font-weight: 900; color: var(--gold); }
-    .modal-close { background: none; border: none; color: #cbd5e1; font-size: 18px; cursor: pointer; }
-    .modal-body { padding: 14px; overflow-y: auto; font-size: 13px; }
-    .input-field { width: 100%; background: rgba(15, 23, 42, 0.9); border: 1px solid rgba(56, 189, 248, 0.5); border-radius: 8px; color: #fff; padding: 8px 10px; font-size: 12px; outline: none; }
-    .input-field:focus { border-color: var(--gold); }
-    .list-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: rgba(15, 23, 42, 0.72); border: 1px solid rgba(125, 211, 252, 0.2); border-radius: 8px; padding: 9px 10px; margin-bottom: 8px; }
-
-    #toast {
-      position: fixed;
-      top: 16px;
-      left: 50%;
-      transform: translateX(-50%) translateY(-20px);
-      background: rgba(8, 25, 48, 0.96);
-      color: var(--gold);
-      border: 1.5px solid var(--gold);
-      border-radius: 99px;
-      padding: 8px 16px;
-      font-size: 12px;
-      font-weight: 800;
-      z-index: 120;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.25s ease, transform 0.25s ease;
-    }
-    #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-
-    @media (max-width: 720px) {
-      .left-menu { width: 94px; }
-      .menu-btn { padding: 7px 7px; font-size: 9.5px; }
-      .brand-tag, .bottom-info { display: none; }
-      .options-grid { grid-template-columns: 1fr; }
-      .prof-tabs { width: 108px; }
-    }
-    @media (max-width: 520px) {
-      .prof-layout { flex-direction: column; }
-      .prof-tabs { width: 100%; flex-direction: row; overflow-x: auto; border-right: none; border-bottom: 1px solid rgba(125, 211, 252, 0.2); }
-      .profile-card { min-width: 175px; }
-      .character-wrapper { width: 120px; }
-      .character-wrapper.ally-char { width: 100px; }
-      #start-quiz-btn { padding: 10px 14px; font-size: 12px; }
+    .glass { background: rgba(8, 20, 38, 0.62); border: 1px solid rgba(165, 232, 255, 0.35); backdrop-filter: blur(8px); border-radius: 8px; }
+    .top-left { grid-column: 1 / 2; grid-row: 1 / 2; display: flex; align-items: center; gap: 8px; padding: 8px; }
+    .avatar-box { width: 48px; height: 48px; border-radius: 8px; background: linear-gradient(135deg, #ffb703, #fb8500); display: grid; place-items: center; font-weight: 800; color: #111; }
+    .uid-pill { font-size: 11px; color: #bae6fd; margin-top: 2px; cursor: pointer; }
+    .top-center { grid-column: 2 / 3; grid-row: 1 / 2; display: flex; align-items: center; justify-content: center; gap: 10px; }
+    .badge-btn { padding: 8px 14px; border-radius: 999px; border: 1px solid #fde047; background: rgba(245, 158, 11, 0.22); color: #fef08a; font-weight: 700; font-size: 12px; cursor: pointer; }
+    .top-right { grid-column: 3 / 4; grid-row: 1 / 2; display: flex; align-items: center; justify-content: flex-end; gap: 8px; }
+    .left-rail { grid-column: 1 / 2; grid-row: 2 / 3; display: flex; flex-direction: column; gap: 8px; justify-content: flex-start; padding-top: 10px; }
+    .banner-card { padding: 10px; font-weight: 800; font-size: 13px; letter-spacing: 0.4px; }
+    .side-btn { padding: 10px 12px; text-align: left; font-weight: 700; font-size: 13px; cursor: pointer; }
+    .stage { grid-column: 2 / 3; grid-row: 2 / 3; position: relative; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 12px; cursor: pointer; }
+    .ice-ring { position: absolute; bottom: 8px; width: 320px; max-width: 85%; height: 54px; border-radius: 50%; background: radial-gradient(circle, rgba(125,211,252,0.75), rgba(14,165,233,0.1) 70%, transparent); border: 2px solid rgba(224,242,254,0.65); }
+    .chars { position: relative; z-index: 2; display: flex; align-items: flex-end; gap: 16px; }
+    .speech { position: absolute; top: 14%; left: 50%; transform: translateX(-50%); background: rgba(7, 20, 38, 0.9); border: 1px solid #38bdf8; padding: 6px 14px; border-radius: 999px; font-size: 13px; font-weight: 700; display: none; z-index: 10; }
+    .emote-ring { position: absolute; top: 24%; left: 50%; transform: translate(-50%, -50%); width: 210px; height: 210px; border-radius: 50%; background: rgba(6, 18, 34, 0.85); border: 2px solid #facc15; display: none; flex-wrap: wrap; align-content: center; justify-content: center; gap: 6px; padding: 14px; z-index: 12; }
+    .emote-ring button { padding: 6px 10px; border-radius: 999px; border: 1px solid #7dd3fc; background: #0f294a; color: #fff; font-size: 11px; font-weight: 700; cursor: pointer; }
+    .right-rail { grid-column: 3 / 4; grid-row: 2 / 3; display: flex; flex-direction: column; gap: 8px; overflow: hidden; }
+    .event-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .event-mini { padding: 6px; font-size: 10px; text-align: center; font-weight: 700; }
+    .friends-box { flex: 1; padding: 8px; display: flex; flex-direction: column; gap: 6px; overflow-y: auto; }
+    .friend-row { display: flex; align-items: center; justify-content: space-between; padding: 6px 8px; border-radius: 6px; background: rgba(255,255,255,0.06); font-size: 12px; }
+    .invite-btn { background: #16a34a; color: #fff; border: none; border-radius: 4px; padding: 3px 8px; font-size: 11px; font-weight: 700; cursor: pointer; }
+    .ticker { grid-column: 1 / 3; grid-row: 3 / 4; display: flex; align-items: center; padding: 0 12px; font-size: 12px; color: #e0f2fe; }
+    .mode-box { grid-column: 3 / 4; grid-row: 3 / 5; display: flex; align-items: center; justify-content: space-between; padding: 8px 12px; gap: 8px; }
+    .start-btn { flex: 1; height: 100%; border: none; border-radius: 8px; background: linear-gradient(180deg, #fde047, #f59e0b); color: #111827; font-size: 20px; font-weight: 900; letter-spacing: 1px; cursor: pointer; }
+    .bottom-bar { grid-column: 1 / 3; grid-row: 4 / 5; display: flex; align-items: center; gap: 8px; }
+    .bottom-btn { flex: 1; height: 100%; font-weight: 800; font-size: 12px; cursor: pointer; border: 1px solid rgba(165,232,255,0.35); background: rgba(8,20,38,0.75); color: #fff; border-radius: 8px; }
+    .modal { position: fixed; inset: 0; background: rgba(3, 10, 20, 0.82); display: none; align-items: center; justify-content: center; z-index: 30; padding: 16px; }
+    .modal-card { width: 100%; max-width: 560px; max-height: 85dvh; overflow-y: auto; padding: 18px; border-radius: 12px; background: #0b1f3a; border: 1px solid #38bdf8; }
+    .opt-btn { width: 100%; text-align: left; padding: 10px 12px; margin-top: 8px; border-radius: 8px; border: 1px solid #334155; background: #0f172a; color: #fff; cursor: pointer; }
+    .anim-jump { animation: jump 0.6s ease; }
+    @keyframes jump { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-28px)} }
+    @media (max-width: 820px) {
+      .lobby { grid-template-columns: 120px 1fr 135px; padding: 6px; gap: 6px; }
+      .start-btn { font-size: 16px; }
     }
   </style>
 </head>
 <body>
-  <div id="app">
-    <div class="aurora"></div>
-    <svg class="castle-bg" viewBox="0 0 800 320" xmlns="http://www.w3.org/2000/svg">
-      <path d="M0 320 L0 260 L60 220 L110 250 L160 180 L195 210 L240 120 L275 185 L315 150 L360 75 L400 20 L440 75 L485 150 L525 185 L560 120 L605 210 L640 180 L690 250 L740 220 L800 260 L800 320 Z" fill="rgba(186,230,253,0.22)" />
-      <path d="M350 320 L350 140 L400 40 L450 140 L450 320 Z" fill="rgba(56,189,248,0.2)" />
-      <rect x="386" y="135" width="28" height="44" rx="14" fill="rgba(255,255,255,0.28)" />
-    </svg>
-    <div class="ice-floor"></div>
-    <div class="snow-container" id="snow-layer"></div>
-
-    <!-- =================================================================
-         1. LOBBY SCREEN
-    ================================================================== -->
-    <div id="lobby-screen">
-      <header class="top-bar">
-        <div id="profile-card" class="profile-card banner-frost" data-action="open-profile-gallery" title="Open Profile & Vault">
-          <div class="avatar-box">
-            <span id="hud-avatar">🎓</span>
-            <span class="pin-mini" id="hud-pin">🏅</span>
-            <span class="lvl-badge" id="hud-level">Lv.12</span>
-          </div>
-          <div class="profile-info">
-            <div class="profile-name" id="hud-name">SR GAMER</div>
-            <div class="uid-row">
-              <span>UID: <b id="hud-uid">482910</b></span>
-              <button type="button" class="copy-btn" data-action="copy-uid">COPY</button>
-            </div>
-            <div class="xp-bar"><div class="xp-fill" id="hud-xp-fill"></div></div>
-          </div>
-        </div>
-
-        <div class="top-resources">
-          <button type="button" class="history-shortcut-btn" data-action="open-history-100">🏛️ HISTORY 100 MCQ</button>
-          <div class="glass res-pill">🪙 <span id="hud-coins">1250</span></div>
-          <div class="glass res-pill">⚡ <span id="hud-xp">450</span> XP</div>
-          <div class="glass brand-tag">SUDARSHAN ACADEMY</div>
-        </div>
-      </header>
-
-      <main class="middle-stage">
-        <nav class="left-menu">
-          <button type="button" class="glass menu-btn" data-action="open-modal" data-modal="store"><span class="ico">🛒</span> STORE</button>
-          <button type="button" class="glass menu-btn" data-action="open-modal" data-modal="missions"><span class="ico">🎯</span> MISSIONS</button>
-          <button type="button" class="glass menu-btn" data-action="open-modal" data-modal="events"><span class="ico">🎉</span> EVENTS</button>
-          <button type="button" class="glass menu-btn" data-action="open-profile-vault"><span class="ico">🎒</span> VAULT</button>
-        </nav>
-
-        <section class="center-stage">
-          <div id="speech-bubble">Namaste! 🙏</div>
-
-          <div id="radial-emote-overlay">
-            <div class="radial-ring">
-              <button type="button" class="radial-seg r-pos-0" data-emote="wave"><span class="r-ico">👋</span>Hi/Wave</button>
-              <button type="button" class="radial-seg r-pos-1" data-emote="namaste"><span class="r-ico">🙏</span>Namaste</button>
-              <button type="button" class="radial-seg r-pos-2" data-emote="jump"><span class="r-ico">🎉</span>Jump</button>
-              <button type="button" class="radial-seg r-pos-3" data-emote="dance"><span class="r-ico">🕺</span>Dance</button>
-              <button type="button" class="radial-seg r-pos-4" data-emote="salute"><span class="r-ico">🫡</span>Salute</button>
-              <button type="button" class="radial-seg r-pos-5" data-emote="crouch"><span class="r-ico">🧎</span>Crouch</button>
-              <button type="button" class="radial-center-btn" data-action="toggle-emote-wheel">🔒<span>CLOSE</span></button>
-            </div>
-          </div>
-
-          <div class="squad-row">
-            <div class="char-slot">
-              <div id="character-wrapper" class="character-wrapper anim-idle" data-action="toggle-emote-wheel" title="Tap for Radial Emotes">
-                <svg viewBox="0 0 260 390" xmlns="http://www.w3.org/2000/svg">
-                  <defs>
-                    <linearGradient id="skin1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f6c79c" /><stop offset="100%" stop-color="#e3a876" /></linearGradient>
-                    <linearGradient id="blazer1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1e40af" /><stop offset="100%" stop-color="#172554" /></linearGradient>
-                    <linearGradient id="bag1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ef4444" /><stop offset="100%" stop-color="#991b1b" /></linearGradient>
-                  </defs>
-                  <rect x="74" y="102" width="112" height="106" rx="18" fill="url(#bag1)" stroke="#7f1d1d" stroke-width="3" />
-                  <rect x="92" y="116" width="76" height="28" rx="8" fill="#dc2626" stroke="#fca5a5" stroke-width="1.5" />
-                  <rect x="96" y="232" width="30" height="118" rx="8" fill="#334155" />
-                  <rect x="134" y="232" width="30" height="118" rx="8" fill="#334155" />
-                  <ellipse cx="111" cy="354" rx="20" ry="10" fill="#0f172a" />
-                  <ellipse cx="149" cy="354" rx="20" ry="10" fill="#0f172a" />
-                  <rect x="86" y="114" width="88" height="122" rx="16" fill="url(#blazer1)" stroke="#60a5fa" stroke-width="2" />
-                  <polygon points="112,114 148,114 130,178" fill="#f8fafc" />
-                  <polygon points="126,120 134,120 136,154 130,168 124,154" fill="#dc2626" />
-                  <path d="M98 114 L98 205" stroke="#b91c1c" stroke-width="9" stroke-linecap="round" />
-                  <path d="M162 114 L162 205" stroke="#b91c1c" stroke-width="9" stroke-linecap="round" />
-                  <rect x="86" y="226" width="88" height="10" fill="#0f172a" />
-                  <rect x="122" y="225" width="16" height="12" rx="2" fill="#facc15" />
-                  <path d="M88 128 L66 184 L102 188" fill="none" stroke="#1e3a8a" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" />
-                  <g transform="translate(64, 152) rotate(-14)">
-                    <rect x="0" y="0" width="44" height="54" rx="4" fill="#facc15" stroke="#854d0e" stroke-width="2.5" />
-                    <rect x="6" y="6" width="32" height="42" rx="2" fill="#fefce8" />
-                    <line x1="11" y1="16" x2="33" y2="16" stroke="#94a3b8" stroke-width="2" />
-                    <line x1="11" y1="24" x2="33" y2="24" stroke="#94a3b8" stroke-width="2" />
-                    <line x1="11" y1="32" x2="27" y2="32" stroke="#94a3b8" stroke-width="2" />
-                  </g>
-                  <circle cx="96" cy="188" r="9" fill="url(#skin1)" />
-                  <g id="right-arm-group">
-                    <path d="M172 128 L194 182 L162 172" fill="none" stroke="#1e3a8a" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" />
-                    <g transform="translate(154, 140) rotate(32)">
-                      <rect x="0" y="0" width="8" height="44" rx="3" fill="#f59e0b" stroke="#78350f" stroke-width="1.5" />
-                      <polygon points="0,44 8,44 4,56" fill="#e2e8f0" />
-                      <polygon points="3,52 5,52 4,57" fill="#0f172a" />
-                      <rect x="0" y="6" width="8" height="5" fill="#38bdf8" />
-                    </g>
-                    <circle cx="164" cy="172" r="9" fill="url(#skin1)" />
-                  </g>
-                  <rect x="120" y="96" width="20" height="22" rx="6" fill="url(#skin1)" />
-                  <circle cx="130" cy="68" r="34" fill="url(#skin1)" stroke="#b4784d" stroke-width="1.5" />
-                  <path d="M96 64 C94 28, 166 24, 164 64 C156 46, 134 42, 108 50 Z" fill="#1e293b" />
-                  <circle cx="118" cy="68" r="3.5" fill="#0f172a" />
-                  <circle cx="142" cy="68" r="3.5" fill="#0f172a" />
-                  <circle cx="119" cy="67" r="1.2" fill="#fff" />
-                  <circle cx="143" cy="67" r="1.2" fill="#fff" />
-                  <path d="M121 82 Q130 90 139 82" fill="none" stroke="#9a3412" stroke-width="2.5" stroke-linecap="round" />
-                </svg>
-              </div>
-              <div class="pedestal"></div>
-              <div class="glass slot-nametag" data-action="toggle-emote-wheel" style="cursor:pointer;color:var(--gold);">
-                <span id="stage-player-name">SR GAMER</span> • EMOTES
-              </div>
-            </div>
-
-            <div class="char-slot" id="ally-slot">
-              <div class="character-wrapper ally-char anim-idle">
-                <svg viewBox="0 0 260 390" xmlns="http://www.w3.org/2000/svg">
-                  <rect x="74" y="102" width="112" height="106" rx="18" fill="#0284c7" stroke="#0c4a6e" stroke-width="3" />
-                  <rect x="96" y="232" width="30" height="118" rx="8" fill="#1e293b" />
-                  <rect x="134" y="232" width="30" height="118" rx="8" fill="#1e293b" />
-                  <ellipse cx="111" cy="354" rx="20" ry="10" fill="#0f172a" />
-                  <ellipse cx="149" cy="354" rx="20" ry="10" fill="#0f172a" />
-                  <rect x="86" y="114" width="88" height="122" rx="16" fill="#047857" stroke="#6ee7b7" stroke-width="2" />
-                  <polygon points="112,114 148,114 130,176" fill="#f8fafc" />
-                  <polygon points="126,120 134,120 136,154 130,168 124,154" fill="#facc15" />
-                  <path d="M98 114 L98 205" stroke="#0369a1" stroke-width="9" stroke-linecap="round" />
-                  <path d="M162 114 L162 205" stroke="#0369a1" stroke-width="9" stroke-linecap="round" />
-                  <path d="M88 128 L68 184 L100 188" fill="none" stroke="#065f46" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" />
-                  <path d="M172 128 L192 182 L162 174" fill="none" stroke="#065f46" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" />
-                  <circle cx="96" cy="188" r="9" fill="#f1c27d" />
-                  <circle cx="164" cy="174" r="9" fill="#f1c27d" />
-                  <rect x="120" y="96" width="20" height="22" rx="6" fill="#f1c27d" />
-                  <circle cx="130" cy="68" r="34" fill="#f1c27d" stroke="#a16207" stroke-width="1.5" />
-                  <path d="M96 64 C94 26, 166 24, 164 64 C150 44, 130 40, 108 48 Z" fill="#312e81" />
-                  <circle cx="118" cy="68" r="3.5" fill="#0f172a" />
-                  <circle cx="142" cy="68" r="3.5" fill="#0f172a" />
-                  <path d="M121 82 Q130 89 139 82" fill="none" stroke="#7c2d12" stroke-width="2.5" stroke-linecap="round" />
-                </svg>
-              </div>
-              <div class="pedestal ally-ped"></div>
-              <div class="glass slot-nametag">
-                <span id="ally-name">Friend</span>
-                <button type="button" class="kick-btn" data-action="remove-ally" title="Remove from squad">✕</button>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <aside class="glass friend-strip">
-          <button type="button" class="strip-toggle" data-action="open-drawer" title="Expand Friends">&lt;</button>
-          <div id="strip-list" class="strip-list"></div>
-        </aside>
-      </main>
-
-      <footer class="bottom-bar">
-        <div class="glass bottom-info">
-          Class 12 Battle • <b>History • Geography • Polity • Hindi • English</b>
-        </div>
-        <button type="button" id="start-quiz-btn" data-action="open-quiz-flow">⚡ SUDARSHAN ACADEMY</button>
-      </footer>
-    </div>
-
-    <!-- =================================================================
-         2. EXPANDABLE RIGHT-SIDE FRIEND DRAWER
-    ================================================================== -->
-    <aside id="friend-drawer">
-      <div class="drawer-head">
-        <div class="drawer-top-row">
-          <span class="drawer-title">👥 FRIENDS & SQUAD</span>
-          <div style="display:flex;gap:6px;align-items:center;">
-            <button type="button" class="teamcode-btn" data-action="copy-uid">TEAM CODE</button>
-            <button type="button" class="modal-close" data-action="close-drawer">✕</button>
-          </div>
-        </div>
-        <input id="drawer-search" class="input-field" placeholder="Search 6-digit UID or Name..." />
-      </div>
-      <div id="drawer-list" class="drawer-list"></div>
-      <div class="drawer-foot">
-        <button type="button" class="btn-ghost" style="width:100%;border-color:#38bdf8;color:#7dd3fc;" data-action="open-modal" data-modal="add-friend">+ ADD FRIEND BY UID</button>
-        <button type="button" class="btn-gold" style="width:100%;" data-action="open-modal" data-modal="leaderboard">🏆 CLASS 12 LEADERBOARD</button>
-      </div>
-    </aside>
-
-    <!-- =================================================================
-         3. FULL-SCREEN PROFILE & VAULT OVERLAY
-    ================================================================== -->
-    <div id="profile-screen">
-      <div class="prof-topbar">
-        <div class="quiz-title">STUDENT PROFILE — SUDARSHAN ACADEMY</div>
-        <button type="button" class="btn-ghost" data-action="close-profile">← Back to Lobby</button>
-      </div>
-      <div class="prof-layout">
-        <div class="prof-tabs">
-          <button type="button" class="prof-tab active" data-prof-tab="GALLERY">🖼️ GALLERY</button>
-          <button type="button" class="prof-tab" data-prof-tab="OVERVIEW">📊 OVERVIEW</button>
-          <button type="button" class="prof-tab" data-prof-tab="HISTORY">🕒 HISTORY</button>
-          <button type="button" class="prof-tab" data-prof-tab="VAULT">🎒 VAULT → PROFILE</button>
-        </div>
-        <div class="prof-content" id="prof-content"></div>
+  <div class="lobby">
+    <div class="glass top-left">
+      <div class="avatar-box" id="avatarBadge">SR</div>
+      <div>
+        <div style="font-weight:800;font-size:13px;" id="playerName">SR GAMER</div>
+        <div class="uid-pill" id="uidPill" title="Copy UID">UID: 482910</div>
       </div>
     </div>
 
-    <!-- =================================================================
-         4. QUIZ BATTLE SCREEN
-    ================================================================== -->
-    <div id="quiz-screen">
-      <div class="glass quiz-container" id="quiz-container"></div>
+    <div class="top-center">
+      <button class="badge-btn" id="openHistory100">HISTORY 100 MCQ</button>
     </div>
 
-    <!-- Modals Overlay -->
-    <div id="modal-overlay">
-      <div class="glass modal-box">
-        <div class="modal-head">
-          <div class="modal-title" id="modal-title">MODAL</div>
-          <button type="button" class="modal-close" data-action="close-modal">✕</button>
-        </div>
-        <div class="modal-body" id="modal-body"></div>
+    <div class="glass top-right" style="padding:0 12px;font-size:12px;font-weight:700;">
+      <span>Lv.15</span>
+    </div>
+
+    <div class="left-rail">
+      <div class="glass banner-card">WINTERLANDS<br><span style="color:#7dd3fc;font-size:11px;">CLASS 12 BATTLE</span></div>
+      <button class="glass side-btn" data-modal="store">STORE</button>
+      <button class="glass side-btn" data-modal="missions">MISSIONS</button>
+      <button class="glass side-btn" data-modal="events">EVENTS</button>
+    </div>
+
+    <div class="stage" id="stage">
+      <div class="speech" id="speech">Namaste!</div>
+      <div class="emote-ring" id="emoteRing">
+        <button data-emote="Namaste 🙏">Namaste</button>
+        <button data-emote="Hi 👋">Hi</button>
+        <button data-emote="Jump 🎉">Jump</button>
+        <button data-emote="Dance 🕺">Dance</button>
+        <button data-emote="Salute 🫡">Salute</button>
+        <button data-emote="Crouch 🛡️">Crouch</button>
+      </div>
+      <div class="ice-ring"></div>
+      <div class="chars" id="charWrap">
+        <svg id="heroSvg" width="130" height="230" viewBox="0 0 130 230">
+          <rect x="44" y="88" width="42" height="72" rx="10" fill="#1d4ed8"/>
+          <rect x="34" y="92" width="14" height="54" rx="6" fill="#f59e0b"/>
+          <circle cx="65" cy="54" r="24" fill="#fde68a"/>
+          <path d="M41 50 Q65 20 89 50 Z" fill="#0f172a"/>
+          <rect x="47" y="160" width="14" height="58" rx="6" fill="#0f172a"/>
+          <rect x="69" y="160" width="14" height="58" rx="6" fill="#0f172a"/>
+          <rect x="78" y="112" width="32" height="24" rx="4" fill="#fef3c7"/>
+        </svg>
+        <div id="squadSlot" style="display:none;font-size:12px;font-weight:800;background:rgba(15,23,42,0.85);padding:8px 10px;border-radius:8px;border:1px solid #4ade80;">Squad Ready</div>
       </div>
     </div>
 
-    <div id="toast"></div>
+    <div class="right-rail">
+      <div class="event-strip">
+        <div class="glass event-mini">ICE ROYALE</div>
+        <div class="glass event-mini">100 MCQ</div>
+        <div class="glass event-mini">RANKED</div>
+      </div>
+      <div class="glass friends-box">
+        <div style="display:flex;gap:4px;">
+          <input id="friendSearch" placeholder="UID / Name" style="width:100%;padding:5px 7px;border-radius:6px;border:none;font-size:11px;background:#0f172a;color:#fff;" />
+        </div>
+        <div id="friendList"></div>
+      </div>
+    </div>
+
+    <div class="glass ticker">Squad Invite: Sudarshan Academy Class 12 History Live Battle</div>
+
+    <div class="bottom-bar">
+      <button class="bottom-btn" data-modal="vault">VAULT</button>
+      <button class="bottom-btn" data-modal="leaderboard">RANK</button>
+      <button class="bottom-btn" id="openHistory100Bottom">HISTORY</button>
+    </div>
+
+    <div class="glass mode-box">
+      <div style="font-size:11px;">
+        <div style="font-weight:800;color:#fde047;">CS-RANKED</div>
+        <div>History 12th</div>
+      </div>
+      <button class="start-btn" id="startBtn">START</button>
+    </div>
+  </div>
+
+  <div class="modal" id="modal">
+    <div class="modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h3 id="modalTitle" style="font-size:16px;">Menu</h3>
+        <button id="closeModal" style="background:#ef4444;color:#fff;border:none;border-radius:6px;padding:4px 10px;cursor:pointer;">X</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
   </div>
 
   <script>
-    (function () {
-      "use strict";
+    const STATE_KEY = 'sudarshan_lobby_v1';
+    const defaultFriends = [
+      { uid: '104921', name: 'Aarav', online: true },
+      { uid: '229841', name: 'Priya', online: true },
+      { uid: '391044', name: 'Rohan', online: false },
+      { uid: '551920', name: 'Sneha', online: true }
+    ];
+    const sampleMCQs = [
+      { q: 'हड़प्पा सभ्यता का विशाल स्नानागार कहाँ मिला था?', opts: ['लोथल', 'मोहनजोदड़ो', 'कालीबंगा', 'राखीगढ़ी'], ans: 1 },
+      { q: 'अर्थशास्त्र के लेखक कौन थे?', opts: ['मेगस्थनीज', 'कौटिल्य', 'बाणभट्ट', 'कालिदास'], ans: 1 },
+      { q: 'विजयनगर साम्राज्य की स्थापना कब हुई थी?', opts: ['1326', '1336', '1347', '1526'], ans: 1 },
+      { q: '1857 की क्रांति कहाँ से शुरू हुई थी?', opts: ['दिल्ली', 'मेरठ', 'कानपुर', 'झाँसी'], ans: 1 }
+    ];
 
-      const STORAGE_KEY = "sudarshan_academy_v1";
+    const state = Object.assign({
+      name: 'SR GAMER',
+      uid: '482910',
+      squadJoined: false,
+      friends: defaultFriends
+    }, JSON.parse(localStorage.getItem(STATE_KEY) || '{}'));
 
-      const DEFAULT_STATE = {
-        name: "SR GAMER",
-        uid: "482910",
-        avatar: "🎓",
-        banner: "banner-frost",
-        pin: "🏅",
-        level: 12,
-        likes: 128,
-        coins: 1250,
-        xp: 450,
-        rank: "Heroic II",
-        ally: null,
-        friends: [
-          { name: "Aarav", uid: "112233", avatar: "😎", banner: "banner-cyber", status: "Online" },
-          { name: "Priya", uid: "739104", avatar: "👩‍🎓", banner: "banner-royal", status: "Online" },
-          { name: "Rohan", uid: "554421", avatar: "🔥", banner: "banner-fire", status: "In Quiz" },
-          { name: "Sneha", uid: "604821", avatar: "⚡", banner: "banner-aurora", status: "Offline" },
-          { name: "Vikas", uid: "918273", avatar: "🚀", banner: "banner-gold", status: "Online" },
-          { name: "Anjali", uid: "334455", avatar: "👑", banner: "banner-sunset", status: "Online" }
-        ],
-        history: [
-          { sub: "History", chap: "प्राचीन भारत (35 MCQs)", score: "35/35 (100%)", xp: 350, res: "BOOYAH" },
-          { sub: "Political Science", chap: "Indian Constitution", score: "2/3 (67%)", xp: 20, res: "CLEARED" }
-        ]
-      };
+    const save = () => localStorage.setItem(STATE_KEY, JSON.stringify(state));
 
-      function loadState() {
-        try {
-          const raw = localStorage.getItem(STORAGE_KEY);
-          if (!raw) return structuredClone(DEFAULT_STATE);
-          const parsed = JSON.parse(raw);
-          return {
-            ...structuredClone(DEFAULT_STATE),
-            ...parsed,
-            friends: Array.isArray(parsed.friends) && parsed.friends.length ? parsed.friends : structuredClone(DEFAULT_STATE.friends),
-            history: Array.isArray(parsed.history) ? parsed.history : structuredClone(DEFAULT_STATE.history)
-          };
-        } catch {
-          return structuredClone(DEFAULT_STATE);
-        }
-      }
-
-      function saveState() {
-        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
-      }
-
-      const state = loadState();
-
-      const AVATAR_CATALOG = [
-        { id: "🎓", name: "Scholar" }, { id: "🧑‍🎓", name: "Topper" },
-        { id: "👩‍🎓", name: "Ace Girl" }, { id: "🔥", name: "Rusher" },
-        { id: "⚡", name: "Flash" }, { id: "👑", name: "King" },
-        { id: "🚀", name: "Booster" }, { id: "🧠", name: "Genius" },
-        { id: "😎", name: "Cool Pro" }, { id: "🛡️", name: "Guardian" }
-      ];
-
-      const BANNER_CATALOG = [
-        { id: "banner-frost", name: "Frost Ice" }, { id: "banner-gold", name: "Golden Ace" },
-        { id: "banner-fire", name: "Crimson Fire" }, { id: "banner-royal", name: "Royal Violet" },
-        { id: "banner-aurora", name: "Aurora Wave" }, { id: "banner-sunset", name: "Sunset Glow" },
-        { id: "banner-cyber", name: "Cyber Neon" }, { id: "banner-dark", name: "Obsidian" }
-      ];
-
-      const PIN_CATALOG = [
-        { id: "🏅", name: "Honor" }, { id: "🏆", name: "Booyah" },
-        { id: "⭐", name: "Star" }, { id: "🎯", name: "Sniper" },
-        { id: "📚", name: "Bookworm" }, { id: "💎", name: "Diamond" },
-        { id: "🔥", name: "Streak" }, { id: "🎖️", name: "Legend" }
-      ];
-
-      const LEADERBOARD_SEED = [
-        { name: "Priya", uid: "739104", avatar: "👩‍🎓", xp: 1840 },
-        { name: "Aarav", uid: "112233", avatar: "😎", xp: 1620 },
-        { name: "Vikas", uid: "918273", avatar: "🚀", xp: 1490 },
-        { name: "Anjali", uid: "334455", avatar: "👑", xp: 1310 }
-      ];
-
-      const ANCIENT_HISTORY = [
-        { q: "हड़प्पा सभ्यता का सबसे प्रसिद्ध 'विशाल स्नानागार' कहाँ मिला था?", opts: ["लोथल", "मोहनजोदड़ो", "कालीबंगा", "राखीगढ़ी"], ans: 1 },
-        { q: "हड़प्पा सभ्यता की खोज किस वर्ष हुई थी?", opts: ["1920", "1921", "1922", "1924"], ans: 1 },
-        { q: "सिंधु घाटी सभ्यता में 'लोथल' किस लिए प्रसिद्ध था?", opts: ["बंदरगाह", "किला", "मंदिर", "पुस्तकालय"], ans: 0 },
-        { q: "हड़प्पा सभ्यता के लोगों की मुख्य लिपि कैसी थी?", opts: ["ब्राह्मी", "खरोष्ठी", "भावचित्रात्मक", "पाली"], ans: 2 },
-        { q: "'मोहनजोदड़ो' का शाब्दिक अर्थ क्या है?", opts: ["टीलों का शहर", "मृतकों का टीला", "पवित्र नदी", "हरा मैदान"], ans: 1 },
-        { q: "कालीबंगा किस राज्य में स्थित है?", opts: ["गुजरात", "पंजाब", "राजस्थान", "हरियाणा"], ans: 2 },
-        { q: "हड़प्पा सभ्यता में हल के साक्ष्य कहाँ से मिले?", opts: ["धोलावीरा", "बनावली", "चन्हूदड़ो", "रोपड़"], ans: 1 },
-        { q: "ऋग्वेद में कुल कितने मंडल हैं?", opts: ["8", "10", "12", "18"], ans: 1 },
-        { q: "गौतम बुद्ध का जन्म कहाँ हुआ था?", opts: ["सारनाथ", "लुम्बिनी", "बोधगया", "कुशीनगर"], ans: 1 },
-        { q: "बुद्ध ने अपना पहला उपदेश कहाँ दिया था?", opts: ["श्रावस्ती", "सारनाथ", "वैशाली", "राजगृह"], ans: 1 },
-        { q: "जैन धर्म के 24वें तीर्थंकर कौन थे?", opts: ["पार्श्वनाथ", "ऋषभदेव", "महावीर स्वामी", "नेमिनाथ"], ans: 2 },
-        { q: "'त्रिपिटक' किस धर्म से संबंधित है?", opts: ["जैन", "बौद्ध", "शैव", "वैष्णव"], ans: 1 },
-        { q: "मौर्य साम्राज्य के संस्थापक कौन थे?", opts: ["अशोक", "चंद्रगुप्त मौर्य", "बिंदुसार", "चाणक्य"], ans: 1 },
-        { q: "'अर्थशास्त्र' के लेखक कौन थे?", opts: ["मेगस्थनीज", "कौटिल्य", "बाणभट्ट", "कालिदास"], ans: 1 },
-        { q: "'इंडिका' किसकी रचना है?", opts: ["फाहियान", "ह्वेनसांग", "मेगस्थनीज", "अल-बरूनी"], ans: 2 },
-        { q: "कलिंग युद्ध कब हुआ था?", opts: ["261 ई.पू.", "273 ई.पू.", "305 ई.पू.", "232 ई.पू."], ans: 0 },
-        { q: "अशोक के अधिकांश अभिलेख किस लिपि में हैं?", opts: ["खरोष्ठी", "ब्राह्मी", "यूनानी", "अरामाइक"], ans: 1 },
-        { q: "साँची का स्तूप किस राज्य में है?", opts: ["बिहार", "मध्य प्रदेश", "उत्तर प्रदेश", "ओडिशा"], ans: 1 },
-        { q: "'महाभारत' का प्राचीन नाम क्या था?", opts: ["रामायण", "जय संहिता", "राजतरंगिणी", "कथासरित्सागर"], ans: 1 },
-        { q: "'मनुस्मृति' किससे संबंधित है?", opts: ["खगोल", "धर्मशास्त्र/कानून", "चिकित्सा", "संगीत"], ans: 1 },
-        { q: "गुप्त काल को भारतीय इतिहास में क्या कहा जाता है?", opts: ["लौह युग", "स्वर्ण युग", "पाषाण युग", "अंधकार युग"], ans: 1 },
-        { q: "प्रयाग प्रशस्ति की रचना किसने की?", opts: ["रविकीर्ति", "हरिषेण", "भवभूति", "अमरसिंह"], ans: 1 },
-        { q: "नालंदा विश्वविद्यालय की स्थापना किसने की थी?", opts: ["चंद्रगुप्त प्रथम", "कुमारगुप्त", "समुद्रगुप्त", "हर्षवर्धन"], ans: 1 },
-        { q: "'हर्षचरित' किसने लिखा?", opts: ["बाणभट्ट", "कल्हण", "शुद्रक", "विशाखदत्त"], ans: 0 },
-        { q: "'राजतरंगिणी' किस क्षेत्र के इतिहास से जुड़ी है?", opts: ["बंगाल", "कश्मीर", "मालवा", "गुजरात"], ans: 1 },
-        { q: "संगम साहित्य किस भाषा से संबंधित है?", opts: ["कन्नड़", "तेलुगु", "तमिल", "मलयालम"], ans: 2 },
-        { q: "चोल वंश किसके लिए प्रसिद्ध था?", opts: ["नौसेना/स्थानीय प्रशासन", "ऊँट सेना", "तोपखाने", "मरुभूमि व्यापार"], ans: 0 },
-        { q: "अजंता की गुफाएँ कहाँ स्थित हैं?", opts: ["कर्नाटक", "महाराष्ट्र", "तमिलनाडु", "तेलंगाना"], ans: 1 },
-        { q: "'मुद्राराक्षस' के लेखक कौन थे?", opts: ["कालिदास", "विशाखदत्त", "भास", "शूद्रक"], ans: 1 },
-        { q: "चीनी यात्री फाहियान किसके शासनकाल में भारत आया?", opts: ["समुद्रगुप्त", "चंद्रगुप्त द्वितीय", "अशोक", "हर्ष"], ans: 1 },
-        { q: "ह्वेनसांग किसके समय में भारत आया था?", opts: ["हर्षवर्धन", "कनिष्क", "पुलकेशिन II", "समुद्रगुप्त"], ans: 0 },
-        { q: "कुषाण वंश का सबसे प्रसिद्ध शासक कौन था?", opts: ["विम कडफिसेस", "कनिष्क", "वासुदेव", "रुद्रदामन"], ans: 1 },
-        { q: "शक संवत कब शुरू हुआ था?", opts: ["58 ई.पू.", "78 ई.", "319 ई.", "606 ई."], ans: 1 },
-        { q: "'अष्टाध्यायी' के रचयिता कौन थे?", opts: ["पतंजलि", "पाणिनि", "कात्यायन", "भरतमुनि"], ans: 1 },
-        { q: "धौलावीरा किस राज्य में है?", opts: ["राजस्थान", "गुजरात", "महाराष्ट्र", "बिहार"], ans: 1 }
-      ];
-
-      const MEDIEVAL_HISTORY = [
-        { q: "'किताब-उल-हिंद' किसने लिखी थी?", opts: ["इब्न बतूता", "अल-बरूनी", "बर्नियर", "अमीर खुसरो"], ans: 1 },
-        { q: "इब्न बतूता किस देश का यात्री था?", opts: ["मिस्र", "मोरक्को", "ईरान", "तुर्की"], ans: 1 },
-        { q: "'रेहला' किसकी यात्रा वृत्तांत है?", opts: ["मार्को पोलो", "इब्न बतूता", "निकितिन", "टैवर्नियर"], ans: 1 },
-        { q: "विजयनगर साम्राज्य की स्थापना कब हुई थी?", opts: ["1326", "1336", "1347", "1526"], ans: 1 },
-        { q: "विजयनगर साम्राज्य की स्थापना किसने की?", opts: ["कृष्णदेव राय", "हरिहर और बुक्का", "देवराय द्वितीय", "नरसिंह"], ans: 1 },
-        { q: "'अमुक्तमाल्यद' के लेखक कौन थे?", opts: ["तेनालीराम", "कृष्णदेव राय", "अल्लासानी पेद्दन", "कबीर"], ans: 1 },
-        { q: "हम्पी किस नदी के किनारे स्थित है?", opts: ["कृष्णा", "तुंगभद्रा", "कावेरी", "गोदावरी"], ans: 1 },
-        { q: "भक्ति आंदोलन में 'बीजक' किससे संबंधित है?", opts: ["रैदास", "कबीर", "नानक", "तुलसीदास"], ans: 1 },
-        { q: "मीराबाई किसकी भक्त थीं?", opts: ["शिव", "कृष्ण", "राम", "दुर्गा"], ans: 1 },
-        { q: "सिख धर्म के संस्थापक कौन थे?", opts: ["गुरु गोबिंद सिंह", "गुरु नानक देव", "गुरु अंगद", "गुरु अर्जुन देव"], ans: 1 },
-        { q: "सूफी सिलसिले में 'खानकाह' क्या था?", opts: ["किला", "सूफी संतों का निवास/मठ", "टकसाल", "बाज़ार"], ans: 1 },
-        { q: "'पद्मावत' के रचयिता कौन थे?", opts: ["जायसी", "सूरदास", "रहीम", "रसखान"], ans: 0 },
-        { q: "पानीपत का प्रथम युद्ध कब हुआ था?", opts: ["1526", "1556", "1761", "1539"], ans: 0 },
-        { q: "मुगल साम्राज्य की स्थापना किसने की?", opts: ["हुमायूँ", "बाबर", "अकबर", "शेरशाह"], ans: 1 },
-        { q: "'दीन-ए-इलाही' किसने चलाया था?", opts: ["बाबर", "अकबर", "जहाँगीर", "औरंगजेब"], ans: 1 },
-        { q: "'आईन-ए-अकबरी' किसने लिखी?", opts: ["फैज़ी", "अबुल फ़ज़ल", "बदायूनी", "निज़ामुद्दीन"], ans: 1 },
-        { q: "'मनसबदारी प्रथा' किसने शुरू की?", opts: ["शेरशाह", "अकबर", "शाहजहाँ", "औरंगजेब"], ans: 1 },
-        { q: "ताजमहल किसके शासनकाल में बना?", opts: ["अकबर", "शाहजहाँ", "जहाँगीर", "औरंगजेब"], ans: 1 },
-        { q: "'अमीर खुसरो' किसके दरबारी कवि थे?", opts: ["अलाउद्दीन खिलजी", "बाबर", "अकबर", "हुमायूँ"], ans: 0 },
-        { q: "दिल्ली सल्तनत की पहली महिला शासिका कौन थीं?", opts: ["नूरजहाँ", "रज़िया सुल्तान", "चाँद बीबी", "अहिल्याबाई"], ans: 1 },
-        { q: "कुतुब मीनार का निर्माण किसने शुरू करवाया?", opts: ["इल्तुतमिश", "कुतुबुद्दीन ऐबक", "बलबन", "फिरोज तुगलक"], ans: 1 },
-        { q: "'जज़िया' क्या था?", opts: ["भूमि कर", "गैर-मुस्लिमों पर कर", "व्यापार शुल्क", "सिंचाई कर"], ans: 1 },
-        { q: "शिवाजी महाराज का राज्याभिषेक कब हुआ था?", opts: ["1664", "1674", "1680", "1659"], ans: 1 },
-        { q: "'अष्टप्रधान' किससे संबंधित थे?", opts: ["विजयनगर", "मराठा प्रशासन", "मुगल", "चोल"], ans: 1 },
-        { q: "फ्रांस्वा बर्नियर किस देश से आया था?", opts: ["पुर्तगाल", "फ्रांस", "इटली", "हॉलैंड"], ans: 1 },
-        { q: "'तारीख-ए-शेरशाही' किससे जुड़ी है?", opts: ["अकबर", "शेरशाह सूरी", "औरंगजेब", "बाबर"], ans: 1 },
-        { q: "'खालसा पंथ' की स्थापना किसने की?", opts: ["गुरु नानक", "गुरु गोबिंद सिंह", "गुरु तेग बहादुर", "गुरु रामदास"], ans: 1 },
-        { q: "'फतेहपुर सीकरी' किसने बसाया?", opts: ["हुमायूँ", "अकबर", "शाहजहाँ", "बाबर"], ans: 1 },
-        { q: "'जब्त प्रणाली' किससे संबंधित है?", opts: ["टोडरमल", "बीरबल", "मानसिंह", "तानसेन"], ans: 0 },
-        { q: "'मोर सिंहासन' किसने बनवाया था?", opts: ["अकबर", "शाहजहाँ", "जहाँगीर", "औरंगजेब"], ans: 1 },
-        { q: "'रामानंद' किस धारा के संत थे?", opts: ["सूफी", "भक्ति", "जैन", "बौद्ध"], ans: 1 },
-        { q: "'तुलसीदास' ने किस ग्रंथ की रचना की?", opts: ["रामचरितमानस", "सूरसागर", "विनय पत्रिका के अलावा सभी", "साखी"], ans: 0 },
-        { q: "'बाबरनामा' किस भाषा में लिखा गया था?", opts: ["फ़ारसी", "तुर्की", "अरबी", "उर्दू"], ans: 1 }
-      ];
-
-      const MODERN_HISTORY = [
-        { q: "स्थायी बंदोबस्त (Permanent Settlement) किसने लागू किया?", opts: ["वारेन हेस्टिंग्स", "लॉर्ड कॉर्नवालिस", "डलहौज़ी", "रिपन"], ans: 1 },
-        { q: "'रैयतवाड़ी व्यवस्था' मुख्यतः कहाँ लागू थी?", opts: ["बंगाल", "दक्षिण/पश्चिम भारत", "अवध", "पंजाब"], ans: 1 },
-        { q: "संथाल विद्रोह कब हुआ था?", opts: ["1831–32", "1855–56", "1857", "1899–1900"], ans: 1 },
-        { q: "1857 की क्रांति कहाँ से शुरू हुई थी?", opts: ["दिल्ली", "मेरठ", "कानपुर", "झाँसी"], ans: 1 },
-        { q: "1857 के विद्रोह में कानपुर का नेतृत्व किसने किया?", opts: ["तात्या टोपे", "नाना साहेब", "कुँवर सिंह", "बेगम हज़रत महल"], ans: 1 },
-        { q: "'दक्कन दंगा आयोग' कब गठित हुआ?", opts: ["1857", "1875", "1885", "1905"], ans: 1 },
-        { q: "भारतीय राष्ट्रीय कांग्रेस की स्थापना कब हुई?", opts: ["1880", "1885", "1890", "1905"], ans: 1 },
-        { q: "बंगाल विभाजन कब हुआ था?", opts: ["1901", "1905", "1911", "1919"], ans: 1 },
-        { q: "'स्वदेशी आंदोलन' किस घटना के बाद तेज हुआ?", opts: ["जलियाँवाला बाग", "बंगाल विभाजन", "चौरी-चौरा", "दांडी मार्च"], ans: 1 },
-        { q: "सूरत विभाजन किस वर्ष हुआ था?", opts: ["1905", "1907", "1916", "1920"], ans: 1 },
-        { q: "गदर पार्टी की स्थापना कहाँ हुई थी?", opts: ["लंदन", "सैन फ्रांसिस्को", "टोक्यो", "बर्लिन"], ans: 1 },
-        { q: "चंपारण सत्याग्रह कब हुआ था?", opts: ["1915", "1917", "1918", "1920"], ans: 1 },
-        { q: "जलियाँवाला बाग हत्याकांड कब हुआ?", opts: ["13 अप्रैल 1918", "13 अप्रैल 1919", "5 फरवरी 1922", "12 मार्च 1930"], ans: 1 },
-        { q: "असहयोग आंदोलन कब वापस लिया गया?", opts: ["1920", "1922", "1924", "1927"], ans: 1 },
-        { q: "'स्वराज पार्टी' के संस्थापक कौन थे?", opts: ["मोतीलाल नेहरू और सी.आर. दास", "तिलक और गोखले", "गांधी और पटेल", "बोस और नेहरू"], ans: 0 },
-        { q: "साइमन कमीशन भारत कब आया?", opts: ["1927", "1928", "1930", "1931"], ans: 1 },
-        { q: "'पूर्ण स्वराज' का प्रस्ताव किस अधिवेशन में पारित हुआ?", opts: ["कलकत्ता 1928", "लाहौर 1929", "कराची 1931", "रामगढ़ 1940"], ans: 1 },
-        { q: "दांडी मार्च कब शुरू हुआ था?", opts: ["12 मार्च 1930", "6 अप्रैल 1930", "8 अगस्त 1942", "15 अगस्त 1947"], ans: 0 },
-        { q: "गांधी-इरविन समझौता कब हुआ?", opts: ["1929", "1931", "1932", "1935"], ans: 1 },
-        { q: "पूना पैक्ट किसके बीच हुआ था?", opts: ["गांधी और जिन्ना", "गांधी और अंबेडकर", "नेहरू और पटेल", "बोस और इरविन"], ans: 1 },
-        { q: "भारत छोड़ो आंदोलन कब शुरू हुआ?", opts: ["1940", "1942", "1945", "1946"], ans: 1 },
-        { q: "'आज़ाद हिंद फ़ौज' का पुनर्गठन किसने किया?", opts: ["रासबिहारी बोस", "सुभाष चंद्र बोस", "भगत सिंह", "लाला लाजपत राय"], ans: 1 },
-        { q: "कैबिनेट मिशन भारत कब आया?", opts: ["1942", "1945", "1946", "1947"], ans: 2 },
-        { q: "संविधान सभा के अध्यक्ष कौन थे?", opts: ["बी.आर. अंबेडकर", "डॉ. राजेंद्र प्रसाद", "जवाहरलाल नेहरू", "के.एम. मुंशी"], ans: 1 },
-        { q: "भारतीय संविधान कब लागू हुआ?", opts: ["15 अगस्त 1947", "26 नवंबर 1949", "26 जनवरी 1950", "2 अक्टूबर 1950"], ans: 2 },
-        { q: "'डिस्कवरी ऑफ इंडिया' किसकी पुस्तक है?", opts: ["महात्मा गांधी", "जवाहरलाल नेहरू", "सरदार पटेल", "मौलाना आज़ाद"], ans: 1 },
-        { q: "'हिंद स्वराज' के लेखक कौन हैं?", opts: ["गोखले", "महात्मा गांधी", "तिलक", "अरविंदो"], ans: 1 },
-        { q: "'सत्य के प्रयोग' (My Experiments with Truth) किसकी आत्मकथा है?", opts: ["नेहरू", "महात्मा गांधी", "अंबेडकर", "टैगोर"], ans: 1 },
-        { q: "'फॉरवर्ड ब्लॉक' की स्थापना किसने की?", opts: ["एम.एन. रॉय", "सुभाष चंद्र बोस", "जयप्रकाश नारायण", "पटेल"], ans: 1 },
-        { q: "'पाकिस्तान' शब्द का सुझाव सबसे पहले किसने दिया?", opts: ["जिन्ना", "चौधरी रहमत अली", "इक़बाल", "लियाकत अली"], ans: 1 },
-        { q: "'लॉर्ड माउंटबेटन योजना' कब आई?", opts: ["1945", "1946", "3 जून 1947", "15 अगस्त 1947"], ans: 2 },
-        { q: "'इंडियन इंडिपेंडेंस एक्ट' ब्रिटिश संसद ने कब पारित किया?", opts: ["जून 1947", "जुलाई 1947", "अगस्त 1947", "जनवरी 1948"], ans: 1 }
-      ];
-
-      const QUIZ_DATA = {
-        History: {
-          icon: "🏛️",
-          chapters: {
-            "प्राचीन भारत (35 MCQs)": ANCIENT_HISTORY,
-            "मध्यकालीन भारत (33 MCQs)": MEDIEVAL_HISTORY,
-            "आधुनिक भारत और विश्व (32 MCQs)": MODERN_HISTORY,
-            "संपूर्ण इतिहास (100 Challenge)": [...ANCIENT_HISTORY, ...MEDIEVAL_HISTORY, ...MODERN_HISTORY]
-          }
-        },
-        Geography: {
-          icon: "🌍",
-          chapters: {
-            "Human Geography": [
-              { q: "Which country has the highest population in the world?", opts: ["USA", "India", "Brazil", "Russia"], ans: 1 },
-              { q: "What does 'Density of Population' measure?", opts: ["People per sq km", "Birth rate", "Literacy rate", "Age ratio"], ans: 0 },
-              { q: "Which sector includes farming and fishing?", opts: ["Primary", "Secondary", "Tertiary", "Quaternary"], ans: 0 }
-            ],
-            "Resources & Economy": [
-              { q: "Which mineral is known as 'Black Gold'?", opts: ["Iron", "Coal", "Copper", "Bauxite"], ans: 1 },
-              { q: "Which river is called the 'Sorrow of Bihar'?", opts: ["Ganga", "Kosi", "Son", "Gandak"], ans: 1 },
-              { q: "Which crop is a major Kharif crop in India?", opts: ["Wheat", "Rice", "Mustard", "Gram"], ans: 1 }
-            ]
-          }
-        },
-        "Political Science": {
-          icon: "⚖️",
-          chapters: {
-            "Indian Constitution": [
-              { q: "When did the Constituent Assembly hold its first meeting?", opts: ["1945", "1946", "1947", "1950"], ans: 1 },
-              { q: "Who was the Chairman of the Drafting Committee?", opts: ["Dr. Rajendra Prasad", "Dr. B.R. Ambedkar", "Jawaharlal Nehru", "Sardar Patel"], ans: 1 },
-              { q: "When did the Indian Constitution come into effect?", opts: ["15 Aug 1947", "26 Nov 1949", "26 Jan 1950", "2 Oct 1950"], ans: 2 }
-            ],
-            "Global Politics": [
-              { q: "When was the United Nations (UN) established?", opts: ["1942", "1945", "1948", "1951"], ans: 1 },
-              { q: "Where is the headquarters of the UN located?", opts: ["London", "Geneva", "New York", "Paris"], ans: 2 },
-              { q: "Which bloc was led by the USA during the Cold War?", opts: ["Warsaw Pact", "NATO", "NAM", "SAARC"], ans: 1 }
-            ]
-          }
-        },
-        Hindi: {
-          icon: "📖",
-          chapters: {
-            "गद्य खंड (Gadya)": [
-              { q: "'उसने कहा था' कहानी के लेखक कौन हैं?", opts: ["प्रेमचंद", "चंद्रधर शर्मा गुलेरी", "जयशंकर प्रसाद", "रामचंद्र शुक्ल"], ans: 1 },
-              { q: "'संपूर्ण क्रांति' का नारा किसने दिया था?", opts: ["जयप्रकाश नारायण", "महात्मा गांधी", "भगत सिंह", "नेहरू"], ans: 0 },
-              { q: "'बालकृष्ण भट्ट' किस काल के निबंधकार थे?", opts: ["आदिकाल", "भक्तिकाल", "भारतेंदु युग", "छायावाद"], ans: 2 }
-            ],
-            "व्याकरण (Vyakaran)": [
-              { q: "'कमल' का पर्यायवाची शब्द कौन-सा है?", opts: ["पंकज", "पवन", "अग्नि", "गगन"], ans: 0 },
-              { q: "'सत्य' का विलोम शब्द क्या होगा?", opts: ["धर्म", "असत्य", "न्याय", "प्रेम"], ans: 1 },
-              { q: "जो सब कुछ जानता हो, उसे क्या कहते हैं?", opts: ["अल्पज्ञ", "सर्वज्ञ", "मूर्ख", "कवि"], ans: 1 }
-            ]
-          }
-        },
-        English: {
-          icon: "📝",
-          chapters: {
-            "Flamingo Prose": [
-              { q: "Who is the author of 'The Last Lesson'?", opts: ["Alphonse Daudet", "Anees Jung", "William Douglas", "Selma Lagerlöf"], ans: 0 },
-              { q: "In 'Lost Spring', Saheb works at a:", opts: ["Tea stall", "Factory", "Bookshop", "Farm"], ans: 0 },
-              { q: "Who wrote the essay 'Indigo'?", opts: ["Louis Fischer", "Kamala Das", "John Keats", "Robert Frost"], ans: 0 }
-            ],
-            "Grammar Essentials": [
-              { q: "Choose the correct synonym of 'Brave':", opts: ["Coward", "Courageous", "Weak", "Timid"], ans: 1 },
-              { q: "Identify the antonym of 'Ancient':", opts: ["Old", "Modern", "Historic", "Classic"], ans: 1 },
-              { q: "Fill in the blank: He ___ to school daily.", opts: ["go", "goes", "going", "gone"], ans: 1 }
-            ]
-          }
-        }
-      };
-
-      // Runtime UI state
-      let currentProfileTab = "GALLERY";
-      let vaultSubTab = "AVATAR";
-      let previewAvatar = state.avatar;
-      let previewBanner = state.banner;
-      let previewPin = state.pin;
-      let emoteTimer = null;
-
-      let currentSubject = null;
-      let currentChapter = null;
-      let questions = [];
-      let qIndex = 0;
-      let hp = 100;
-      let sessionXP = 0;
-      let correctCount = 0;
-      let streak = 0;
-      let timer = 20;
-      let timerInterval = null;
-      let locked = false;
-
-      // Helpers
-      function createSnow() {
-        const layer = document.getElementById("snow-layer");
-        if (!layer) return;
-        for (let i = 0; i < 24; i++) {
-          const s = document.createElement("div");
-          s.className = "snowflake";
-          s.textContent = "❄";
-          s.style.left = Math.random() * 100 + "%";
-          s.style.fontSize = (8 + Math.random() * 9) + "px";
-          s.style.animationDuration = (5 + Math.random() * 8) + "s";
-          s.style.animationDelay = (Math.random() * 5) + "s";
-          layer.appendChild(s);
-        }
-      }
-
-      function showToast(msg) {
-        const t = document.getElementById("toast");
-        if (!t) return;
-        t.textContent = msg;
-        t.classList.add("show");
-        clearTimeout(t._t);
-        t._t = setTimeout(() => t.classList.remove("show"), 2300);
-      }
-
-      function copyUID() {
-        const el = document.createElement("input");
-        el.value = state.uid;
-        document.body.appendChild(el);
-        el.select();
-        try {
-          document.execCommand("copy");
-          showToast("Team Code / UID " + state.uid + " copied!");
-        } catch {
-          showToast("Your UID: " + state.uid);
-        }
-        document.body.removeChild(el);
-      }
-
-      function updateHUD() {
-        document.getElementById("hud-name").textContent = state.name;
-        document.getElementById("stage-player-name").textContent = state.name;
-        document.getElementById("hud-uid").textContent = state.uid;
-        document.getElementById("hud-avatar").textContent = state.avatar;
-        document.getElementById("hud-pin").textContent = state.pin;
-        document.getElementById("hud-level").textContent = "Lv." + state.level;
-        document.getElementById("hud-coins").textContent = state.coins;
-        document.getElementById("hud-xp").textContent = state.xp;
-        document.getElementById("profile-card").className = "profile-card " + state.banner;
-        document.getElementById("hud-xp-fill").style.width = Math.min(100, (state.xp % 500) / 5) + "%";
-
-        const btn = document.getElementById("start-quiz-btn");
-        if (state.ally) {
-          document.getElementById("ally-slot").style.display = "flex";
-          document.getElementById("ally-name").textContent = state.ally.name;
-          btn.textContent = "⚡ READY";
-          btn.classList.add("ready-mode");
-        } else {
-          document.getElementById("ally-slot").style.display = "none";
-          btn.textContent = "⚡ SUDARSHAN ACADEMY";
-          btn.classList.remove("ready-mode");
-        }
-        saveState();
-      }
-
-      // Emotes
-      function toggleEmoteWheel() {
-        const overlay = document.getElementById("radial-emote-overlay");
-        overlay.style.display = overlay.style.display === "flex" ? "none" : "flex";
-      }
-
-      function triggerEmote(type) {
-        document.getElementById("radial-emote-overlay").style.display = "none";
-        const wrap = document.getElementById("character-wrapper");
-        const bubble = document.getElementById("speech-bubble");
-        wrap.className = "character-wrapper";
-        void wrap.offsetWidth;
-
-        const emotes = {
-          wave:    { cls: "anim-wave",    text: "Hi! Ready to study? 👋" },
-          namaste: { cls: "anim-namaste", text: "Namaste! 🙏" },
-          jump:    { cls: "anim-jump",    text: "Booyah! 🎉" },
-          dance:   { cls: "anim-dance",   text: "Victory Groove! 🕺" },
-          salute:  { cls: "anim-salute",  text: "Jai Hind! Salute! 🫡" },
-          crouch:  { cls: "anim-crouch",  text: "Focus Mode! 🧎" }
-        };
-        const em = emotes[type] || emotes.namaste;
-        wrap.classList.add(em.cls);
-        bubble.textContent = em.text;
-        bubble.style.display = "block";
-
-        clearTimeout(emoteTimer);
-        emoteTimer = setTimeout(() => {
-          wrap.className = "character-wrapper anim-idle";
-          bubble.style.display = "none";
-        }, 2200);
-      }
-
-      // Friends & Drawer
-      function renderFriendStrip() {
-        const strip = document.getElementById("strip-list");
-        strip.innerHTML = state.friends.slice(0, 5).map(f => {
-          const dotCls = f.status === "Online" ? "dot-online" : f.status === "In Quiz" ? "dot-quiz" : "dot-offline";
-          return `
-            <div class="strip-item">
-              <div class="strip-av" data-action="invite-friend" data-uid="${f.uid}" title="${f.name} (${f.status})">
-                ${f.avatar}
-                <span class="status-dot ${dotCls}"></span>
-                ${f.status !== "Offline" ? `<button type="button" class="strip-plus" data-action="invite-friend" data-uid="${f.uid}">+</button>` : ""}
-              </div>
-              <div class="strip-name">${f.name}</div>
-            </div>
-          `;
-        }).join("");
-      }
-
-      function toggleFriendDrawer(open) {
-        document.getElementById("friend-drawer").classList.toggle("open", open);
-        if (open) renderFriendDrawer();
-      }
-
-      function renderFriendDrawer() {
-        const q = (document.getElementById("drawer-search")?.value || "").trim().toLowerCase();
-        const box = document.getElementById("drawer-list");
-        const list = state.friends.filter(f => !q || f.uid.includes(q) || f.name.toLowerCase().includes(q));
-        if (!list.length) {
-          box.innerHTML = `<div style="text-align:center;color:#93c5fd;padding:18px;font-size:12px;">No friend matched "${q}".</div>`;
-          return;
-        }
-        box.innerHTML = list.map(f => {
-          const dotCls = f.status === "Online" ? "dot-online" : f.status === "In Quiz" ? "dot-quiz" : "dot-offline";
-          return `
-            <div class="rich-friend-card ${f.banner}">
-              <div class="rfc-left">
-                <div class="rfc-av">${f.avatar}<span class="status-dot ${dotCls}"></span></div>
-                <div class="rfc-info">
-                  <div class="rfc-name">${f.name}</div>
-                  <div class="rfc-meta">UID: ${f.uid} • ${f.status}</div>
-                </div>
-              </div>
-              ${f.status !== "Offline"
-                ? `<button type="button" class="invite-glow-btn" data-action="invite-friend" data-uid="${f.uid}">+ INVITE</button>`
-                : `<span style="font-size:10px;color:#cbd5e1;font-weight:700;">OFF</span>`}
-            </div>
-          `;
-        }).join("");
-      }
-
-      function inviteToSquad(uid) {
-        const f = state.friends.find(x => x.uid === uid);
-        if (!f || f.status === "Offline") return showToast("Friend is currently offline!");
-        state.ally = f;
-        updateHUD();
-        toggleFriendDrawer(false);
-        showToast(f.name + " joined your lobby! Press READY.");
-      }
-
-      function removeAlly() {
-        if (!state.ally) return;
-        const old = state.ally.name;
-        state.ally = null;
-        updateHUD();
-        showToast(old + " left the squad.");
-      }
-
-      // Profile & Vault
-      function openProfileScreen(tab) {
-        previewAvatar = state.avatar;
-        previewBanner = state.banner;
-        previewPin = state.pin;
-        document.getElementById("profile-screen").style.display = "flex";
-        switchProfileTab(tab || "GALLERY");
-      }
-
-      function closeProfileScreen() {
-        document.getElementById("profile-screen").style.display = "none";
-      }
-
-      function switchProfileTab(tab) {
-        currentProfileTab = tab;
-        document.querySelectorAll(".prof-tab").forEach(el => {
-          el.classList.toggle("active", el.dataset.profTab === tab);
+    function renderFriends(filter = '') {
+      const q = filter.trim().toLowerCase();
+      const wrap = document.getElementById('friendList');
+      wrap.innerHTML = '';
+      state.friends
+        .filter(f => !q || f.name.toLowerCase().includes(q) || f.uid.includes(q))
+        .forEach(f => {
+          const row = document.createElement('div');
+          row.className = 'friend-row';
+          row.innerHTML = `<div><b>${f.name}</b><div style="font-size:10px;color:#94a3b8;">${f.uid}</div></div><button class="invite-btn" data-invite="${f.name}">INVITE</button>`;
+          wrap.appendChild(row);
         });
-        renderProfileContent();
+    }
+
+    function openModal(title, html) {
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalBody').innerHTML = html;
+      document.getElementById('modal').style.display = 'flex';
+    }
+
+    function startQuiz(index = 0, score = 0) {
+      if (index >= sampleMCQs.length) {
+        openModal('Booyah Scorecard', `<p>Score: <b>${score} / ${sampleMCQs.length}</b></p>`);
+        return;
       }
-
-      function buildPlayerCard(av, ban, pin) {
-        return `
-          <div class="ff-player-card ${ban}">
-            <div class="ff-card-left">
-              <div class="ff-av-big">${av}<span class="ff-pin-big">${pin}</span></div>
-              <div>
-                <div style="font-size:20px;font-weight:900;color:#fff;">${state.name}</div>
-                <div style="font-size:11px;color:#fde047;margin:3px 0;font-weight:800;">
-                  UID: ${state.uid}
-                  <button type="button" class="copy-btn" style="margin-left:5px;" data-action="copy-uid">COPY</button>
-                </div>
-                <div style="font-size:11px;color:#e2e8f0;">Lv.${state.level} • Rank: <b>${state.rank}</b> • XP: ${state.xp}</div>
-              </div>
-            </div>
-            <div style="display:flex;flex-direction:column;gap:8px;align-items:flex-end;">
-              <button type="button" class="like-btn" data-action="like-profile">👍 ${state.likes} Likes</button>
-              <button type="button" class="btn-gold" data-action="switch-prof-tab" data-tab="VAULT">EDIT AVATAR / BANNER / PIN</button>
-            </div>
-          </div>
-        `;
-      }
-
-      function renderProfileContent() {
-        const box = document.getElementById("prof-content");
-        if (currentProfileTab === "GALLERY") {
-          box.innerHTML = `
-            ${buildPlayerCard(state.avatar, state.banner, state.pin)}
-            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-              <input id="prof-name-input" class="input-field" style="max-width:260px;" value="${state.name}" maxlength="16" placeholder="Edit Student Name..." />
-              <button type="button" class="btn-gold" data-action="save-profile-name">SAVE NAME</button>
-            </div>
-            <div style="font-size:12px;font-weight:900;color:var(--gold);margin-top:4px;">EQUIPPED EMBLEMS & BADGES</div>
-            <div class="emblem-row">
-              <div class="emblem-card"><div style="font-size:28px;">🏆</div><div style="font-size:12px;font-weight:800;">Booyah Scholar</div><div style="font-size:10px;color:#bae6fd;">Class 12</div></div>
-              <div class="emblem-card"><div style="font-size:28px;">${state.pin}</div><div style="font-size:12px;font-weight:800;">Equipped Pin</div><div style="font-size:10px;color:#bae6fd;">Active</div></div>
-              <div class="emblem-card"><div style="font-size:28px;">🔥</div><div style="font-size:12px;font-weight:800;">Quiz Rusher</div><div style="font-size:10px;color:#bae6fd;">${state.rank}</div></div>
-            </div>
-          `;
-        } else if (currentProfileTab === "OVERVIEW") {
-          box.innerHTML = `
-            ${buildPlayerCard(state.avatar, state.banner, state.pin)}
-            <div class="result-stats">
-              <div class="stat-card"><div class="stat-val">${state.history.length}</div><div class="stat-lbl">MATCHES PLAYED</div></div>
-              <div class="stat-card"><div class="stat-val">${state.xp}</div><div class="stat-lbl">TOTAL XP</div></div>
-              <div class="stat-card"><div class="stat-val">${state.coins}</div><div class="stat-lbl">ACADEMY COINS</div></div>
-            </div>
-          `;
-        } else if (currentProfileTab === "HISTORY") {
-          box.innerHTML = `
-            <div style="font-size:13px;font-weight:900;color:var(--gold);">RECENT QUIZ BATTLES</div>
-            ${state.history.map(h => `
-              <div class="list-row">
-                <div><b>${h.sub}</b> — ${h.chap}<div style="font-size:11px;color:#bae6fd;">Score: ${h.score} • +${h.xp} XP</div></div>
-                <span style="color:${h.res === "BOOYAH" ? "#facc15" : "#34d399"};font-weight:900;">${h.res}</span>
-              </div>
-            `).join("")}
-          `;
-        } else if (currentProfileTab === "VAULT") {
-          let gridHTML = "";
-          if (vaultSubTab === "AVATAR") {
-            gridHTML = AVATAR_CATALOG.map(a => `
-              <div class="vault-item ${previewAvatar === a.id ? "selected" : ""}" data-action="preview-vault" data-kind="AVATAR" data-val="${a.id}">
-                <div style="font-size:32px;margin-bottom:4px;">${a.id}</div>
-                <div style="font-size:10px;font-weight:700;">${a.name}</div>
-              </div>
-            `).join("");
-          } else if (vaultSubTab === "BANNER") {
-            gridHTML = BANNER_CATALOG.map(b => `
-              <div class="vault-item ${previewBanner === b.id ? "selected" : ""}" data-action="preview-vault" data-kind="BANNER" data-val="${b.id}">
-                <div class="vault-banner-swatch ${b.id}"></div>
-                <div style="font-size:10px;font-weight:700;">${b.name}</div>
-              </div>
-            `).join("");
-          } else {
-            gridHTML = PIN_CATALOG.map(p => `
-              <div class="vault-item ${previewPin === p.id ? "selected" : ""}" data-action="preview-vault" data-kind="PIN" data-val="${p.id}">
-                <div style="font-size:28px;margin-bottom:4px;">${p.id}</div>
-                <div style="font-size:10px;font-weight:700;">${p.name}</div>
-              </div>
-            `).join("");
-          }
-
-          box.innerHTML = `
-            ${buildPlayerCard(previewAvatar, previewBanner, previewPin)}
-            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
-              <div class="vault-subtabs">
-                <button type="button" class="btn-ghost" style="${vaultSubTab === "AVATAR" ? "border-color:#facc15;color:#facc15;" : ""}" data-action="vault-subtab" data-val="AVATAR">AVATARS</button>
-                <button type="button" class="btn-ghost" style="${vaultSubTab === "BANNER" ? "border-color:#facc15;color:#facc15;" : ""}" data-action="vault-subtab" data-val="BANNER">BANNERS</button>
-                <button type="button" class="btn-ghost" style="${vaultSubTab === "PIN" ? "border-color:#facc15;color:#facc15;" : ""}" data-action="vault-subtab" data-val="PIN">PINS / BADGES</button>
-              </div>
-              <button type="button" class="btn-gold" data-action="equip-vault">✅ EQUIP</button>
-            </div>
-            <div class="vault-grid">${gridHTML}</div>
-          `;
-        }
-      }
-
-      // Modals
-      function openModal(type) {
-        const ov = document.getElementById("modal-overlay");
-        const title = document.getElementById("modal-title");
-        const body = document.getElementById("modal-body");
-        ov.style.display = "flex";
-
-        if (type === "leaderboard") {
-          title.textContent = "CLASS 12 TOP SCORERS";
-          const merged = [
-            ...LEADERBOARD_SEED,
-            { name: state.name + " (You)", uid: state.uid, avatar: state.avatar, xp: state.xp }
-          ].sort((a, b) => b.xp - a.xp);
-          body.innerHTML = merged.map((p, i) => `
-            <div class="list-row">
-              <div><b style="color:#facc15;margin-right:6px;">#${i + 1}</b> ${p.avatar} <b>${p.name}</b> <span style="font-size:10px;color:#93c5fd;">(${p.uid})</span></div>
-              <b style="color:#34d399;">${p.xp} XP</b>
-            </div>
-          `).join("");
-        } else if (type === "add-friend") {
-          title.textContent = "ADD FRIEND BY 6-DIGIT UID";
-          body.innerHTML = `
-            <div style="display:flex;flex-direction:column;gap:8px;">
-              <input id="add-friend-name" class="input-field" placeholder="Student Name (e.g. Rahul)" maxlength="16" />
-              <input id="add-friend-uid" class="input-field" placeholder="6-Digit UID (e.g. 654321)" maxlength="6" inputmode="numeric" />
-              <button type="button" class="btn-gold" data-action="confirm-add-friend">ADD TO FRIEND LIST</button>
-            </div>
-          `;
-        } else if (type === "store") {
-          title.textContent = "ACADEMY STORE";
-          body.innerHTML = `
-            <div class="list-row"><div><b>🚀 Double XP Card</b><div style="font-size:11px;color:#bae6fd;">Boost Class 12 revision XP</div></div><button type="button" class="btn-gold" data-action="toast" data-msg="All items unlocked in Vault!">FREE</button></div>
-            <div class="list-row"><div><b>👑 Topper Avatar Pack</b><div style="font-size:11px;color:#bae6fd;">Open Vault → Profile to equip</div></div><button type="button" class="btn-gold" data-action="go-vault-modal">OPEN</button></div>
-          `;
-        } else if (type === "missions") {
-          title.textContent = "DAILY MISSIONS";
-          body.innerHTML = `
-            <div class="list-row"><div><b>Complete 1 Class 12 Quiz</b><div style="font-size:11px;color:#bae6fd;">Reward: +50 Coins</div></div><b style="color:#facc15;">ACTIVE</b></div>
-            <div class="list-row"><div><b>Invite a Friend to Lobby</b><div style="font-size:11px;color:#bae6fd;">Reward: +30 XP</div></div><b style="color:#34d399;">READY</b></div>
-          `;
-        } else if (type === "events") {
-          title.textContent = "WINTER STUDY EVENTS";
-          body.innerHTML = `
-            <div class="list-row"><div><b>❄️ Frost Quiz Cup</b><div style="font-size:11px;color:#bae6fd;">History, Geography, Polity, Hindi & English</div></div><b style="color:#facc15;">LIVE</b></div>
-            <div class="list-row"><div><b>🏆 Booyah Streak Challenge</b><div style="font-size:11px;color:#bae6fd;">Get 100% right for bonus coins!</div></div><b style="color:#38bdf8;">NEW</b></div>
-          `;
-        }
-      }
-
-      function closeModal() {
-        document.getElementById("modal-overlay").style.display = "none";
-      }
-
-      // Quiz Flow
-      function openQuizFlow() {
-        document.getElementById("quiz-screen").style.display = "flex";
-        renderSubjectSelect();
-      }
-
-      function openHistoryDirect() {
-        document.getElementById("quiz-screen").style.display = "flex";
-        selectSubject("History");
-      }
-
-      function backToLobby() {
-        clearInterval(timerInterval);
-        document.getElementById("quiz-screen").style.display = "none";
-      }
-
-      function renderSubjectSelect() {
-        clearInterval(timerInterval);
-        const c = document.getElementById("quiz-container");
-        c.innerHTML = `
-          <div class="quiz-topbar">
-            <div class="quiz-title">CLASS 12 SUBJECTS ${state.ally ? "• DUO WITH " + state.ally.name.toUpperCase() : ""}</div>
-            <button type="button" class="btn-ghost" data-action="back-to-lobby">← Lobby</button>
-          </div>
-          <div class="grid-cards">
-            ${Object.keys(QUIZ_DATA).map(sub => `
-              <div class="select-card" data-action="select-subject" data-sub="${sub}">
-                <div class="card-ico">${QUIZ_DATA[sub].icon}</div>
-                <div class="card-title">${sub}</div>
-                <div class="card-sub">${Object.keys(QUIZ_DATA[sub].chapters).length} Chapters</div>
-              </div>
-            `).join("")}
-          </div>
-        `;
-      }
-
-      function selectSubject(sub) {
-        if (!QUIZ_DATA[sub]) return;
-        currentSubject = sub;
-        const c = document.getElementById("quiz-container");
-        c.innerHTML = `
-          <div class="quiz-topbar">
-            <div class="quiz-title">${QUIZ_DATA[sub].icon} ${sub} — CHAPTERS</div>
-            <button type="button" class="btn-ghost" data-action="render-subjects">← Subjects</button>
-          </div>
-          <div class="grid-cards">
-            ${Object.keys(QUIZ_DATA[sub].chapters).map(ch => `
-              <div class="select-card" data-action="start-chapter" data-ch="${ch}">
-                <div class="card-ico">📘</div>
-                <div class="card-title">${ch}</div>
-                <div class="card-sub">${QUIZ_DATA[sub].chapters[ch].length} MCQs</div>
-              </div>
-            `).join("")}
-          </div>
-        `;
-      }
-
-      function startChapterQuiz(ch) {
-        const bank = QUIZ_DATA[currentSubject]?.chapters?.[ch];
-        if (!bank) return;
-        currentChapter = ch;
-        questions = [...bank];
-        if (ch.includes("100 Challenge")) {
-          for (let i = questions.length - 1; i > 0; i--) {
-            const j = Math.floor(Math.random() * (i + 1));
-            [questions[i], questions[j]] = [questions[j], questions[i]];
-          }
-        }
-        qIndex = 0; hp = 100; sessionXP = 0; correctCount = 0; streak = 0;
-        renderQuestion();
-      }
-
-      function renderQuestion() {
-        if (hp <= 0) return renderResult(false);
-        if (qIndex >= questions.length) return renderResult(true);
-        locked = false;
-        timer = 20;
-        clearInterval(timerInterval);
-        const q = questions[qIndex];
-        const optLabels = ["क", "ख", "ग", "घ"];
-        const c = document.getElementById("quiz-container");
-        c.innerHTML = `
-          <div class="battle-hud">
-            <div class="hp-wrap">
-              <div class="hp-label"><span>HP: <b id="hp-val">${hp}</b>/100</span><span>XP: +${sessionXP} | Streak: ${streak}🔥</span></div>
-              <div class="hp-track"><div class="hp-bar" id="hp-bar" style="width:${hp}%"></div></div>
-            </div>
-            <div class="timer-pill" id="timer-val">⏱ 20s</div>
-            <button type="button" class="btn-ghost" data-action="render-subjects">Quit</button>
-          </div>
-          <div class="question-box">
-            <div class="q-meta">${currentSubject} • ${currentChapter} • Q${qIndex + 1}/${questions.length}</div>
-            <div class="q-text">${q.q}</div>
-          </div>
-          <div class="options-grid">
-            ${q.opts.map((opt, idx) => `<button type="button" class="opt-btn" id="opt-${idx}" data-action="submit-answer" data-choice="${idx}">${optLabels[idx]}) ${opt}</button>`).join("")}
-          </div>
-          <div class="feedback-bar" id="feedback-bar"></div>
-          <div id="next-btn-wrap" style="text-align:center;margin-top:10px;display:none;">
-            <button type="button" class="btn-gold" data-action="next-question">${qIndex + 1 < questions.length ? "NEXT QUESTION →" : "VIEW SCORECARD 🏆"}</button>
-          </div>
-        `;
-        timerInterval = setInterval(() => {
-          timer--;
-          const tv = document.getElementById("timer-val");
-          if (tv) tv.textContent = "⏱ " + timer + "s";
-          if (timer <= 0) {
-            clearInterval(timerInterval);
-            submitAnswer(-1);
-          }
-        }, 1000);
-      }
-
-      function submitAnswer(choice) {
-        if (locked) return;
-        locked = true;
-        clearInterval(timerInterval);
-        const q = questions[qIndex];
-        const fb = document.getElementById("feedback-bar");
-        document.querySelectorAll(".opt-btn").forEach(b => { b.disabled = true; });
-
-        if (choice === q.ans) {
-          correctCount++;
-          streak++;
-          const bonus = streak >= 2 ? 5 : 0;
-          sessionXP += 10 + bonus;
-          document.getElementById("opt-" + choice)?.classList.add("opt-correct");
-          fb.style.color = "#34d399";
-          fb.textContent = bonus ? `सही उत्तर! +10 XP (+${bonus} Streak Bonus) 🔥` : "सही उत्तर! +10 XP";
-        } else {
-          streak = 0;
-          hp = Math.max(0, hp - 35);
-          document.getElementById("hp-val").textContent = hp;
-          document.getElementById("hp-bar").style.width = hp + "%";
-          if (choice >= 0) document.getElementById("opt-" + choice)?.classList.add("opt-wrong");
-          document.getElementById("opt-" + q.ans)?.classList.add("opt-correct");
-          fb.style.color = "#fb7185";
-          fb.textContent = choice === -1 ? "Zone Damage! Time Up (-35 HP)" : "गलत उत्तर! (-35 HP)";
-        }
-        const nextWrap = document.getElementById("next-btn-wrap");
-        if (nextWrap) nextWrap.style.display = "block";
-      }
-
-      function renderResult(won) {
-        clearInterval(timerInterval);
-        state.xp += sessionXP;
-        state.level = Math.max(12, Math.floor(state.xp / 100) + 8);
-        if (won) state.coins += 50;
-        const accuracy = questions.length ? Math.round((correctCount / questions.length) * 100) : 0;
-        state.history.unshift({
-          sub: currentSubject,
-          chap: currentChapter,
-          score: `${correctCount}/${questions.length} (${accuracy}%)`,
-          xp: sessionXP,
-          res: won ? (correctCount === questions.length ? "BOOYAH" : "CLEARED") : "ELIMINATED"
+      const item = sampleMCQs[index];
+      const labels = ['क', 'ख', 'ग', 'घ'];
+      openModal(`History MCQ (${index + 1}/${sampleMCQs.length})`, `
+        <p style="font-weight:700;">${item.q}</p>
+        ${item.opts.map((o, i) => `<button class="opt-btn" data-ans="${i}">${labels[i]}) ${o}</button>`).join('')}
+      `);
+      document.querySelectorAll('.opt-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const picked = Number(btn.dataset.ans);
+          startQuiz(index + 1, score + (picked === item.ans ? 1 : 0));
         });
-        updateHUD();
-        const c = document.getElementById("quiz-container");
-        c.innerHTML = `
-          <div class="result-box">
-            <div style="font-size:46px;">${won ? "🏆" : "💀"}</div>
-            <div style="font-size:28px;font-weight:900;color:${won ? "#facc15" : "#fb7185"};">
-              ${won ? "BOOYAH! TOP SCORER" : "ELIMINATED"}
-            </div>
-            <div style="font-size:13px;color:#bae6fd;">${currentSubject} • ${currentChapter}</div>
-            <div class="result-stats">
-              <div class="stat-card"><div class="stat-val">${correctCount}/${questions.length}</div><div class="stat-lbl">SCORE</div></div>
-              <div class="stat-card"><div class="stat-val">${accuracy}%</div><div class="stat-lbl">ACCURACY</div></div>
-              <div class="stat-card"><div class="stat-val">+${sessionXP}</div><div class="stat-lbl">XP EARNED</div></div>
-            </div>
-            <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;">
-              <button type="button" class="btn-gold" data-action="restart-chapter">PLAY AGAIN</button>
-              <button type="button" class="btn-ghost" data-action="back-to-lobby">BACK TO LOBBY</button>
-            </div>
-          </div>
-        `;
-      }
-
-      // Clean Event Delegation
-      document.addEventListener("click", (e) => {
-        const emoteEl = e.target.closest("[data-emote]");
-        if (emoteEl) {
-          e.stopPropagation();
-          triggerEmote(emoteEl.dataset.emote);
-          return;
-        }
-
-        const profTabEl = e.target.closest("[data-prof-tab]");
-        if (profTabEl) {
-          switchProfileTab(profTabEl.dataset.profTab);
-          return;
-        }
-
-        const actionEl = e.target.closest("[data-action]");
-        if (!actionEl) return;
-
-        const action = actionEl.dataset.action;
-        if (action === "open-profile-gallery") openProfileScreen("GALLERY");
-        else if (action === "open-profile-vault") openProfileScreen("VAULT");
-        else if (action === "close-profile") closeProfileScreen();
-        else if (action === "copy-uid") { e.stopPropagation(); copyUID(); }
-        else if (action === "open-history-100") openHistoryDirect();
-        else if (action === "open-quiz-flow") openQuizFlow();
-        else if (action === "back-to-lobby") backToLobby();
-        else if (action === "render-subjects") renderSubjectSelect();
-        else if (action === "select-subject") selectSubject(actionEl.dataset.sub);
-        else if (action === "start-chapter") startChapterQuiz(actionEl.dataset.ch);
-        else if (action === "restart-chapter") startChapterQuiz(currentChapter);
-        else if (action === "submit-answer") submitAnswer(Number(actionEl.dataset.choice));
-        else if (action === "next-question") { qIndex++; renderQuestion(); }
-        else if (action === "toggle-emote-wheel") { e.stopPropagation(); toggleEmoteWheel(); }
-        else if (action === "open-drawer") toggleFriendDrawer(true);
-        else if (action === "close-drawer") toggleFriendDrawer(false);
-        else if (action === "invite-friend") { e.stopPropagation(); inviteToSquad(actionEl.dataset.uid); }
-        else if (action === "remove-ally") { e.stopPropagation(); removeAlly(); }
-        else if (action === "open-modal") openModal(actionEl.dataset.modal);
-        else if (action === "close-modal") closeModal();
-        else if (action === "go-vault-modal") { closeModal(); openProfileScreen("VAULT"); }
-        else if (action === "toast") showToast(actionEl.dataset.msg || "Done!");
-        else if (action === "like-profile") {
-          state.likes++;
-          saveState();
-          showToast("Liked! Total Likes: " + state.likes);
-          renderProfileContent();
-        } else if (action === "switch-prof-tab") {
-          switchProfileTab(actionEl.dataset.tab);
-        } else if (action === "save-profile-name") {
-          const val = document.getElementById("prof-name-input")?.value.trim();
-          if (val) {
-            state.name = val;
-            updateHUD();
-            showToast("Name updated to " + val);
-            renderProfileContent();
-          }
-        } else if (action === "vault-subtab") {
-          vaultSubTab = actionEl.dataset.val;
-          renderProfileContent();
-        } else if (action === "preview-vault") {
-          const kind = actionEl.dataset.kind;
-          const val = actionEl.dataset.val;
-          if (kind === "AVATAR") previewAvatar = val;
-          else if (kind === "BANNER") previewBanner = val;
-          else previewPin = val;
-          renderProfileContent();
-        } else if (action === "equip-vault") {
-          state.avatar = previewAvatar;
-          state.banner = previewBanner;
-          state.pin = previewPin;
-          updateHUD();
-          showToast("Avatar, Banner & Pin equipped!");
-          renderProfileContent();
-        } else if (action === "confirm-add-friend") {
-          const fname = (document.getElementById("add-friend-name")?.value || "").trim();
-          const fuid = (document.getElementById("add-friend-uid")?.value || "").trim();
-          if (!fname || !/^\d{6}$/.test(fuid)) {
-            showToast("Enter valid Name & 6-digit UID!");
-            return;
-          }
-          if (state.friends.some(x => x.uid === fuid)) {
-            showToast("Friend with UID " + fuid + " already exists!");
-            return;
-          }
-          state.friends.unshift({
-            name: fname,
-            uid: fuid,
-            avatar: "🧑‍🎓",
-            banner: "banner-frost",
-            status: "Online"
-          });
-          saveState();
-          renderFriendStrip();
-          renderFriendDrawer();
-          closeModal();
-          showToast(fname + " added to friends!");
-        }
       });
+    }
 
-      document.getElementById("modal-overlay").addEventListener("click", (e) => {
-        if (e.target === e.currentTarget) closeModal();
-      });
+    document.getElementById('playerName').textContent = state.name;
+    document.getElementById('uidPill').textContent = 'UID: ' + state.uid;
+    document.getElementById('squadSlot').style.display = state.squadJoined ? 'block' : 'none';
+    renderFriends();
 
-      // Boot
-      createSnow();
-      updateHUD();
-      renderFriendStrip();
-    })();
+    document.getElementById('uidPill').addEventListener('click', () => {
+      navigator.clipboard?.writeText(state.uid).catch(() => {});
+      const s = document.getElementById('speech');
+      s.textContent = 'UID Copied!';
+      s.style.display = 'block';
+      setTimeout(() => (s.style.display = 'none'), 1200);
+    });
+
+    document.getElementById('stage').addEventListener('click', (e) => {
+      if (e.target.closest('.emote-ring')) return;
+      const ring = document.getElementById('emoteRing');
+      ring.style.display = ring.style.display === 'flex' ? 'none' : 'flex';
+    });
+
+    document.getElementById('emoteRing').addEventListener('click', (e) => {
+      const emote = e.target.dataset.emote;
+      if (!emote) return;
+      const hero = document.getElementById('heroSvg');
+      const speech = document.getElementById('speech');
+      hero.classList.remove('anim-jump');
+      void hero.offsetWidth;
+      hero.classList.add('anim-jump');
+      speech.textContent = emote;
+      speech.style.display = 'block';
+      document.getElementById('emoteRing').style.display = 'none';
+      setTimeout(() => (speech.style.display = 'none'), 1600);
+    });
+
+    document.getElementById('friendSearch').addEventListener('input', (e) => renderFriends(e.target.value));
+    document.getElementById('friendList').addEventListener('click', (e) => {
+      const name = e.target.dataset.invite;
+      if (!name) return;
+      state.squadJoined = true;
+      save();
+      const slot = document.getElementById('squadSlot');
+      slot.textContent = name + ' Ready';
+      slot.style.display = 'block';
+      document.getElementById('startBtn').textContent = 'READY';
+    });
+
+    document.querySelectorAll('[data-modal]').forEach(btn => {
+      btn.addEventListener('click', () => openModal(btn.dataset.modal.toUpperCase(), '<p>Class 12 Winterlands Vault & Rewards active.</p>'));
+    });
+
+    const openQuiz = () => startQuiz(0, 0);
+    document.getElementById('startBtn').addEventListener('click', openQuiz);
+    document.getElementById('openHistory100').addEventListener('click', openQuiz);
+    document.getElementById('openHistory100Bottom').addEventListener('click', openQuiz);
+    document.getElementById('closeModal').addEventListener('click', () => (document.getElementById('modal').style.display = 'none'));
   </script>
 </body>
 </html>
-```
