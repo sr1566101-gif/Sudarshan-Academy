@@ -65,13 +65,19 @@ nav .pow{box-shadow:0 0 20px #f5b81f}
 .reel button{color:#fff;background:#ffffff10;border:2px solid #ffffff22;border-radius:16px;padding:14px;margin:6px 0;text-align:left}
 .reel button.ok{background:#14804f;border-color:#4ade80}.reel button.no{background:#8f2638;border-color:#f87171}
 .reel p{text-align:center;opacity:.7}
+progress{width:100%;height:9px;accent-color:#22c55e}
+.mile{display:flex;gap:14px;align-items:center;border-color:hsl(var(--h) 80% 60%/.55);background:linear-gradient(120deg,hsl(var(--h) 70% 45%/.3),var(--card) 65%)}
+.mile progress{accent-color:hsl(var(--h) 85% 58%)}
+.mile.open{box-shadow:0 0 18px hsl(var(--h) 90% 60%/.7)}
+.shield{width:66px;height:74px;flex:none;display:grid;place-items:center;font-size:24px;font-weight:900;color:#fff;text-shadow:0 2px 3px #000a;clip-path:polygon(50% 0,100% 16%,94% 70%,50% 100%,6% 70%,0 16%);background:radial-gradient(circle,hsl(var(--h) 85% 55%) 0 48%,#ffe9a3 52%,#b77900 60%,hsl(var(--h) 80% 30%) 64%)}
+.shield.royal{position:relative}.shield.royal::before{content:'👑';position:absolute;top:4px;font-size:14px}
 </style>
 </head>
 <body>
 <div id="splash"><img src="icon-512.png" alt="Sudarshan Academy"></div>
 <div class="w">
 <header class="f"><img class="logo" src="icon-192.png" alt="Sudarshan Academy"><div><b class="t">Sudarshan <span style="color:var(--gold)">Academy</span></b><small>Class 12 Arts • Bihar Board</small></div><span class="sp"></span><button class="av" id="av" aria-label="प्रोफ़ाइल"></button></header>
-<div class="f" style="margin-top:12px"><button class="chip" id="th" aria-label="लाइट या डार्क">☀️</button><span class="sp"></span><span class="chip" id="st"></span><span class="chip" id="xp"></span><span class="chip" id="co"></span></div>
+<div class="f" style="margin-top:12px"><button class="chip" id="th" aria-label="लाइट या डार्क">☀️</button><span class="sp"></span><button class="chip" id="st"></button><span class="chip" id="xp"></span><span class="chip" id="co"></span></div>
 <main id="m"></main>
 </div>
 <nav></nav>
@@ -137,7 +143,7 @@ function el(tag,text,cls,fn,to=m){const e=document.createElement(tag);e.textCont
 function head(){
  const g=[...new Intl.Segmenter('hi').segment(d.name.trim())].map(s=>s.segment);
  $('av').textContent=g.length?(g[0]+(g[1]?g[g.length-1]:'')).toUpperCase():'👤';
- $('st').textContent='🔥 '+d.st;$('xp').textContent='⚡ '+d.xp;$('co').textContent='🪙 '+d.co;
+ $('st').textContent='⏰ 🔥 '+streak();$('xp').textContent='⚡ '+d.xp;$('co').textContent='🪙 '+d.co;
  document.documentElement.dataset.theme=d.light?'light':'dark';
 }
 function profile(){m.textContent='';el('h2','अपना नाम लिखें');const i=el('input','');i.value=d.name;i.placeholder='आपका पूरा नाम';
@@ -148,17 +154,17 @@ function quiz(title,qs,i=0,score=0){
  if(i>=qs.length){d.half=null;save();el('h2','🎉 शाबाश, '+d.name+'!');el('p',score+' / '+qs.length,'big');el('p','+'+score*10+' XP और +'+score+' सिक्के');el('button','होम पर जाएँ','box pri',()=>go(0));return}
  d.half={title,qs,i,score};save();
  const [q,a,...w]=qs[i];el('small',title+' • सवाल '+(i+1)+'/'+qs.length);el('h2',q);
- let done=false;const bs=mix([a,...w]).map(o=>el('button',o,'box',function(){
+ last=Date.now();let done=false;const bs=mix([a,...w]).map(o=>el('button',o,'box',function(){
   if(done)return;done=true;const right=o===a;
   d.wrong=d.wrong.filter(x=>x[0]!==q);
   if(right){score++;d.xp+=10;d.co++}else{this.classList.add('no');d.wrong.push(qs[i])}
-  const t=new Date().toDateString();
-  if(d.day!==t){d.st=d.day===new Date(Date.now()-864e5).toDateString()?d.st+1:1;d.day=t}
+  tick();
   bs.find(b=>b.textContent===a).classList.add('ok');d.half={title,qs,i:i+1,score};save();head();
   el('button','आगे बढ़ें','box pri',()=>quiz(title,qs,i+1,score));
  }));
 }
 function reels(sel='All Mix'){
+ last=Date.now();
  $('reels')?.remove();
  const o=el('div','','',0,document.body);o.id='reels';
  const top=el('div','','top',0,o),feed=el('div','','',0,o);feed.id='feed';
@@ -170,7 +176,7 @@ function reels(sel='All Mix'){
   const [q,a,...w]=item,r=el('section','','reel',0,feed);let done=false;
   el('small',k+' • #'+(++n),'',0,r).style.color='#9fd8ff';el('h2',q,'',0,r);
   const bs=mix([a,...w]).map(t=>el('button',t,'',function(){
-   if(done)return;done=true;
+   if(done)return;done=true;tick();
    d.wrong=d.wrong.filter(x=>x[0]!==q);
    if(t===a){d.xp+=2;msg.textContent='✅ बिल्कुल सही! +2 XP • ऊपर स्वाइप करें'}
    else{this.classList.add('no');d.wrong.push(item);msg.textContent='❌ सही उत्तर: '+a}
@@ -180,6 +186,52 @@ function reels(sel='All Mix'){
  });
  add();
  feed.onscroll=()=>{if(feed.scrollTop+feed.clientHeight*2>feed.scrollHeight)add()};
+}
+// Firebase Realtime Database का link यहाँ '' के बीच डालें
+const DB='';
+let last=Date.now(),timer;
+if(!d.v2)Object.assign(d,{v2:1,xp:0,co:0,sk:0,sday:'',pday:'',ms:0,wrong:[],half:null});
+if(!d.id)d.id='u'+Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+save();
+const day=(b=0)=>{const x=new Date();x.setDate(x.getDate()-b);return x.toDateString()};
+const streak=()=>d.sday===day()||d.sday===day(1)?d.sk:0;
+function tick(){
+ const now=Date.now();if(d.pday!==day()){d.pday=day();d.ms=0}
+ d.ms+=Math.min(now-last,60000);last=now;
+ if(d.ms>=900000&&d.sday!==day()){d.sk=streak()+1;d.sday=day();d.best=Math.max(d.best||0,d.sk)}
+ save();clearTimeout(timer);timer=setTimeout(sync,3000);
+}
+function sync(){
+ if(!DB||!d.name)return Promise.resolve();
+ return fetch(DB+'/players/'+d.id+'.json',{method:'PUT',body:JSON.stringify({n:d.name.slice(0,30),x:d.xp,s:streak()})}).catch(()=>{});
+}
+const YEARS=['अग्नि योद्धा','वज्र वीर','पन्ना महारथी','नीलम ज्ञानी','माणिक सेनापति','ताम्र सम्राट','सागर विजेता','रक्त रणधीर','स्वर्ण शिरोमणि','अमर महाराजा','तूफ़ान अधिपति','चंद्र तपस्वी','सूर्य तेजस्वी','आकाश नायक','हीरक ऋषि','ब्रह्मांड रक्षक','काल विजेता','दिव्य गुरु','अनंत चक्रवर्ती','सुदर्शन अमर रत्न'];
+const BADGE=[[7,'सप्ताह वीर','⚡','Bronze'],[15,'पखवाड़ा सितारा','⭐','Silver'],[30,'मासिक महारथी','💠','Gold'],[100,'शतक सम्राट','👑','Legend'],[180,'अर्धवर्ष रत्न','🔱','Elite'],...YEARS.map((t,i)=>[365*(i+1),t,(i+1)+'Y',i<4?'Veteran':i<9?'Master':i<14?'Grand':i<19?'Mythic':'Immortal'])];
+function clock(){
+ m.textContent='';scrollTo(0,0);const k=streak(),best=Math.max(d.best||0,k),min=d.pday===day()?Math.floor(d.ms/60000):0;
+ el('h2','🏆 Streak का सफ़र');
+ const top=el('div','','box pass');el('p','🔥 '+k+' दिन','big',0,top);el('small','बेस्ट: '+best+' दिन • आज: '+Math.min(min,15)+'/15 मिनट','',0,top);el('progress','','',0,top).value=Math.min(min/15,1);
+ BADGE.forEach(([n,name,icon,rank],i)=>{
+  const open=best>=n,h=(i*47+25)%360,row=el('div','','box mile'+(open?' open':''));row.style.setProperty('--h',h);
+  el('div',icon,'shield'+(i>=14?' royal':''),0,row);
+  const t=el('div','','sp',0,row);el('b',name,'',0,t);el('small',rank+' • '+n+' दिन','',0,t);
+  el('progress','','',0,t).value=Math.min(k/n,1);
+  el('small',open?'✅ जीत लिया!':'🔒 '+(n-k)+' दिन बाकी','',0,t);
+ });
+}
+async function board(){
+ m.textContent='';el('h2','🏆 Leaderboard • Class 12');const info=el('p','लोड हो रहा है...');
+ let list={};
+ if(DB){try{await sync();const r=await fetch(DB+'/players.json');if(!r.ok)throw 0;list=await r.json()||{}}catch(e){info.textContent='इंटरनेट या database से जुड़ नहीं पाए।'}}
+ if(!info.isConnected)return;
+ if(info.textContent=='लोड हो रहा है...')info.textContent=DB?'ज़्यादा XP, ऊपर rank':'अभी सिर्फ़ आपका XP दिख रहा है। बाक़ी बच्चे database जुड़ने पर दिखेंगे।';
+ list[d.id]={n:d.name||'आप',x:d.xp,s:streak()};
+ Object.entries(list).sort((a,b)=>b[1].x-a[1].x).forEach(([id,p],i)=>{
+  if(i>49&&id!==d.id)return;
+  const row=el('div',(['🥇','🥈','🥉'][i]||'#'+(i+1))+'  '+p.n,'box');
+  el('small','⚡ '+p.x+' XP • Lv '+(Math.floor(p.x/500)+1)+' • 🔥 '+p.s+' दिन','',0,row);
+  if(id===d.id)row.style.border='2px solid var(--gold)';
+ });
 }
 function home(){
  el('div','🌟 आज पढ़ेंगे, कल चमकेंगे! 🌟','box hero');
@@ -200,10 +252,10 @@ function go(t){
  if(t==1){el('h2','पढ़ाई: सवाल और सही जवाब');for(const k in S){const x=el('details','','box');el('summary',S[k][0]+' '+k,'',0,x);S[k][2].forEach(q=>el('p',q[0]+' ✅ '+q[1],'',0,x))}}
  if(t==2)quiz('⚡ Power Quiz',mix(ALL).slice(0,10));
  if(t==3){el('h2','Downloads');el('p','नोट्स की PDF अभी जोड़ी नहीं गई है।')}
- if(t==4){el('h2','आपकी XP Rank');el('p',d.xp+' XP','big');el('p',d.xp>=500?'💎 Topper':d.xp>=200?'🏆 Champion':'⭐ Rising Star');el('p','200 XP पर Champion, 500 XP पर Topper')}
+ if(t==4)board();
 }
 tabs.forEach(([i,t],n)=>{const b=el('button',t,n==2?'pow':'',()=>go(n),nav);const s=document.createElement('span');s.textContent=i;b.prepend(s)});
-$('av').onclick=profile;$('th').onclick=()=>{d.light=!d.light;save();head()};
+$('av').onclick=profile;$('st').onclick=clock;$('th').onclick=()=>{d.light=!d.light;save();head()};
 go(0);if(!d.name)profile();
 </script>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js')</script>
