@@ -36,8 +36,29 @@ nav button span{display:block;font-size:22px}
 nav .on{color:#38bdf8}
 nav .pow{background:var(--gold);color:#241800;flex:none;width:68px;height:68px;border-radius:50%;margin-top:-30px;font-weight:700}
 </style>
+<style>
+:root:not([data-theme=light]){--bg:#070d24;--card:#121c45;--line:#2c3f86}
+body{background:radial-gradient(circle at 50% -5%,#2447b855,transparent 55%),var(--bg);min-height:100vh}
+.box,.chip{box-shadow:0 6px 16px #0003}
+.chip{border-color:#f5b81f88;font-weight:700}
+.logo{width:60px;height:60px;border:2px solid #f5b81f;box-shadow:0 0 16px #f5b81f99;object-fit:cover}
+.s{min-height:104px;text-align:center;font-size:17px;background-image:linear-gradient(145deg,#ffffff40,#0000 45%,#0003)!important;box-shadow:0 6px 0 #0005,inset 0 0 0 1px #fff4;animation:up .45s both}
+.s:nth-child(2n){animation-delay:.08s}
+.s:active,.box:active{transform:scale(.97)}
+.pass{box-shadow:0 0 22px #f5b81f55;background:linear-gradient(115deg,#4a3b10,#1b2255 40%,#3550a8 50%,#1b2255 60%);background-size:250% 100%;animation:shine 4s linear infinite}
+.hero{border:0;text-align:center;color:#241800;font-weight:800;font-size:18px;background:linear-gradient(90deg,#f5b81f,#ffe58a,#f5b81f)}
+nav{border-radius:22px 22px 0 0;border-top:2px solid #f5b81f}
+nav .pow{box-shadow:0 0 20px #f5b81f}
+#splash{position:fixed;inset:0;z-index:9;display:grid;place-items:center;background:#030818;animation:bye .5s 1.4s forwards}
+#splash img{width:75%;max-width:340px;border-radius:28px;animation:up .8s both}
+@keyframes up{from{opacity:0;transform:translateY(18px)}}
+@keyframes shine{from{background-position:100% 0}to{background-position:-150% 0}}
+@keyframes bye{to{opacity:0;visibility:hidden}}
+@media(prefers-reduced-motion:reduce){.s,.pass,#splash img{animation:none}}
+</style>
 </head>
 <body>
+<div id="splash"><img src="icon-512.png" alt="Sudarshan Academy"></div>
 <div class="w">
 <header class="f"><img class="logo" src="icon-192.png" alt="Sudarshan Academy"><div><b class="t">Sudarshan <span style="color:var(--gold)">Academy</span></b><small>Class 12 Arts • Bihar Board</small></div><span class="sp"></span><button class="av" id="av" aria-label="प्रोफ़ाइल"></button></header>
 <div class="f" style="margin-top:12px"><button class="chip" id="th" aria-label="लाइट या डार्क">☀️</button><span class="sp"></span><span class="chip" id="st"></span><span class="chip" id="xp"></span><span class="chip" id="co"></span></div>
@@ -128,6 +149,7 @@ function quiz(title,qs,i=0,score=0){
  }));
 }
 function home(){
+ el('div','🌟 आज पढ़ेंगे, कल चमकेंगे! 🌟','box hero');
  el('button','Student: '+(d.name||'अपना नाम लिखें')+' ✏️','box',profile);
  const h=d.half;if(h&&h.i<h.qs.length)el('button','▶️ अधूरी क्विज़ जारी रखें: '+h.title+' • सवाल '+(h.i+1)+'/'+h.qs.length,'box pri',()=>quiz(h.title,h.qs,h.i,h.score));
  const p=el('div','','box pass');el('small','🏅 Sudarshan Academy Pass • Student ID Card','',0,p);el('h2',d.name||'आपका नाम','',0,p);el('small',(d.xp>=200?'🏆 Quiz Champion':'⭐ Rising Star')+' • 12th Arts','',0,p);
