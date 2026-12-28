@@ -55,6 +55,16 @@ nav .pow{box-shadow:0 0 20px #f5b81f}
 @keyframes shine{from{background-position:100% 0}to{background-position:-150% 0}}
 @keyframes bye{to{opacity:0;visibility:hidden}}
 @media(prefers-reduced-motion:reduce){.s,.pass,#splash img{animation:none}}
+#reels{position:fixed;inset:0;z-index:8;background:radial-gradient(circle at 50% 20%,#2a1b55,#080d22);color:#fff;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px)}
+#reels .top{display:flex;gap:8px;overflow-x:auto;flex:none;padding:10px}
+#reels .top button{flex:none;border:1px solid #ffffff44;background:#ffffff12;color:#fff;border-radius:20px;padding:6px 14px}
+#reels .top .on{background:linear-gradient(90deg,#8b3cf0,#e0307a)}
+#feed{flex:1;overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior:contain}
+.reel{height:100%;overflow-y:auto;scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;padding:16px;max-width:480px;margin:auto}
+.reel>:first-child{margin-top:auto}.reel>:last-child{margin-bottom:auto}
+.reel button{color:#fff;background:#ffffff10;border:2px solid #ffffff22;border-radius:16px;padding:14px;margin:6px 0;text-align:left}
+.reel button.ok{background:#14804f;border-color:#4ade80}.reel button.no{background:#8f2638;border-color:#f87171}
+.reel p{text-align:center;opacity:.7}
 </style>
 </head>
 <body>
@@ -148,6 +158,29 @@ function quiz(title,qs,i=0,score=0){
   el('button','आगे बढ़ें','box pri',()=>quiz(title,qs,i+1,score));
  }));
 }
+function reels(sel='All Mix'){
+ $('reels')?.remove();
+ const o=el('div','','',0,document.body);o.id='reels';
+ const top=el('div','','top',0,o),feed=el('div','','',0,o);feed.id='feed';
+ el('button','✕','',()=>{o.remove();go(0)},top);
+ ['All Mix',...Object.keys(S)].forEach(k=>el('button',k,k==sel?'on':'',()=>reels(k),top));
+ const pool=Object.keys(S).filter(k=>sel=='All Mix'||k==sel).flatMap(k=>(k=='History'?Q1:S[k][2]).map(q=>[k,q]));
+ let n=0;
+ const add=()=>mix(pool).forEach(([k,item])=>{
+  const [q,a,...w]=item,r=el('section','','reel',0,feed);let done=false;
+  el('small',k+' • #'+(++n),'',0,r).style.color='#9fd8ff';el('h2',q,'',0,r);
+  const bs=mix([a,...w]).map(t=>el('button',t,'',function(){
+   if(done)return;done=true;
+   d.wrong=d.wrong.filter(x=>x[0]!==q);
+   if(t===a){d.xp+=2;msg.textContent='✅ बिल्कुल सही! +2 XP • ऊपर स्वाइप करें'}
+   else{this.classList.add('no');d.wrong.push(item);msg.textContent='❌ सही उत्तर: '+a}
+   bs.find(b=>b.textContent===a).classList.add('ok');save();head();
+  },r));
+  const msg=el('p','↑ अगला सवाल स्वाइप करें','',0,r);
+ });
+ add();
+ feed.onscroll=()=>{if(feed.scrollTop+feed.clientHeight*2>feed.scrollHeight)add()};
+}
 function home(){
  el('div','🌟 आज पढ़ेंगे, कल चमकेंगे! 🌟','box hero');
  el('button','Student: '+(d.name||'अपना नाम लिखें')+' ✏️','box',profile);
@@ -161,6 +194,7 @@ function home(){
 }
 const tabs=[['🏠','Home'],['📚','Study'],['⚡','Power'],['⬇️','Downloads'],['🏆','XP Rank']];
 function go(t){
+ if(t==2)return reels();
  m.textContent='';head();[...nav.children].forEach((b,i)=>{if(i!=2)b.className=i==t?'on':''});scrollTo(0,0);
  if(t==0)home();
  if(t==1){el('h2','पढ़ाई: सवाल और सही जवाब');for(const k in S){const x=el('details','','box');el('summary',S[k][0]+' '+k,'',0,x);S[k][2].forEach(q=>el('p',q[0]+' ✅ '+q[1],'',0,x))}}
