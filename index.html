@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sudarshan Academy</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<meta name="theme-color" content="#0d1424">
 <meta name="claude:search" content="Sudarshan Academy, a Class 12 Arts quiz app in Hindi. Students type their name, get a gold ID card, play quizzes in six subjects, earn XP and coins, and retry wrong questions. Colourful dark mobile layout.">
 <style>
 :root{color-scheme:dark;--bg:#0d1424;--card:#172036;--ink:#f1f5fb;--mut:#9aa7bd;--gold:#f5b81f;--line:#2b3754;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -36,7 +39,7 @@ nav .pow{background:var(--gold);color:#241800;flex:none;width:68px;height:68px;b
 </head>
 <body>
 <div class="w">
-<header class="f"><div class="logo">SA</div><div><b class="t">Sudarshan <span style="color:var(--gold)">Academy</span></b><small>Class 12 Arts • Bihar Board</small></div><span class="sp"></span><button class="av" id="av" aria-label="प्रोफ़ाइल"></button></header>
+<header class="f"><img class="logo" src="icon-192.png" alt="Sudarshan Academy"><div><b class="t">Sudarshan <span style="color:var(--gold)">Academy</span></b><small>Class 12 Arts • Bihar Board</small></div><span class="sp"></span><button class="av" id="av" aria-label="प्रोफ़ाइल"></button></header>
 <div class="f" style="margin-top:12px"><button class="chip" id="th" aria-label="लाइट या डार्क">☀️</button><span class="sp"></span><span class="chip" id="st"></span><span class="chip" id="xp"></span><span class="chip" id="co"></span></div>
 <main id="m"></main>
 </div>
@@ -147,5 +150,6 @@ tabs.forEach(([i,t],n)=>{const b=el('button',t,n==2?'pow':'',()=>go(n),nav);cons
 $('av').onclick=profile;$('th').onclick=()=>{d.light=!d.light;save();head()};
 go(0);if(!d.name)profile();
 </script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js')</script>
 </body>
 </html>
