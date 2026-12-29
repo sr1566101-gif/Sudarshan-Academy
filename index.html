@@ -163,7 +163,7 @@ function head(){
  $('st').textContent='⏰ 🔥 '+streak();$('xp').textContent='⚡ '+d.xp;$('co').textContent='🪙 '+d.co;
  document.documentElement.dataset.theme=d.light?'light':'dark';
 }
-function profile(){m.textContent='';scrollTo(0,0);dpPanel();
+function profile(){m.textContent='';scrollTo(0,0);dpPanel();myBadges();el('button','🔐 Admin','chip',admin);
  [['hi','हिंदी'],['en','English'],['bn','বাংলা']].forEach(([k,v])=>el('button',v,'chip',()=>{d.lang=k;save();location.reload()}));
  el('h2','अपना नाम लिखें');const i=el('input','');i.value=d.name;i.placeholder='आपका पूरा नाम';
  el('p','बोर्ड परीक्षा की तारीख़ (चाहें तो)');const x=el('input','');x.type='date';x.value=d.exam;
@@ -245,10 +245,11 @@ async function board(){
  if(DB){try{await sync();const r=await fetch(DB+'/players.json');if(!r.ok)throw 0;list=await r.json()||{}}catch(e){info.textContent='इंटरनेट या database से जुड़ नहीं पाए।'}}
  if(!info.isConnected)return;
  if(info.textContent=='लोड हो रहा है...')info.textContent=DB?'ज़्यादा XP, ऊपर rank':'अभी सिर्फ़ आपका XP दिख रहा है। बाक़ी बच्चे database जुड़ने पर दिखेंगे।';
- list[d.id]={n:d.name||'आप',x:d.xp,s:streak()};
+ list[d.id]={n:d.name||'आप',x:d.xp,s:streak(),c:d.code};
+ const aw=await get('awards');if(!info.isConnected)return;
  Object.entries(list).sort((a,b)=>b[1].x-a[1].x).forEach(([id,p],i)=>{
   if(i>49&&id!==d.id)return;
-  const row=el('div',(['🥇','🥈','🥉'][i]||'#'+(i+1))+'  '+p.n,'box');
+  const row=el('div',(['🥇','🥈','🥉'][i]||'#'+(i+1))+'  '+p.n+' '+medals(aw,p.c),'box');
   el('small','⚡ '+p.x+' XP • Lv '+(Math.floor(p.x/500)+1)+' • 🔥 '+p.s+' दिन','',0,row);
   if(id===d.id)row.style.border='2px solid var(--gold)';
  });
@@ -332,6 +333,53 @@ d.wt=d.wt||{};
 const week=()=>Math.floor((Date.now()/864e5+5.5/24+3)/7); // हफ़्ता सोमवार से
 function weekly(){const k=week();if(d.wk!==k){d.wk=k;d.w0=d.xp;save()}return k}
 weekly();
+// Firebase Web API Key यहाँ '' के बीच डालें
+const KEY='';
+let token='';
+const get=async p=>{if(!DB)return null;try{const r=await fetch(DB+'/'+p+'.json');return r.ok?await r.json():null}catch(e){return null}};
+// नया badge जोड़ना हो तो इस list के आख़िर में लिखें
+const HELP=['🛠️ कार्यवाहक','📝 सवाल निर्माता','📚 नोट्स साथी','🔍 गलती पकड़ने वाला','💡 Idea उस्ताद','🤝 मददगार दोस्त','📣 प्रचारक','🎨 डिज़ाइन साथी','🧪 Tester','🎓 गुरु सहायक','🌟 सितारा छात्र','🛡️ रक्षक','🏹 अर्जुन लक्ष्य','🦉 ज्ञानी','🚀 तेज़ रफ़्तार','💎 अनमोल रत्न','🏵️ विशेष सम्मान','🔥 जोशीला','👑 टीम कप्तान','🏆 संस्थापक साथी'];
+const medals=(aw,c)=>Object.keys((aw&&aw[c])||{}).map(i=>HELP[i]?HELP[i].split(' ')[0]:'').join('');
+get('questions').then(all=>Object.values(all||{}).forEach(x=>{
+ if(!x||!S[x.k]||!Array.isArray(x.q)||x.q.length!==5)return;
+ const q=x.q.map(String);(x.k==='History'?Q1:S[x.k][2]).push(q);ALL.push(q);
+}));
+async function myBadges(){
+ const box=el('div','','box');el('b','मेरे सम्मान badge','',0,box);
+ const a=await get('awards/'+d.code);
+ const names=Object.keys(a||{}).map(i=>HELP[i]).filter(Boolean);
+ el('p',names.join(' • ')||'अभी कोई badge नहीं मिला।','',0,box);
+}
+function admin(){
+ m.textContent='';scrollTo(0,0);el('h2','🔐 Admin');
+ const msg=el('p','','box');
+ const field=(hint,type='text')=>{const i=el('input','');i.placeholder=hint;i.type=type;i.style.marginTop='8px';return i};
+ const pick=list=>{const x=el('select','');x.style.cssText='width:100%;padding:12px;margin-top:8px;background:var(--card);color:var(--ink)';list.forEach((t,i)=>el('option',t,'',0,x));return x};
+ const send=async(path,method,body)=>{
+  try{const r=await fetch(DB+'/'+path+'.json?auth='+token,{method,body:JSON.stringify(body)});msg.textContent=r.ok?'✅ हो गया':'❌ अनुमति नहीं मिली, दोबारा login करें'}catch(e){msg.textContent='❌ इंटरनेट जाँचें'}
+ };
+ if(!token){
+  const e=field('Email','email'),p=field('Password','password');
+  el('button','Login','box pri',async()=>{
+   if(!KEY)return msg.textContent='अभी API Key नहीं डाली गई है।';
+   try{const r=await fetch('https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key='+KEY,{method:'POST',body:JSON.stringify({email:e.value.trim(),password:p.value,returnSecureToken:true})});
+    if(!r.ok)throw 0;token=(await r.json()).idToken;admin()}catch(x){msg.textContent='Login नहीं हुआ।'}
+  });return;
+ }
+ el('h2','नया सवाल');const sub=pick(Object.keys(S));
+ const f=['सवाल','सही जवाब','गलत 1','गलत 2','गलत 3'].map(h=>field(h));
+ el('button','सवाल जोड़ें','box pri',()=>{const q=f.map(i=>i.value.trim());if(q.includes('')||new Set(q.slice(1)).size<4)return msg.textContent='पाँचों खाने अलग-अलग भरें।';send('questions','POST',{k:sub.value,q});f.forEach(i=>i.value='')});
+ el('h2','PDF जोड़ें');const t=field('PDF का नाम'),u=field('https:// वाला link','url');
+ el('button','PDF जोड़ें','box pri',()=>{if(!t.value.trim()||!u.value.startsWith('https://'))return msg.textContent='नाम और https link लिखें।';send('pdfs','POST',{t:t.value.trim(),u:u.value.trim()})});
+ el('h2','Badge दें');const c=field('बच्चे का 6 अंक का UID'),b=pick(HELP);
+ el('button','Badge भेजें','box pri',()=>{if(!/^\d{6}$/.test(c.value))return msg.textContent='6 अंक का UID लिखें।';send('awards/'+c.value+'/'+b.selectedIndex,'PUT',true)});
+}
+async function pdfs(){
+ el('h2','Downloads');const info=el('p','लोड हो रहा है...');
+ const all=Object.values(await get('pdfs')||{}).filter(x=>x&&String(x.u).startsWith('https://'));
+ if(!info.isConnected)return;info.textContent=all.length?'':'अभी कोई PDF नहीं है।';
+ all.forEach(x=>{const a=el('a','📄 '+x.t,'box');a.href=x.u;a.target='_blank';a.rel='noopener';a.style.color='inherit'});
+}
 function home(){
  const due=d.wrong.filter(x=>Date.now()-(d.wt[x[0]]||0)>=2*864e5);
  if(due.length)el('button','🔁 2 दिन पुराने गलत सवाल: '+due.length+' फिर से करें','box pri',()=>quiz('दोबारा अभ्यास',due));
@@ -353,7 +401,7 @@ function go(t){
  if(t==0)home();
  if(t==1){el('h2','पढ़ाई: सवाल और सही जवाब');for(const k in S){const x=el('details','','box');el('summary',S[k][0]+' '+k,'',0,x);S[k][2].forEach(q=>el('p',q[0]+' ✅ '+q[1],'',0,x))}}
  if(t==2)quiz('⚡ Power Quiz',mix(ALL).slice(0,10));
- if(t==3){el('h2','Downloads');el('p','नोट्स की PDF अभी जोड़ी नहीं गई है।')}
+ if(t==3)pdfs();
  if(t==4)board();
 }
 tabs.forEach(([i,t],n)=>{const b=el('button',t,n==2?'pow':'',()=>go(n),nav);const s=document.createElement('span');s.textContent=i;b.prepend(s)});
