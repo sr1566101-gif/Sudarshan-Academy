@@ -119,6 +119,14 @@ progress{width:100%;height:9px;accent-color:#22c55e}
 @keyframes halo{0%,100%{opacity:0}30%{opacity:1}}
 .admtop{border:2px solid #ffd766;margin-right:6px;padding:7px 8px;animation:shine 3s linear infinite,float 2s ease-in-out infinite;cursor:pointer}
 header b.t{font-size:18px}
+.phead.r1{background:linear-gradient(170deg,#3a2400,#8a4b08 60%,#3a1d05);border:2px solid #ffd766;box-shadow:0 0 30px #f5b81faa}
+.phead.r2{background:linear-gradient(170deg,#1d2736,#66788f 60%,#1d2736);border:2px solid #dbe7f5;box-shadow:0 0 24px #cfe0ff88}
+.phead.r3{background:linear-gradient(170deg,#2d160a,#8b4a25 60%,#2d160a);border:2px solid #ff9a52;box-shadow:0 0 24px #ff8a3d88}
+.phead.r4{border:2px solid #7c6cf0;box-shadow:0 0 22px #6d5ce877}
+.phead small{color:#dfe6ff}.crown{font-size:34px;animation:float 2s ease-in-out infinite}
+.dots{display:flex;justify-content:space-between;margin:10px 0;text-align:center}
+.dot{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;border:2px solid var(--line);font-weight:900}
+.dot.ok{background:#22c55e;border-color:#86efac;color:#fff}.dot.now{border-color:#f59e0b;box-shadow:0 0 10px #f59e0b}
 </style>
 </head>
 <body>
@@ -254,11 +262,12 @@ function tick(){
  const now=Date.now();if(d.pday!==day()){d.pday=day();d.ms=0}
  d.ms+=Math.min(now-last,60000);d.tot=(d.tot||0)+Math.min(now-last,60000);last=now;
  if(d.ms>=900000&&d.sday!==day()){d.sk=streak()+1;d.sday=day();d.best=Math.max(d.best||0,d.sk)}
- save();clearTimeout(timer);timer=setTimeout(sync,3000);
+ if(d.ms>=900000){d.days=d.days||[];if(!d.days.includes(day()))d.days=[...d.days.slice(-13),day()]}
+ weekly();save();clearTimeout(timer);timer=setTimeout(sync,3000);
 }
 function sync(){
  if(!DB||!d.name)return Promise.resolve();
- return fetch(DB+'/players/'+d.id+'.json',{method:'PUT',body:JSON.stringify({n:d.name.slice(0,30),x:d.xp,s:streak(),c:d.code,z:(d.dist||'').slice(0,30),k:weekly(),w:d.xp-d.w0,a:d.dp||'b0'})}).catch(()=>{});
+ return fetch(DB+'/players/'+d.id+'.json',{method:'PUT',body:JSON.stringify({n:d.name.slice(0,30),x:d.xp,s:streak(),c:d.code,z:(d.dist||'').slice(0,30),k:weekly(),w:d.xp-d.w0,a:d.dp||'b0',l:d.lv||1,t:d.tot||0,q:d.solved||0,r:d.right||0})}).catch(()=>{});
 }
 const YEARS=['अग्नि योद्धा','वज्र वीर','पन्ना महारथी','नीलम ज्ञानी','माणिक सेनापति','ताम्र सम्राट','सागर विजेता','रक्त रणधीर','स्वर्ण शिरोमणि','अमर महाराजा','तूफ़ान अधिपति','चंद्र तपस्वी','सूर्य तेजस्वी','आकाश नायक','हीरक ऋषि','ब्रह्मांड रक्षक','काल विजेता','दिव्य गुरु','अनंत चक्रवर्ती','सुदर्शन अमर रत्न'];
 const BADGE=[[7,'सप्ताह वीर','⚡','Bronze'],[15,'पखवाड़ा सितारा','⭐','Silver'],[30,'मासिक महारथी','💠','Gold'],[100,'शतक सम्राट','👑','Legend'],[180,'अर्धवर्ष रत्न','🔱','Elite'],...YEARS.map((t,i)=>[365*(i+1),t,(i+1)+'Y',i<4?'Veteran':i<9?'Master':i<14?'Grand':i<19?'Mythic':'Immortal'])];
@@ -284,8 +293,8 @@ async function board(){
  const aw=await get('awards');if(!info.isConnected)return;
  Object.entries(list).sort((a,b)=>b[1].x-a[1].x).forEach(([id,p],i)=>{
   if(i>49&&id!==d.id)return;
-  const row=el('div',(['🥇','🥈','🥉'][i]||'#'+(i+1))+'  '+p.n,'box');face(p.a,48,row).style.marginRight='8px';row.prepend(row.lastChild);tags(row,aw,p.c);
-  el('small','⚡ '+p.x+' XP • Lv '+(Math.floor(p.x/500)+1)+' • 🔥 '+p.s+' दिन','',0,row);
+  const row=el('div',(['🥇','🥈','🥉'][i]||'#'+(i+1))+'  '+p.n,'box');face(p.a,48,row).style.marginRight='8px';row.prepend(row.lastChild);tags(row,aw,p.c);row.onclick=()=>id===d.id?profile():player(p,aw,i+1);
+  el('small','⚡ '+p.x+' XP • Lv '+((p.l||1))+' • 🔥 '+p.s+' दिन','',0,row);
   if(id===d.id)row.style.border='2px solid var(--gold)';
  });
 }
@@ -352,13 +361,14 @@ function stat(ok){
 }
 function dpPanel(){
  el('h2','मेरी Profile');
- const top=el('div','','phead');const big=face(d.dp,150,top);
+ const top=el('div','','phead r'+((d.lv||1)>=5?1:4));el('div','✨','crown',0,top);const big=face(d.dp,150,top);
  el('button','📷','cam',picker,top);
  const nm=el('h2',d.name||'आपका नाम','',0,top);get('awards').then(a=>tags(nm,a,d.code));
- el('span','🏅 Level '+(Math.floor(d.xp/500)+1),'chip',0,top);el('span','✅ 12th Arts','chip',0,top);
+ el('span','🏅 Level '+((d.lv||1)),'chip',0,top);el('span','✅ 12th Arts','chip',0,top);
  const g=el('div','','agrid two');const min=Math.floor((d.tot||0)/60000);
  [['Total XP','⚡ '+d.xp],['Current Streak','🔥 '+streak()+' दिन'],['Questions Solved','📝 '+(d.solved||0)],['Accuracy','🎯 '+(d.solved?Math.round(100*(d.right||0)/d.solved):0)+'%']].forEach(([t,v])=>{const c=el('div','','box stat',0,g);el('small',t,'',0,c);el('b',v,'',0,c)});
  const tm=el('div','','box stat');el('small','पढ़ाई का समय','',0,tm);el('b','⏱️ '+Math.floor(min/60)+'h '+(min%60)+'m','',0,tm);
+ weekDots();
  const q=d.qday===day()?d.qn:0,goal=d.goal||50,gb=el('div','','box');el('small','आज का लक्ष्य','',0,gb);el('h2',q+'/'+goal+' सवाल','',0,gb);el('progress','','',0,gb).value=Math.min(q/goal,1);
  el('button','✏️ लक्ष्य बदलें','chip',()=>{d.goal=goal>=200?20:goal+30;save();profile()},gb);
 }
@@ -414,7 +424,8 @@ async function friends(){
 }
 d.wt=d.wt||{};
 const week=()=>Math.floor((Date.now()/864e5+5.5/24+3)/7); // हफ़्ता सोमवार से
-function weekly(){const k=week();if(d.wk!==k){d.wk=k;d.w0=d.xp;save()}return k}
+function levelUp(){if(d.wk&&d.lvk!==d.wk&&d.xp-d.w0>=1000){d.lvk=d.wk;d.lv=Math.min(5,(d.lv||1)+1);save()}}
+function weekly(){levelUp();const k=week();if(d.wk!==k){d.wk=k;d.w0=d.xp;save()}return k}
 weekly();
 // Firebase Web API Key यहाँ '' के बीच डालें
 const KEY='AIzaSyAwelIzNjBk7JAQJjWdlv0mw6ms679v9bw';
@@ -432,7 +443,7 @@ function badge(i,size){
 }
 const tags=(node,aw,c)=>{if(c===ADMIN&&((aw&&aw[c]&&aw[c].admin)||d.code===ADMIN)){const t=document.createElement('span');t.className='adm';t.textContent='ADMIN';node.append(' ',t)}active(aw&&aw[c]).forEach(i=>HELP[i]&&node.append(' ',badge(+i,26)))};
 // 0 या true = हमेशा, वरना ख़त्म होने का समय
-const active=a=>Object.keys(a||{}).filter(i=>a[i]===true||a[i]===0||a[i]>Date.now());
+const active=a=>Object.keys(a||{}).filter(i=>/^(\d+|admin)$/.test(i)).filter(i=>a[i]===true||a[i]===0||a[i]>Date.now());
 const medals=(aw,c)=>active(aw&&aw[c]).map(i=>HELP[i]?HELP[i].split(' ')[0]:'').join('');
 get('questions').then(all=>Object.values(all||{}).forEach(x=>{
  if(!x||!S[x.k]||!Array.isArray(x.q)||x.q.length!==5)return;
@@ -475,7 +486,7 @@ function admin(){
   ok=v;who.textContent='✅ '+f[0].n+' • '+(f[0].z||'ज़िला नहीं')+' • ⚡ '+f[0].x+' XP'};
  const look=el('div','','bgrid'),show=()=>{look.textContent='';look.append(badge(b.selectedIndex,96))};b.onchange=show;show();
  const DAYS=[1,7,30,365,730,0],dur=pick(['1 दिन','7 दिन','1 महीना','1 साल','2 साल','हमेशा (Permanent)']);
- el('button','Badge भेजें','box pri',()=>{if(!/^\d{6}$/.test(c.value))return msg.textContent='6 अंक का UID लिखें।';if(ok!==c.value||!ok)return msg.textContent='पहले सही UID डालकर नाम देखें।';msg.scrollIntoView();const n=DAYS[dur.selectedIndex];send('awards/'+c.value+'/'+b.selectedIndex,'PUT',n?Date.now()+n*864e5:0)});
+ el('button','Badge भेजें','box pri',()=>{if(!/^\d{6}$/.test(c.value))return msg.textContent='6 अंक का UID लिखें।';if(ok!==c.value||!ok)return msg.textContent='पहले सही UID डालकर नाम देखें।';msg.scrollIntoView();const n=DAYS[dur.selectedIndex];send('awards/'+c.value+'/'+b.selectedIndex,'PUT',n?Date.now()+n*864e5:0);send('awards/'+c.value+'/at'+b.selectedIndex,'PUT',Date.now())});
  el('button','चुना हुआ Badge हटाएँ','box',()=>{if(!/^\d{6}$/.test(c.value))return msg.textContent='6 अंक का UID लिखें।';send('awards/'+c.value+'/'+b.selectedIndex,'DELETE')});
 }
 async function pdfs(){
@@ -483,6 +494,28 @@ async function pdfs(){
  const all=Object.values(await get('pdfs')||{}).filter(x=>x&&String(x.u).startsWith('https://'));
  if(!info.isConnected)return;info.textContent=all.length?'':'अभी कोई PDF नहीं है।';
  all.forEach(x=>{const a=el('a','📄 '+x.t,'box');a.href=x.u;a.target='_blank';a.rel='noopener';a.style.color='inherit'});
+}
+const date=t=>new Date(t).toLocaleDateString('hi-IN',{day:'numeric',month:'short',year:'numeric'});
+const stats=list=>{const g=el('div','','agrid two');list.forEach(([t,v])=>{const c=el('div','','box stat',0,g);el('small',t,'',0,c);el('b',v,'',0,c)})};
+function player(p,aw,rank){
+ m.textContent='';scrollTo(0,0);el('button','← Leaderboard','chip',()=>go(4));
+ const top=el('div','','phead r'+Math.min(rank,4));el('span','Rank #'+rank,'chip',0,top);
+ if(rank<4)el('div',['👑','🥈','🥉'][rank-1],'crown',0,top);
+ face(p.a,140,top);const nm=el('h2',p.n,'',0,top);tags(nm,aw,p.c);
+ el('span','🏅 Level '+(p.l||1),'chip',0,top);el('span','✅ 12th Arts','chip',0,top);el('span','🆔 '+p.c,'chip',0,top);
+ if(p.z)el('small','📍 '+p.z,'',0,top);
+ const min=Math.floor((p.t||0)/60000);
+ stats([['Total XP','⚡ '+p.x],['पढ़ाई के दिन','🔥 '+(p.s||0)],['हल किए सवाल','📝 '+(p.q||0)],['Accuracy','🎯 '+(p.q?Math.round(100*(p.r||0)/p.q)+'%':'—')],['ऐप में पढ़ाई','⏱️ '+Math.floor(min/60)+'h '+(min%60)+'m']]);
+ el('h2','🎖️ मिले हुए सम्मान');const a=(aw&&aw[p.c])||{},ids=active(a).filter(i=>HELP[i]);
+ if(!ids.length)el('p','अभी कोई सम्मान नहीं मिला।','box');
+ ids.forEach(i=>{const row=el('div','','box f');row.append(badge(+i,56));const t=el('div','','',0,row);el('b',HELP[i].replace(/^\S+ /,''),'',0,t);
+  el('small',a['at'+i]?'मिला: '+date(a['at'+i]):'तारीख़ दर्ज नहीं','',0,t);el('small',a[i]>1?date(a[i])+' तक':'हमेशा के लिए','',0,t)});
+}
+function weekDots(){
+ const box=el('div','','box');el('b','इस हफ़्ते की मेहनत','',0,box);const row=el('div','','dots',0,box);
+ const mon=(new Date().getDay()+6)%7;
+ ['सोम','मंगल','बुध','गुरु','शुक्र','शनि','रवि'].forEach((n,i)=>{const done=i<=mon&&(d.days||[]).includes(day(mon-i));const c=el('div','','',0,row);el('span',done?'✓':'','dot'+(done?' ok':i===mon?' now':''),0,c);el('small',n,'',0,c)});
+ el('small','Level '+(d.lv||1)+'/5 • इस हफ़्ते '+(d.xp-d.w0)+'/1000 XP','',0,box);el('progress','','',0,box).value=Math.min((d.xp-d.w0)/1000,1);
 }
 function home(){
  const due=d.wrong.filter(x=>Date.now()-(d.wt[x[0]]||0)>=2*864e5);
