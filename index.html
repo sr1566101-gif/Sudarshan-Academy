@@ -292,7 +292,7 @@ const zone=z=>(z||'').trim().toLowerCase();
 async function idCard(){
  const c=el('div','','box pass');el('small','SUDARSHAN ACADEMY • STUDENT CARD','',0,c);
  const r=el('div','','f',0,c);el('div',d.dp||'👤','shield',0,r).style.setProperty('--h',45);
- const t=el('div','','',0,r);el('h2',d.name||'आपका नाम','',0,t);el('b','UID: '+d.code,'',0,t);el('small','Class 12 Arts • '+(d.dist||'ज़िला profile में लिखें'),'',0,t);
+ const t=el('div','','',0,r);const nm=el('h2',d.name||'आपका नाम','',0,t);get('awards').then(a=>{const x=medals(a,d.code);if(x)nm.textContent+=' '+x});el('b','UID: '+d.code,'',0,t);el('small','Class 12 Arts • '+(d.dist||'ज़िला profile में लिखें'),'',0,t);
  const k=el('small','🇮🇳 India rank: —  •  📍 ज़िला rank: —','',0,c);
  el('button','👥 मेरे Friends','box pri',friends);
  const all=await players();if(!all)return;
@@ -317,8 +317,9 @@ async function friends(){
  if(!msg.isConnected)return;
  const list=Object.values(all),codes=[...new Set([...d.fr,...Object.keys(likes)])];
  const rows=list.filter(p=>codes.includes(p.c)&&p.c!==d.code).concat({n:(d.name||'आप')+' (आप)',x:d.xp,s:streak(),c:d.code});
+ const aw=await get('awards');if(!msg.isConnected)return;
  rows.sort((a,b)=>b.x-a.x).forEach((p,n)=>{
-  const row=el('div','#'+(n+1)+'  '+p.n+(n?'':' 👑'),'box');
+  const row=el('div','#'+(n+1)+'  '+p.n+' '+medals(aw,p.c)+(n?'':' 👑'),'box');
   el('small','⚡ '+p.x+' XP • 🔥 '+p.s+' दिन','',0,row);
   if(p.c===d.code)return;
   if(likes[p.c])el('small','आपको भेजा: '+String(likes[p.c]).slice(0,4),'',0,row);
@@ -334,12 +335,14 @@ const week=()=>Math.floor((Date.now()/864e5+5.5/24+3)/7); // हफ़्ता 
 function weekly(){const k=week();if(d.wk!==k){d.wk=k;d.w0=d.xp;save()}return k}
 weekly();
 // Firebase Web API Key यहाँ '' के बीच डालें
-const KEY='';
+const KEY='AIzaSyAwelIzNjBk7JAQJjWdlv0mw6ms679v9bw';
 let token='';
 const get=async p=>{if(!DB)return null;try{const r=await fetch(DB+'/'+p+'.json');return r.ok?await r.json():null}catch(e){return null}};
 // नया badge जोड़ना हो तो इस list के आख़िर में लिखें
 const HELP=['🛠️ कार्यवाहक','📝 सवाल निर्माता','📚 नोट्स साथी','🔍 गलती पकड़ने वाला','💡 Idea उस्ताद','🤝 मददगार दोस्त','📣 प्रचारक','🎨 डिज़ाइन साथी','🧪 Tester','🎓 गुरु सहायक','🌟 सितारा छात्र','🛡️ रक्षक','🏹 अर्जुन लक्ष्य','🦉 ज्ञानी','🚀 तेज़ रफ़्तार','💎 अनमोल रत्न','🏵️ विशेष सम्मान','🔥 जोशीला','👑 टीम कप्तान','🏆 संस्थापक साथी'];
-const medals=(aw,c)=>Object.keys((aw&&aw[c])||{}).map(i=>HELP[i]?HELP[i].split(' ')[0]:'').join('');
+// 0 या true = हमेशा, वरना ख़त्म होने का समय
+const active=a=>Object.keys(a||{}).filter(i=>a[i]===true||a[i]===0||a[i]>Date.now());
+const medals=(aw,c)=>active(aw&&aw[c]).map(i=>HELP[i]?HELP[i].split(' ')[0]:'').join('');
 get('questions').then(all=>Object.values(all||{}).forEach(x=>{
  if(!x||!S[x.k]||!Array.isArray(x.q)||x.q.length!==5)return;
  const q=x.q.map(String);(x.k==='History'?Q1:S[x.k][2]).push(q);ALL.push(q);
@@ -347,7 +350,7 @@ get('questions').then(all=>Object.values(all||{}).forEach(x=>{
 async function myBadges(){
  const box=el('div','','box');el('b','मेरे सम्मान badge','',0,box);
  const a=await get('awards/'+d.code);
- const names=Object.keys(a||{}).map(i=>HELP[i]).filter(Boolean);
+ const names=active(a).map(i=>HELP[i]&&HELP[i]+(a[i]>1?' ('+new Date(a[i]).toLocaleDateString('hi-IN')+' तक)':'')).filter(Boolean);
  el('p',names.join(' • ')||'अभी कोई badge नहीं मिला।','',0,box);
 }
 function admin(){
@@ -372,7 +375,9 @@ function admin(){
  el('h2','PDF जोड़ें');const t=field('PDF का नाम'),u=field('https:// वाला link','url');
  el('button','PDF जोड़ें','box pri',()=>{if(!t.value.trim()||!u.value.startsWith('https://'))return msg.textContent='नाम और https link लिखें।';send('pdfs','POST',{t:t.value.trim(),u:u.value.trim()})});
  el('h2','Badge दें');const c=field('बच्चे का 6 अंक का UID'),b=pick(HELP);
- el('button','Badge भेजें','box pri',()=>{if(!/^\d{6}$/.test(c.value))return msg.textContent='6 अंक का UID लिखें।';send('awards/'+c.value+'/'+b.selectedIndex,'PUT',true)});
+ const DAYS=[1,7,30,365,730,0],dur=pick(['1 दिन','7 दिन','1 महीना','1 साल','2 साल','हमेशा (Permanent)']);
+ el('button','Badge भेजें','box pri',()=>{if(!/^\d{6}$/.test(c.value))return msg.textContent='6 अंक का UID लिखें।';const n=DAYS[dur.selectedIndex];send('awards/'+c.value+'/'+b.selectedIndex,'PUT',n?Date.now()+n*864e5:0)});
+ el('button','चुना हुआ Badge हटाएँ','box',()=>{if(!/^\d{6}$/.test(c.value))return msg.textContent='6 अंक का UID लिखें।';send('awards/'+c.value+'/'+b.selectedIndex,'DELETE')});
 }
 async function pdfs(){
  el('h2','Downloads');const info=el('p','लोड हो रहा है...');
