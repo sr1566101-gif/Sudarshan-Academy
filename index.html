@@ -71,6 +71,19 @@ progress{width:100%;height:9px;accent-color:#22c55e}
 .mile.open{box-shadow:0 0 18px hsl(var(--h) 90% 60%/.7)}
 .shield{width:66px;height:74px;flex:none;display:grid;place-items:center;font-size:24px;font-weight:900;color:#fff;text-shadow:0 2px 3px #000a;clip-path:polygon(50% 0,100% 16%,94% 70%,50% 100%,6% 70%,0 16%);background:radial-gradient(circle,hsl(var(--h) 85% 55%) 0 48%,#ffe9a3 52%,#b77900 60%,hsl(var(--h) 80% 30%) 64%)}
 .shield.royal{position:relative}.shield.royal::before{content:'👑';position:absolute;top:4px;font-size:14px}
+.shield{animation:spin3d 3.5s ease-in-out infinite;filter:drop-shadow(0 7px 4px #0009)}
+.shield.royal{animation:spin3d 2.2s linear infinite}
+.mile.open .shield{filter:drop-shadow(0 0 10px hsl(var(--h) 95% 65%))}
+.orb{width:120px;height:120px;margin:10px auto;border-radius:50%;display:grid;place-items:center;font-size:62px;background:radial-gradient(circle at 30% 25%,#fff,hsl(var(--h,260) 80% 58%) 35%,hsl(var(--h,260) 75% 22%));box-shadow:0 14px 22px #0008,0 0 0 5px #f5b81f,0 0 var(--g,12px) #f5b81f;animation:float 2.4s ease-in-out infinite}
+.dps{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.dps .orb{width:76px;height:76px;font-size:38px;border:0;padding:0;box-shadow:0 8px 12px #0008}
+.dps .orb.on{box-shadow:0 0 0 4px #f5b81f,0 0 18px #f5b81f}
+#ln{position:absolute;top:-3px;left:0;height:5px;border-radius:5px;background:#38bdf8;box-shadow:0 0 12px #38bdf8;transition:left .35s,width .35s}
+.burst{position:fixed;z-index:10;left:50%;top:40%;pointer-events:none;font-size:24px;animation:burst 1.3s ease-out forwards}
+@keyframes spin3d{0%{transform:perspective(300px) rotateY(0)}50%{transform:perspective(300px) rotateY(180deg) scale(1.1)}100%{transform:perspective(300px) rotateY(360deg)}}
+@keyframes float{50%{transform:translateY(-9px) scale(1.04)}}
+@keyframes burst{to{transform:translate(var(--x),var(--y)) scale(1.8) rotate(360deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){.shield,.orb,.burst{animation:none!important}}
 </style>
 </head>
 <body>
@@ -139,16 +152,23 @@ let d={name:'',xp:0,co:0,st:0,day:'',wrong:[],half:null,exam:'',light:false};
 try{d.name=localStorage.getItem('qn')||'';d.xp=+localStorage.getItem('qx')||0;Object.assign(d,JSON.parse(localStorage.getItem('sa')))}catch(e){}
 const save=()=>{try{localStorage.setItem('sa',JSON.stringify(d))}catch(e){}};
 const ALL=Object.values(S).flatMap(s=>s[2]),mix=a=>[...a].sort(()=>Math.random()-.5);
-function el(tag,text,cls,fn,to=m){const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;if(fn)e.onclick=fn;to.append(e);return e}
+const LANG={ // हिंदी चाबी : [English, বাংলা]
+'अपना Subject चुनें':['Choose your subject','বিষয় বেছে নিন'],'अपना नाम लिखें':['Enter your name','তোমার নাম লেখো'],'सेव करें':['Save','সেভ করুন'],'अपना ज़िला':['Your district','তোমার জেলা'],'अपनी DP चुनें':['Choose your DP','DP বেছে নাও'],'मेरी Profile':['My Profile','আমার প্রোফাইল'],'आगे बढ़ें':['Next','পরবর্তী'],'होम पर जाएँ':['Go home','হোমে যাও'],'👥 मेरे Friends':['👥 My Friends','👥 আমার বন্ধুরা'],'Friend जोड़ें':['Add friend','বন্ধু যোগ করুন'],'🏆 Leaderboard • Class 12':['🏆 Leaderboard • Class 12','🏆 লিডারবোর্ড • ক্লাস ১২'],'⏰ आज की पढ़ाई':['⏰ Study today','⏰ আজকের পড়া'],'🏆 पढ़ाई के दिनों का सफ़र':['🏆 Study day journey','🏆 পড়ার দিনের যাত্রা'],'Downloads':['Downloads','ডাউনলোড'],'Home':['Home','হোম'],'Study':['Study','পড়া'],'Power':['Power','পাওয়ার'],'XP Rank':['XP Rank','XP র‍্যাঙ্ক'],'पढ़ाई: सवाल और सही जवाब':['Study: questions and answers','পড়া: প্রশ্ন ও উত্তর']};
+function tr(t){const x=LANG[t],n={en:0,bn:1}[d.lang];return x&&n!==undefined?x[n]:t}
+function el(tag,text,cls,fn,to=m){const e=document.createElement(tag);e.textContent=tr(text);if(cls)e.className=cls;if(fn)e.onclick=fn;to.append(e);return e}
 function head(){
  const g=[...new Intl.Segmenter('hi').segment(d.name.trim())].map(s=>s.segment);
  $('av').textContent=g.length?(g[0]+(g[1]?g[g.length-1]:'')).toUpperCase():'👤';
+ if(d.dp)$('av').textContent=d.dp;
  $('st').textContent='⏰ 🔥 '+streak();$('xp').textContent='⚡ '+d.xp;$('co').textContent='🪙 '+d.co;
  document.documentElement.dataset.theme=d.light?'light':'dark';
 }
-function profile(){m.textContent='';el('h2','अपना नाम लिखें');const i=el('input','');i.value=d.name;i.placeholder='आपका पूरा नाम';
+function profile(){m.textContent='';scrollTo(0,0);dpPanel();
+ [['hi','हिंदी'],['en','English'],['bn','বাংলা']].forEach(([k,v])=>el('button',v,'chip',()=>{d.lang=k;save();location.reload()}));
+ el('h2','अपना नाम लिखें');const i=el('input','');i.value=d.name;i.placeholder='आपका पूरा नाम';
  el('p','बोर्ड परीक्षा की तारीख़ (चाहें तो)');const x=el('input','');x.type='date';x.value=d.exam;
- el('button','सेव करें','box pri',()=>{if(!i.value.trim())return i.focus();d.name=i.value.trim();d.exam=x.value;save();go(0)})}
+ el('p','अपना ज़िला');const z=el('input','');z.value=d.dist||'';
+ el('button','सेव करें','box pri',()=>{if(!i.value.trim())return i.focus();d.name=i.value.trim();d.exam=x.value;d.dist=z.value.trim();save();sync();go(0)})}
 function quiz(title,qs,i=0,score=0){
  m.textContent='';head();
  if(i>=qs.length){d.half=null;save();el('h2','🎉 शाबाश, '+d.name+'!');el('p',score+' / '+qs.length,'big');el('p','+'+score*10+' XP और +'+score+' सिक्के');el('button','होम पर जाएँ','box pri',()=>go(0));return}
@@ -157,7 +177,7 @@ function quiz(title,qs,i=0,score=0){
  last=Date.now();let done=false;const bs=mix([a,...w]).map(o=>el('button',o,'box',function(){
   if(done)return;done=true;const right=o===a;
   d.wrong=d.wrong.filter(x=>x[0]!==q);
-  if(right){score++;d.xp+=10;d.co++}else{this.classList.add('no');d.wrong.push(qs[i])}
+  if(right){score++;d.xp+=10;d.co++}else{this.classList.add('no');d.wrong.push(qs[i]);d.wt[q]=Date.now()}
   tick();
   bs.find(b=>b.textContent===a).classList.add('ok');d.half={title,qs,i:i+1,score};save();head();
   el('button','आगे बढ़ें','box pri',()=>quiz(title,qs,i+1,score));
@@ -179,7 +199,7 @@ function reels(sel='All Mix'){
    if(done)return;done=true;tick();
    d.wrong=d.wrong.filter(x=>x[0]!==q);
    if(t===a){d.xp+=2;msg.textContent='✅ बिल्कुल सही! +2 XP • ऊपर स्वाइप करें'}
-   else{this.classList.add('no');d.wrong.push(item);msg.textContent='❌ सही उत्तर: '+a}
+   else{this.classList.add('no');d.wrong.push(item);d.wt[q]=Date.now();msg.textContent='❌ सही उत्तर: '+a}
    bs.find(b=>b.textContent===a).classList.add('ok');save();head();
   },r));
   const msg=el('p','↑ अगला सवाल स्वाइप करें','',0,r);
@@ -188,13 +208,13 @@ function reels(sel='All Mix'){
  feed.onscroll=()=>{if(feed.scrollTop+feed.clientHeight*2>feed.scrollHeight)add()};
 }
 // Firebase Realtime Database का link यहाँ '' के बीच डालें
-const DB='';
+const DB='https://sudarshan-academy-default-rtdb.asia-southeast1.firebasedatabase.app';
 let last=Date.now(),timer;
 if(!d.v2)Object.assign(d,{v2:1,xp:0,co:0,sk:0,sday:'',pday:'',ms:0,wrong:[],half:null});
 if(!d.id)d.id='u'+Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 save();
 const day=(b=0)=>{const x=new Date();x.setDate(x.getDate()-b);return x.toDateString()};
-const streak=()=>d.sday===day()||d.sday===day(1)?d.sk:0;
+const streak=()=>d.sk||0; // कमाए हुए दिन कभी नहीं हटते
 function tick(){
  const now=Date.now();if(d.pday!==day()){d.pday=day();d.ms=0}
  d.ms+=Math.min(now-last,60000);last=now;
@@ -203,17 +223,17 @@ function tick(){
 }
 function sync(){
  if(!DB||!d.name)return Promise.resolve();
- return fetch(DB+'/players/'+d.id+'.json',{method:'PUT',body:JSON.stringify({n:d.name.slice(0,30),x:d.xp,s:streak()})}).catch(()=>{});
+ return fetch(DB+'/players/'+d.id+'.json',{method:'PUT',body:JSON.stringify({n:d.name.slice(0,30),x:d.xp,s:streak(),c:d.code,z:(d.dist||'').slice(0,30),k:weekly(),w:d.xp-d.w0})}).catch(()=>{});
 }
 const YEARS=['अग्नि योद्धा','वज्र वीर','पन्ना महारथी','नीलम ज्ञानी','माणिक सेनापति','ताम्र सम्राट','सागर विजेता','रक्त रणधीर','स्वर्ण शिरोमणि','अमर महाराजा','तूफ़ान अधिपति','चंद्र तपस्वी','सूर्य तेजस्वी','आकाश नायक','हीरक ऋषि','ब्रह्मांड रक्षक','काल विजेता','दिव्य गुरु','अनंत चक्रवर्ती','सुदर्शन अमर रत्न'];
 const BADGE=[[7,'सप्ताह वीर','⚡','Bronze'],[15,'पखवाड़ा सितारा','⭐','Silver'],[30,'मासिक महारथी','💠','Gold'],[100,'शतक सम्राट','👑','Legend'],[180,'अर्धवर्ष रत्न','🔱','Elite'],...YEARS.map((t,i)=>[365*(i+1),t,(i+1)+'Y',i<4?'Veteran':i<9?'Master':i<14?'Grand':i<19?'Mythic':'Immortal'])];
 function clock(){
  m.textContent='';scrollTo(0,0);const k=streak(),best=Math.max(d.best||0,k),min=d.pday===day()?Math.floor(d.ms/60000):0;
- el('h2','🏆 Streak का सफ़र');
+ el('h2','🏆 पढ़ाई के दिनों का सफ़र');
  const top=el('div','','box pass');el('p','🔥 '+k+' दिन','big',0,top);el('small','बेस्ट: '+best+' दिन • आज: '+Math.min(min,15)+'/15 मिनट','',0,top);el('progress','','',0,top).value=Math.min(min/15,1);
  BADGE.forEach(([n,name,icon,rank],i)=>{
   const open=best>=n,h=(i*47+25)%360,row=el('div','','box mile'+(open?' open':''));row.style.setProperty('--h',h);
-  el('div',icon,'shield'+(i>=14?' royal':''),0,row);
+  el('div',icon,'shield'+(i>=14?' royal':''),0,row);row.onclick=()=>celebrate(i+1);
   const t=el('div','','sp',0,row);el('b',name,'',0,t);el('small',rank+' • '+n+' दिन','',0,t);
   el('progress','','',0,t).value=Math.min(k/n,1);
   el('small',open?'✅ जीत लिया!':'🔒 '+(n-k)+' दिन बाकी','',0,t);
@@ -233,11 +253,92 @@ async function board(){
   if(id===d.id)row.style.border='2px solid var(--gold)';
  });
 }
+const DPS=['🦁','🦅','🐯','🦚','🚀','🎓'];
+let ac;
+// tier जितना बड़ा, उतने ज़्यादा सुर और चमक
+function celebrate(tier){
+ try{ac=ac||new AudioContext();ac.resume();
+  const notes=[523,659,784,1047,1319,1568,2093];
+  notes.slice(0,2+Math.min(5,Math.ceil(tier/4))).forEach((f,i)=>{
+   const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.11;
+   o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.2,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.6);
+   o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.65);
+  });
+ }catch(e){}
+ for(let i=0;i<8+tier*2;i++){
+  const p=el('span',['✨','⭐','🎉','💎'][i%4],'burst',0,document.body);
+  p.style.setProperty('--x',(Math.random()*300-150)+'px');p.style.setProperty('--y',(Math.random()*400-200)+'px');
+  setTimeout(()=>p.remove(),1400);
+ }
+}
+function dpPanel(){
+ const best=Math.max(d.best||0,streak()),tier=BADGE.filter(b=>best>=b[0]).length;
+ el('h2','मेरी Profile');
+ const big=el('div',d.dp||'👤','orb',()=>celebrate(tier));big.style.setProperty('--g',(12+tier*3)+'px');
+ el('p',(tier?'🏆 '+BADGE[tier-1][1]:'⭐ नया सितारा')+' • 🔥 '+streak()+' दिन • ⚡ '+d.xp+' XP');
+ el('b','अपनी DP चुनें');const g=el('div','','dps');
+ DPS.forEach((x,i)=>{const b=el('button',x,'orb'+(d.dp==x?' on':''),()=>{d.dp=x;save();head();big.textContent=x;[...g.children].forEach(c=>c.classList.toggle('on',c==b));celebrate(tier)},g);b.style.setProperty('--h',i*60);b.style.animationDelay=i*.2+'s'});
+ if(tier)celebrate(tier);
+}
+if(!d.code)d.code=String(100000+Math.floor(Math.random()*900000));
+d.fr=d.fr||[];d.sent=d.sent||{};save();
+async function players(){
+ if(!DB)return null;
+ try{await sync();const r=await fetch(DB+'/players.json');return r.ok?await r.json()||{}:null}catch(e){return null}
+}
+const rankIn=list=>1+list.filter(p=>p.c!==d.code&&p.x>d.xp).length;
+const zone=z=>(z||'').trim().toLowerCase();
+async function idCard(){
+ const c=el('div','','box pass');el('small','SUDARSHAN ACADEMY • STUDENT CARD','',0,c);
+ const r=el('div','','f',0,c);el('div',d.dp||'👤','shield',0,r).style.setProperty('--h',45);
+ const t=el('div','','',0,r);el('h2',d.name||'आपका नाम','',0,t);el('b','UID: '+d.code,'',0,t);el('small','Class 12 Arts • '+(d.dist||'ज़िला profile में लिखें'),'',0,t);
+ const k=el('small','🇮🇳 India rank: —  •  📍 ज़िला rank: —','',0,c);
+ el('button','👥 मेरे Friends','box pri',friends);
+ const all=await players();if(!all)return;
+ const l=Object.values(all);
+ k.textContent='🇮🇳 India rank: #'+rankIn(l)+'  •  📍 ज़िला rank: '+(d.dist?'#'+rankIn(l.filter(p=>zone(p.z)===zone(d.dist))):'—');
+ const top=l.filter(p=>p.k===week()&&p.w>0&&d.dist&&zone(p.z)===zone(d.dist)).sort((a,b)=>b.w-a.w)[0];
+ if(top&&c.isConnected)el('b','🥇 हफ़्ते का ज़िला टॉपर: '+top.n+' (+'+top.w+' XP)','',0,c);
+}
+async function friends(){
+ m.textContent='';scrollTo(0,0);el('h2','👥 मेरे Friends');el('p','आपका code: '+d.code,'box');
+ const i=el('input','');i.placeholder='Friend का 6 अंक का code';i.inputMode='numeric';i.maxLength=6;
+ const msg=el('p','');let all=null,likes={};
+ el('button','Friend जोड़ें','box pri',()=>{
+  const c=i.value.trim();
+  if(!all)return msg.textContent='Database अभी जुड़ा नहीं है।';
+  if(c===d.code||!Object.values(all).some(p=>p.c===c))return msg.textContent='इस code का कोई दोस्त नहीं मिला।';
+  if(!d.fr.includes(c))d.fr.push(c);save();friends();
+ });
+ all=await players();
+ if(!all){msg.textContent='Friends देखने के लिए database जोड़ना ज़रूरी है।';return}
+ try{const r=await fetch(DB+'/likes/'+d.code+'.json');likes=r.ok?await r.json()||{}:{}}catch(e){}
+ if(!msg.isConnected)return;
+ const list=Object.values(all),codes=[...new Set([...d.fr,...Object.keys(likes)])];
+ const rows=list.filter(p=>codes.includes(p.c)&&p.c!==d.code).concat({n:(d.name||'आप')+' (आप)',x:d.xp,s:streak(),c:d.code});
+ rows.sort((a,b)=>b.x-a.x).forEach((p,n)=>{
+  const row=el('div','#'+(n+1)+'  '+p.n+(n?'':' 👑'),'box');
+  el('small','⚡ '+p.x+' XP • 🔥 '+p.s+' दिन','',0,row);
+  if(p.c===d.code)return;
+  if(likes[p.c])el('small','आपको भेजा: '+String(likes[p.c]).slice(0,4),'',0,row);
+  if(d.sent[p.c])el('small','आपने भेजा: '+d.sent[p.c],'',0,row);
+  if(!d.fr.includes(p.c))el('button','➕ Add friend','chip',()=>{d.fr.push(p.c);save();friends()},row);
+  ['👍','😄','🔥','👏','❤️'].forEach(e=>el('button',e,'chip',async()=>{
+   try{const r=await fetch(DB+'/likes/'+p.c+'/'+d.code+'.json',{method:'PUT',body:JSON.stringify(e)});if(!r.ok)throw 0;d.sent[p.c]=e;save();friends()}catch(x){msg.textContent='भेज नहीं पाए, फिर कोशिश करें।'}
+  },row));
+ });
+}
+d.wt=d.wt||{};
+const week=()=>Math.floor((Date.now()/864e5+5.5/24+3)/7); // हफ़्ता सोमवार से
+function weekly(){const k=week();if(d.wk!==k){d.wk=k;d.w0=d.xp;save()}return k}
+weekly();
 function home(){
+ const due=d.wrong.filter(x=>Date.now()-(d.wt[x[0]]||0)>=2*864e5);
+ if(due.length)el('button','🔁 2 दिन पुराने गलत सवाल: '+due.length+' फिर से करें','box pri',()=>quiz('दोबारा अभ्यास',due));
  el('div','🌟 आज पढ़ेंगे, कल चमकेंगे! 🌟','box hero');
  el('button','Student: '+(d.name||'अपना नाम लिखें')+' ✏️','box',profile);
  const h=d.half;if(h&&h.i<h.qs.length)el('button','▶️ अधूरी क्विज़ जारी रखें: '+h.title+' • सवाल '+(h.i+1)+'/'+h.qs.length,'box pri',()=>quiz(h.title,h.qs,h.i,h.score));
- const p=el('div','','box pass');el('small','🏅 Sudarshan Academy Pass • Student ID Card','',0,p);el('h2',d.name||'आपका नाम','',0,p);el('small',(d.xp>=200?'🏆 Quiz Champion':'⭐ Rising Star')+' • 12th Arts','',0,p);
+ idCard();
  const left=d.exam?Math.ceil((new Date(d.exam+'T00:00')-Date.now())/864e5):-1;
  el('button',left>=0?'⏳ परीक्षा में '+left+' दिन बाकी • 🎯 लक्ष्य 90%':'🎯 लक्ष्य 90% • परीक्षा की तारीख़ डालें','box',profile);
  el('b','अपना Subject चुनें');const g=el('div','','g');g.style.marginTop='8px';
@@ -247,6 +348,7 @@ function home(){
 const tabs=[['🏠','Home'],['📚','Study'],['⚡','Power'],['⬇️','Downloads'],['🏆','XP Rank']];
 function go(t){
  if(t==2)return reels();
+ const tb=nav.children[t];$('ln').style.left=tb.offsetLeft+'px';$('ln').style.width=tb.offsetWidth+'px';
  m.textContent='';head();[...nav.children].forEach((b,i)=>{if(i!=2)b.className=i==t?'on':''});scrollTo(0,0);
  if(t==0)home();
  if(t==1){el('h2','पढ़ाई: सवाल और सही जवाब');for(const k in S){const x=el('details','','box');el('summary',S[k][0]+' '+k,'',0,x);S[k][2].forEach(q=>el('p',q[0]+' ✅ '+q[1],'',0,x))}}
@@ -256,6 +358,7 @@ function go(t){
 }
 tabs.forEach(([i,t],n)=>{const b=el('button',t,n==2?'pow':'',()=>go(n),nav);const s=document.createElement('span');s.textContent=i;b.prepend(s)});
 $('av').onclick=profile;$('st').onclick=clock;$('th').onclick=()=>{d.light=!d.light;save();head()};
+el('div','','',0,nav).id='ln';
 go(0);if(!d.name)profile();
 </script>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js')</script>
