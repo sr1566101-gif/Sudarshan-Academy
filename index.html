@@ -127,6 +127,7 @@ header b.t{font-size:18px}
 .dots{display:flex;justify-content:space-between;margin:10px 0;text-align:center}
 .dot{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;border:2px solid var(--line);font-weight:900}
 .dot.ok{background:#22c55e;border-color:#86efac;color:#fff}.dot.now{border-color:#f59e0b;box-shadow:0 0 10px #f59e0b}
+.admtop{font-size:10px;padding:5px 6px}header b.t{font-size:17px}
 </style>
 </head>
 <body>
@@ -385,7 +386,7 @@ async function idCard(){
  const r=el('div','','f',0,c);face(d.dp,80,r);
  const t=el('div','','',0,r);const nm=el('h2',d.name||'आपका नाम','',0,t);get('awards').then(a=>tags(nm,a,d.code));el('b','UID: '+d.code,'',0,t);el('small','Class 12 Arts • '+(d.dist||'ज़िला profile में लिखें'),'',0,t);
  const k=el('small','🇮🇳 India rank: —  •  📍 ज़िला rank: —','',0,c);
- el('button','👥 मेरे Friends','box pri',friends);
+ el('button','👥 मेरे Friends','box pri',friends);el('button','⚔️ 1v1 मुक़ाबला','box pri',battle);
  const all=await players();if(!all)return;
  const l=Object.values(all);
  k.textContent='🇮🇳 India rank: #'+rankIn(l)+'  •  📍 ज़िला rank: '+(d.dist?'#'+rankIn(l.filter(p=>zone(p.z)===zone(d.dist))):'—');
@@ -516,6 +517,51 @@ function weekDots(){
  const mon=(new Date().getDay()+6)%7;
  ['सोम','मंगल','बुध','गुरु','शुक्र','शनि','रवि'].forEach((n,i)=>{const done=i<=mon&&(d.days||[]).includes(day(mon-i));const c=el('div','','',0,row);el('span',done?'✓':'','dot'+(done?' ok':i===mon?' now':''),0,c);el('small',n,'',0,c)});
  el('small','Level '+(d.lv||1)+'/5 • इस हफ़्ते '+(d.xp-d.w0)+'/1000 XP','',0,box);el('progress','','',0,box).value=Math.min((d.xp-d.w0)/1000,1);
+}
+const put=async(p,v)=>{try{return(await fetch(DB+'/'+p+'.json',{method:'PUT',body:JSON.stringify(v)})).ok}catch(e){return false}};
+// जब तक alive पेज पर है, हर 2 सेकंड room देखता है
+function watch(code,alive,fn){const go2=async()=>{if(!alive.isConnected)return;const r=await get('rooms/'+code);if(!alive.isConnected)return;if(!(r&&fn(r)))setTimeout(go2,2000)};go2()}
+function battle(){
+ m.textContent='';scrollTo(0,0);el('h2','⚔️ 1v1 मुक़ाबला');
+ if(!d.name)return el('button','पहले अपना नाम लिखें','box pri',profile);
+ const msg=el('p','Chapter चुनकर room बनाएँ, या दोस्त का code डालें।','box');
+ const sel=el('select','');sel.style.cssText='width:100%;padding:12px;background:var(--card);color:var(--ink)';
+ Object.keys(S).forEach(k=>el('option',k==='History'?'History • Chapter 1':k,'',0,sel).value=k);
+ el('button','🏠 Room बनाएँ','box pri',async()=>{
+  const k=sel.value,code=String(100000+Math.floor(Math.random()*900000)),qs=mix(k==='History'?Q1:S[k][2]).slice(0,10);
+  if(!await put('rooms/'+code,{k,qs,h:{n:d.name}}))return msg.textContent='Room नहीं बना। Firebase Rules publish करें।';
+  m.textContent='';el('h2','Room code: '+code);const wait=el('p','⏳ दोस्त के जुड़ने का इंतज़ार...','box');
+  const a=el('a','📲 WhatsApp पर बुलाएँ','box pri');a.style.display='block';a.target='_blank';a.rel='noopener';
+  a.href='https://wa.me/?text='+encodeURIComponent('Sudarshan Academy में मुझसे 1v1 खेलो! Room code: '+code+'\n'+location.origin+location.pathname);
+  el('button','रद्द करें','box',battle);
+  watch(code,wait,r=>{if(!r.g)return false;play(code,'h',r);return true});
+ });
+ const inp=el('input','');inp.placeholder='6 अंक का room code';inp.inputMode='numeric';inp.maxLength=6;inp.style.marginTop='18px';
+ el('button','🚪 Room में जुड़ें','box pri',async()=>{
+  const code=inp.value.trim(),r=/^\d{6}$/.test(code)&&await get('rooms/'+code);
+  if(!r||!Array.isArray(r.qs))return msg.textContent='यह room नहीं मिला।';
+  if(r.g)return msg.textContent='Room भर चुका है।';
+  if(!await put('rooms/'+code+'/g',{n:d.name}))return msg.textContent='जुड़ नहीं पाए, फिर कोशिश करें।';
+  play(code,'g',{...r,g:{n:d.name}});
+ });
+}
+function play(code,role,r,i=0,score=0){
+ m.textContent='';scrollTo(0,0);el('small',String(r.h.n)+' ⚔️ '+String(r.g.n));
+ if(i>=r.qs.length){
+  el('h2','आपका score: '+score+'/'+r.qs.length);const wait=el('p','⏳ सामने वाले के खत्म होने का इंतज़ार...','box');
+  put('rooms/'+code+'/'+role+'/s',score);
+  el('button','होम पर जाएँ','box pri',()=>go(0));
+  watch(code,wait,x=>{const o=x[role==='h'?'g':'h'];if(!o||o.s===undefined)return false;
+   wait.textContent=(score>o.s?'🏆 आप जीत गए!':score<o.s?'💪 इस बार '+o.n+' जीते':'🤝 बराबरी')+' ('+score+' - '+o.s+')';return true});
+  return;
+ }
+ const [q,a,...w]=r.qs[i].map(String);el('h2',(i+1)+'. '+q);let done=false;
+ const bs=mix([a,...w]).map(o=>el('button',o,'box',function(){
+  if(done)return;done=true;const ok=o===a;stat(ok);tick();
+  if(ok){score++;d.xp+=10;d.co++;save()}else this.classList.add('no');
+  bs.find(b=>b.textContent===a).classList.add('ok');head();setTimeout(()=>{if(bs[0].isConnected)play(code,role,r,i+1,score)},900);
+ }));
+ last=Date.now();
 }
 function home(){
  const due=d.wrong.filter(x=>Date.now()-(d.wt[x[0]]||0)>=2*864e5);
