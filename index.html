@@ -211,7 +211,7 @@ async function loadChapter(k,n){
  if(!info.isConnected)return;
  if(!qs.length&&k==='History'&&n===1)qs=Q1;
  if(qs.length)return quiz(k+' • Chapter '+n,mix(qs));
- info.textContent='इस chapter के सवाल अभी नहीं जुड़े हैं। फ़ाइल का नाम: '+file;
+ info.textContent='⏳ इस chapter के सवाल जल्द अपलोड होने वाले हैं। कृपया प्रतीक्षा करें।'+(d.code===ADMIN?' (Admin: फ़ाइल '+file+')':'');
  el('button','Chapter list पर जाएँ','box pri',()=>chapters(k));
 }
 function chapters(k){
