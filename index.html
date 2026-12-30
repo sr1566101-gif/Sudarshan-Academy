@@ -210,20 +210,20 @@ async function loadChapter(k,n){
  try{const r=await fetch(file,{cache:'no-cache'});if(r.ok)qs=(await r.text()).split(/\r?\n/).map(l=>l.replace(/^\uFEFF/,'').split('|').map(x=>x.trim())).filter(q=>q.length===5&&q.every(Boolean))}catch(e){}
  if(!info.isConnected)return;
  if(!qs.length&&k==='History'&&n===1)qs=Q1;
- if(qs.length)return quiz(k+' • Chapter '+n,qs);
+ if(qs.length)return quiz(k+' • Chapter '+n,mix(qs));
  info.textContent='इस chapter के सवाल अभी नहीं जुड़े हैं। फ़ाइल का नाम: '+file;
  el('button','Chapter list पर जाएँ','box pri',()=>chapters(k));
 }
 function chapters(k){
  m.textContent='';scrollTo(0,0);el('h2',S[k][0]+' '+k+' के Chapter');
  (k==='History'?CH:Array.from({length:15},(_,i)=>'')).forEach((c,i)=>el('button','Chapter '+(i+1)+(c?' • '+c:''),'box',()=>loadChapter(k,i+1)));
- el('button','🔀 मिला-जुला अभ्यास','box pri',()=>quiz(k,S[k][2]));
+ el('button','🔀 मिला-जुला अभ्यास','box pri',()=>quiz(k,mix(S[k][2])));
 }
 const $=id=>document.getElementById(id),m=$('m'),nav=document.querySelector('nav');
 let d={name:'',xp:0,co:0,st:0,day:'',wrong:[],half:null,exam:'',light:false};
 try{d.name=localStorage.getItem('qn')||'';d.xp=+localStorage.getItem('qx')||0;Object.assign(d,JSON.parse(localStorage.getItem('sa')))}catch(e){}
 const save=()=>{try{localStorage.setItem('sa',JSON.stringify(d))}catch(e){}};
-const ALL=Object.values(S).flatMap(s=>s[2]),mix=a=>[...a].sort(()=>Math.random()-.5);
+const ALL=Object.values(S).flatMap(s=>s[2]),mix=a=>{const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
 const LANG={ // हिंदी चाबी : [English, বাংলা]
 'अपना Subject चुनें':['Choose your subject','বিষয় বেছে নিন'],'अपना नाम लिखें':['Enter your name','তোমার নাম লেখো'],'सेव करें':['Save','সেভ করুন'],'अपना ज़िला':['Your district','তোমার জেলা'],'अपनी DP चुनें':['Choose your DP','DP বেছে নাও'],'मेरी Profile':['My Profile','আমার প্রোফাইল'],'आगे बढ़ें':['Next','পরবর্তী'],'होम पर जाएँ':['Go home','হোমে যাও'],'👥 मेरे Friends':['👥 My Friends','👥 আমার বন্ধুরা'],'Friend जोड़ें':['Add friend','বন্ধু যোগ করুন'],'🏆 Leaderboard • Class 12':['🏆 Leaderboard • Class 12','🏆 লিডারবোর্ড • ক্লাস ১২'],'⏰ आज की पढ़ाई':['⏰ Study today','⏰ আজকের পড়া'],'🏆 पढ़ाई के दिनों का सफ़र':['🏆 Study day journey','🏆 পড়ার দিনের যাত্রা'],'Downloads':['Downloads','ডাউনলোড'],'Home':['Home','হোম'],'Study':['Study','পড়া'],'Power':['Power','পাওয়ার'],'XP Rank':['XP Rank','XP র‍্যাঙ্ক'],'पढ़ाई: सवाल और सही जवाब':['Study: questions and answers','পড়া: প্রশ্ন ও উত্তর']};
 function tr(t){const x=LANG[t],n={en:0,bn:1}[d.lang];return x&&n!==undefined?x[n]:t}
