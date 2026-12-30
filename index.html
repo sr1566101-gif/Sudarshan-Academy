@@ -201,8 +201,24 @@ const Q1=`हड़प्पा सभ्यता का दूसरा ना
 हड़प्पा नगरों की सड़कें किस कोण पर काटती थीं?|समकोण|न्यून कोण|अधिक कोण|गोलाकार
 राखीगढ़ी किस राज्य में है?|हरियाणा|गुजरात|राजस्थान|पंजाब
 बनावली किस राज्य में है?|हरियाणा|सिंध|गुजरात|बिहार`.split('\n').map(l=>l.split('|'));
-function chapters(){m.textContent='';scrollTo(0,0);el('h2','🏛️ History के Chapter');CH.forEach((c,i)=>el('button',(i+1)+'. '+c+(i?' • जल्द आएगा':' • '+Q1.length+' सवाल'),'box',()=>i?alert0(c):quiz('Chapter 1',Q1)))}
-function alert0(c){m.textContent='';el('h2',c);el('p','इस chapter के सवाल अभी जोड़े नहीं गए हैं।');el('button','Chapter list पर जाएँ','box pri',chapters)}
+// हर chapter की अलग फ़ाइल: history-1.txt, geography-2.txt ...
+// हर line: सवाल|सही|गलत|गलत|गलत
+async function loadChapter(k,n){
+ const file=k.toLowerCase().replace(/ /g,'-')+'-'+n+'.txt';
+ m.textContent='';scrollTo(0,0);const info=el('p','लोड हो रहा है...','box');
+ let qs=[];
+ try{const r=await fetch(file,{cache:'no-cache'});if(r.ok)qs=(await r.text()).split(/\r?\n/).map(l=>l.replace(/^\uFEFF/,'').split('|').map(x=>x.trim())).filter(q=>q.length===5&&q.every(Boolean))}catch(e){}
+ if(!info.isConnected)return;
+ if(!qs.length&&k==='History'&&n===1)qs=Q1;
+ if(qs.length)return quiz(k+' • Chapter '+n,qs);
+ info.textContent='इस chapter के सवाल अभी नहीं जुड़े हैं। फ़ाइल का नाम: '+file;
+ el('button','Chapter list पर जाएँ','box pri',()=>chapters(k));
+}
+function chapters(k){
+ m.textContent='';scrollTo(0,0);el('h2',S[k][0]+' '+k+' के Chapter');
+ (k==='History'?CH:Array.from({length:15},(_,i)=>'')).forEach((c,i)=>el('button','Chapter '+(i+1)+(c?' • '+c:''),'box',()=>loadChapter(k,i+1)));
+ el('button','🔀 मिला-जुला अभ्यास','box pri',()=>quiz(k,S[k][2]));
+}
 const $=id=>document.getElementById(id),m=$('m'),nav=document.querySelector('nav');
 let d={name:'',xp:0,co:0,st:0,day:'',wrong:[],half:null,exam:'',light:false};
 try{d.name=localStorage.getItem('qn')||'';d.xp=+localStorage.getItem('qx')||0;Object.assign(d,JSON.parse(localStorage.getItem('sa')))}catch(e){}
@@ -695,7 +711,7 @@ function home(){
  const left=d.exam?Math.ceil((new Date(d.exam+'T00:00')-Date.now())/864e5):-1;
  el('button',left>=0?'⏳ परीक्षा में '+left+' दिन बाकी • 🎯 लक्ष्य 90%':'🎯 लक्ष्य 90% • परीक्षा की तारीख़ डालें','box',profile);
  el('b','अपना Subject चुनें');const g=el('div','','g');g.style.marginTop='8px';
- for(const k in S)el('button',S[k][0]+' '+k,'s',()=>k=='History'?chapters():quiz(k,S[k][2]),g).style.background=S[k][1];
+ for(const k in S)el('button',S[k][0]+' '+k,'s',()=>chapters(k),g).style.background=S[k][1];
  el('button','📓 गलत सवाल: '+d.wrong.length+' हल करें','box',()=>d.wrong.length&&quiz('गलत सवाल',[...d.wrong]));
 }
 const tabs=[['🏠','Home'],['📚','Study'],['⚡','Power'],['⬇️','Downloads'],['🏆','XP Rank']];
