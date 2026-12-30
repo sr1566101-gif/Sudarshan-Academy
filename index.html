@@ -203,6 +203,12 @@ const Q1=`हड़प्पा सभ्यता का दूसरा ना
 बनावली किस राज्य में है?|हरियाणा|सिंध|गुजरात|बिहार`.split('\n').map(l=>l.split('|'));
 // हर chapter की अलग फ़ाइल: history-1.txt, geography-2.txt ...
 // हर line: सवाल|सही|गलत|गलत|गलत
+const SECONDS=15; // हर सवाल का समय (battle)
+async function chapterQs(k,n){
+ let qs=[];const file=k.toLowerCase().replace(/ /g,'-')+'-'+n+'.txt';
+ try{const r=await fetch(file,{cache:'no-cache'});if(r.ok)qs=(await r.text()).split(/\r?\n/).map(l=>l.replace(/^\uFEFF/,'').split('|').map(x=>x.trim())).filter(q=>q.length===5&&q.every(Boolean))}catch(e){}
+ return !qs.length&&k==='History'&&n===1?Q1:qs;
+}
 async function loadChapter(k,n){
  const file=k.toLowerCase().replace(/ /g,'-')+'-'+n+'.txt';
  m.textContent='';scrollTo(0,0);const info=el('p','लोड हो रहा है...','box');
@@ -564,13 +570,17 @@ function battle(){
  m.textContent='';scrollTo(0,0);el('h2','⚔️ Squad मुक़ाबला');
  if(!d.name)return el('button','पहले अपना नाम लिखें','box pri',profile);
  const pick=list=>{const x=el('select','');x.style.cssText='width:100%;padding:12px;margin-bottom:8px;background:var(--card);color:var(--ink)';list.forEach(([v,t])=>el('option',t,'',0,x).value=v);return x};
- const mode=pick(MODES.map(v=>[v,v])),sub=pick(Object.keys(S).map(k=>[k,k==='History'?'History • Chapter 1':k]));
+ const mode=pick(MODES.map(v=>[v,v])),sub=pick(Object.keys(S).map(k=>[k,k])),ch=pick([]);
+ const fill=()=>{ch.textContent='';for(let i=0;i<15;i++)el('option','Chapter '+(i+1)+(sub.value==='History'?' • '+CH[i]:''),'',0,ch).value=i+1};
+ sub.value='History';sub.onchange=fill;fill();
  if(cur)el('button','↩️ अपने room '+cur.code+' में लौटें','box pri',()=>join(cur.code,msg));
  const msg=el('p','','box');msg.textContent='Room बनाएँ, या दोस्त का code डालें।';
  el('button','🏠 Room बनाएँ','box pri',async()=>{
   await leave();
-  const k=sub.value,code=String(100000+Math.floor(Math.random()*900000));
-  const r={m:mode.value,qs:mix(k==='History'?Q1:S[k][2]).slice(0,10),p:{a0:{n:d.name,i:d.id}}};
+  const code=String(100000+Math.floor(Math.random()*900000));
+  const qs=await chapterQs(sub.value,+ch.value);
+  if(!qs.length)return msg.textContent='⏳ इस chapter के सवाल जल्द अपलोड होने वाले हैं। कृपया प्रतीक्षा करें।';
+  const r={m:mode.value,qs:mix(qs).slice(0,100),p:{a0:{n:d.name,i:d.id}}};
   if(!await put('rooms/'+code,r))return msg.textContent='Room नहीं बना। इंटरनेट और Firebase Rules जाँचें।';
   lobby(code,r,true);
  });
@@ -635,12 +645,19 @@ function play(code,me,r,i=0,score=0){
    el('h2',avg[mine]>avg[other]?'🏆 आपकी Squad जीत गई!':avg[mine]<avg[other]?'💪 इस बार सामने वाली Squad जीती':'🤝 बराबरी','',0,out);if(avg[mine]>avg[other])fireworks();return true});
   return;
  }
- const [q,a,...w]=r.qs[i].map(String);el('h2',(i+1)+'. '+q);let done=false;
- const bs=mix([a,...w]).map(o=>el('button',o,'box',function(){
-  if(done)return;done=true;const ok=o===a;stat(ok);tick();
-  if(ok){score++;d.xp+=10;d.co++;save()}else this.classList.add('no');
-  bs.find(b=>b.textContent===a).classList.add('ok');head();setTimeout(()=>{if(bs[0].isConnected)play(code,me,r,i+1,score)},900);
- }));
+ const [q,a,...w]=r.qs[i].map(String);const clock=el('p','⏱️ '+SECONDS+' सेकंड','chip');el('h2',(i+1)+'/'+r.qs.length+'. '+q);let done=false,left=SECONDS;
+ const finish=(o,btn)=>{
+  if(done)return;done=true;clearInterval(timer);const ok=o===a;
+  if(o!==null){stat(ok);tick()}
+  if(ok){score++;d.xp+=10;d.co++;save()}else btn?.classList.add('no');
+  bs.find(b=>b.textContent===a).classList.add('ok');head();setTimeout(()=>{if(bs[0].isConnected)play(code,me,r,i+1,score)},o===null?1500:900);
+ };
+ const bs=mix([a,...w]).map(o=>el('button',o,'box',function(){finish(o,this)}));
+ const t0=Date.now(),timer=setInterval(()=>{
+  if(!clock.isConnected)return clearInterval(timer);
+  left=SECONDS-Math.floor((Date.now()-t0)/1000);clock.textContent='⏱️ '+Math.max(0,left)+' सेकंड';
+  if(left<=0){clock.textContent='⌛ समय खत्म';finish(null)}
+ },500);
  last=Date.now();
 }
 // online रहना और invite देखना
