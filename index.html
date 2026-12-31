@@ -476,7 +476,7 @@ function badge(i,size){
  if(size>50&&i!==20){const l=document.createElement('img');l.src='icon-192.png';l.alt='';b.append(l)}
  return b;
 }
-const tags=(node,aw,c)=>{if(c===ADMIN&&((aw&&aw[c]&&aw[c].admin)||d.code===ADMIN)){const t=document.createElement('span');t.className='adm';t.textContent='ADMIN';node.append(' ',t)}active(aw&&aw[c]).forEach(i=>HELP[i]&&node.append(' ',badge(+i,26)))};
+const tags=(node,aw,c)=>{if(c===ADMIN&&d.code===ADMIN){const t=document.createElement('span');t.className='adm';t.textContent='ADMIN';node.append(' ',t)}active(aw&&aw[c]).forEach(i=>HELP[i]&&node.append(' ',badge(+i,26)))};
 // 0 या true = हमेशा, वरना ख़त्म होने का समय
 const active=a=>Object.keys(a||{}).filter(i=>/^(\d+|admin)$/.test(i)).filter(i=>a[i]===true||a[i]===0||a[i]>Date.now());
 const medals=(aw,c)=>active(aw&&aw[c]).map(i=>HELP[i]?HELP[i].split(' ')[0]:'').join('');
