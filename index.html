@@ -139,6 +139,9 @@ header b.t{font-size:18px}
 .side img{width:90px;height:90px;border-radius:50%;box-shadow:0 0 18px #f5b81f}
 @keyframes turn{to{transform:rotateY(360deg)}}
 .side small{color:#e3e8ff}.side .chip{color:#fff;background:#ffffff1f;margin:8px 3px 0;font-size:13px}.side .chip.open{background:#f5b81f;color:#241800;font-weight:800;font-size:15px}.side h2{font-size:20px}
+.sidea{border-color:#2dd4bf}.sideb{border-color:#f87171}.agrid .box small{display:block}
+table.box{border-collapse:collapse;text-align:center;padding:8px}table.box td{padding:8px 4px;border-bottom:1px solid var(--line);font-size:14px}
+.mcard{min-height:100px;border:2px solid #f5b81f!important;font-weight:800}
 </style>
 </head>
 <body>
@@ -401,7 +404,7 @@ function dpPanel(){
  const nm=el('h2',d.name||'आपका नाम','',0,top);get('awards').then(a=>tags(nm,a,d.code));
  el('span','🏅 Level '+((d.lv||1)),'chip',0,top);el('span','✅ 12th Arts','chip',0,top);
  const g=el('div','','agrid two');const min=Math.floor((d.tot||0)/60000);
- [['Total XP','⚡ '+d.xp],['Current Streak','🔥 '+streak()+' दिन'],['Questions Solved','📝 '+(d.solved||0)],['Accuracy','🎯 '+(d.solved?Math.round(100*(d.right||0)/d.solved):0)+'%']].forEach(([t,v])=>{const c=el('div','','box stat',0,g);el('small',t,'',0,c);el('b',v,'',0,c)});
+ [['Total XP','⚡ '+d.xp],['Current Streak','🔥 '+streak()+' दिन'],['Questions Solved','📝 '+(d.solved||0)],['Accuracy','🎯 '+(d.solved?Math.round(100*(d.right||0)/d.solved):0)+'%'],['Game Dollar','💵 '+(d.usd||0)]].forEach(([t,v])=>{const c=el('div','','box stat',0,g);el('small',t,'',0,c);el('b',v,'',0,c)});
  const tm=el('div','','box stat');el('small','पढ़ाई का समय','',0,tm);el('b','⏱️ '+Math.floor(min/60)+'h '+(min%60)+'m','',0,tm);
  weekDots();
  const q=d.qday===day()?d.qn:0,goal=d.goal||50,gb=el('div','','box');el('small','आज का लक्ष्य','',0,gb);el('h2',q+'/'+goal+' सवाल','',0,gb);el('progress','','',0,gb).value=Math.min(q/goal,1);
@@ -580,7 +583,7 @@ function battle(){
   const code=String(100000+Math.floor(Math.random()*900000));
   const qs=await chapterQs(sub.value,+ch.value);
   if(!qs.length)return msg.textContent='⏳ इस chapter के सवाल जल्द अपलोड होने वाले हैं। कृपया प्रतीक्षा करें।';
-  const r={m:mode.value,qs:mix(qs).slice(0,100),p:{a0:{n:d.name,i:d.id}}};
+  const r={m:mode.value,qs:mix(qs).slice(0,100),h:d.id,p:{a0:{n:d.name,i:d.id,a:d.dp||'b0'}}};
   if(!await put('rooms/'+code,r))return msg.textContent='Room नहीं बना। इंटरनेट और Firebase Rules जाँचें।';
   lobby(code,r,true);
  });
@@ -591,12 +594,12 @@ async function join(code,msg){
  const r=/^\d{6}$/.test(code)&&await get('rooms/'+code);
  if(!r||!r.m||!Array.isArray(r.qs))return msg.textContent='यह room नहीं मिला।';
  const mine=slots(r).find(k=>r.p?.[k]?.i===d.id);
- if(mine){cur={code,me:mine,host:mine==='a0'};return lobby(code,r,cur.host,mine)} // दोबारा जुड़ने पर वही जगह
+ if(mine){cur={code,me:mine,host:r.h===d.id};return lobby(code,r,cur.host,mine)} // दोबारा जुड़ने पर वही जगह
  if(r.go)return msg.textContent='खेल शुरू हो चुका है।';
  const free=slots(r).find(k=>!inRoom(r,k));
  if(!free)return msg.textContent='Room भर चुका है।';
  await leave();
- if(!await put('rooms/'+code+'/p/'+free,{n:d.name,i:d.id}))return msg.textContent='जुड़ नहीं पाए।';
+ if(!await put('rooms/'+code+'/p/'+free,{n:d.name,i:d.id,a:d.dp||'b0'}))return msg.textContent='जुड़ नहीं पाए।';
  const now=await get('rooms/'+code);
  if(!now||now.p?.[free]?.i!==d.id)return msg.textContent='वह जगह भर गई, फिर जुड़ें।';
  cur={code,me:free,host:false};lobby(code,now,false,free);
@@ -606,7 +609,11 @@ function lobby(code,r,host,me='a0'){
  m.textContent='';scrollTo(0,0);el('h2',r.m+' • Room '+code);
  const teams=el('div','','agrid two');
  const draw=x=>{teams.textContent='';['a','b'].forEach(t=>{const box=el('div','','box',0,teams);el('b',t==='a'?'Squad A':'Squad B','',0,box);
-  slots(x).filter(k=>k[0]===t).forEach(k=>el('p',inRoom(x,k)?'✅ '+x.p[k].n:'➕ खाली','',0,box))})};
+  slots(x).filter(k=>k[0]===t).forEach(k=>{if(inRoom(x,k))return el('p','✅ '+x.p[k].n+(k===me?' (आप)':''),'',0,box);
+    el('button','➕ यहाँ आएँ','chip',async()=>{if(x.go)return;
+     if(!await put('rooms/'+code+'/p/'+k,{n:d.name,i:d.id,a:d.dp||'b0'}))return;
+     const now=await get('rooms/'+code);if(now?.p?.[k]?.i!==d.id)return;
+     await del('rooms/'+code+'/p/'+me);me=k;cur={code,me,host};now.p&&delete now.p[Object.keys(now.p).find(j=>j!==k&&now.p[j].i===d.id)];draw(now)},box)})})};
  draw(r);
  const wait=el('p','⏳ खिलाड़ियों का इंतज़ार...','box');
  const start=host?el('button','▶️ Quiz Play','box hero',async()=>{if(!await put('rooms/'+code+'/go',true))wait.textContent='शुरू नहीं हुआ, फिर दबाएँ।'}):null;
@@ -629,36 +636,56 @@ function lobby(code,r,host,me='a0'){
   wait.textContent=full?(host?'✅ सब आ गए! Quiz Play दबाएँ।':'✅ सब आ गए! Host के Play दबाने का इंतज़ार...'):'⏳ खिलाड़ियों का इंतज़ार...';
   if(start){start.disabled=!full;start.style.opacity=full?1:.5}return false});
 }
-function play(code,me,r,i=0,score=0){
- m.textContent='';scrollTo(0,0);const vs=t=>slots(r).filter(k=>k[0]===t).map(k=>r.p?.[k]?.n||'').join(', ');
- el('small',r.m+' • '+vs('a')+' ⚔️ '+vs('b'));
- if(i>=r.qs.length){
-  el('h2','आपका score: '+score+'/'+r.qs.length);const out=el('div','','box');
-  put('rooms/'+code+'/p/'+me+'/s',score);
-  el('button','होम पर जाएँ','box pri',()=>go(0));
-  watch(code,out,x=>{out.textContent='';const avg={};
-   ['a','b'].forEach(t=>{const keys=slots(x).filter(k=>k[0]===t);el('b',t==='a'?'Squad A':'Squad B','',0,out);
-    keys.forEach(k=>{const p=x.p?.[k];el('p',p?p.n+': '+(p.s??'⏳ खेल रहे हैं'):'—','',0,out)});
-    avg[t]=keys.reduce((n,k)=>n+(+x.p?.[k]?.s||0),0)/keys.length});
-   if(!slots(x).every(k=>x.p?.[k]?.s!==undefined))return false;
-   const mine=me[0],other=mine==='a'?'b':'a';
-   el('h2',avg[mine]>avg[other]?'🏆 आपकी Squad जीत गई!':avg[mine]<avg[other]?'💪 इस बार सामने वाली Squad जीती':'🤝 बराबरी','',0,out);if(avg[mine]>avg[other])fireworks();return true});
-  return;
- }
- const [q,a,...w]=r.qs[i].map(String);const clock=el('p','⏱️ '+SECONDS+' सेकंड','chip');el('h2',(i+1)+'/'+r.qs.length+'. '+q);let done=false,left=SECONDS;
+function play(code,me,r,i=0,score=0,st={w:0,k:0,t0:Date.now()}){
+ m.textContent='';scrollTo(0,0);
+ const vs=t=>slots(r).filter(k=>k[0]===t).map(k=>r.p?.[k]?.n||'').join(', ');el('small',r.m+' • '+vs('a')+' ⚔️ '+vs('b'));
+ if(i>=r.qs.length)return result(code,me,{s:score,w:st.w,k:st.k,t:Date.now()-st.t0});
+ const [q,a,...w]=r.qs[i].map(String);const clock=el('p','⏱️ '+SECONDS+' सेकंड','chip');el('h2',(i+1)+'/'+r.qs.length+'. '+q);let done=false;
  const finish=(o,btn)=>{
   if(done)return;done=true;clearInterval(timer);const ok=o===a;
-  if(o!==null){stat(ok);tick()}
+  if(o===null)st.k++;else{stat(ok);tick();if(!ok)st.w++}
   if(ok){score++;d.xp+=10;d.co++;save()}else btn?.classList.add('no');
-  bs.find(b=>b.textContent===a).classList.add('ok');head();setTimeout(()=>{if(bs[0].isConnected)play(code,me,r,i+1,score)},o===null?1500:900);
+  bs.find(b=>b.textContent===a).classList.add('ok');head();setTimeout(()=>{if(bs[0].isConnected)play(code,me,r,i+1,score,st)},o===null?1500:900);
  };
  const bs=mix([a,...w]).map(o=>el('button',o,'box',function(){finish(o,this)}));
  const t0=Date.now(),timer=setInterval(()=>{
   if(!clock.isConnected)return clearInterval(timer);
-  left=SECONDS-Math.floor((Date.now()-t0)/1000);clock.textContent='⏱️ '+Math.max(0,left)+' सेकंड';
+  const left=SECONDS-Math.floor((Date.now()-t0)/1000);clock.textContent='⏱️ '+Math.max(0,left)+' सेकंड';
   if(left<=0){clock.textContent='⌛ समय खत्म';finish(null)}
  },500);
  last=Date.now();
+}
+const mins=ms=>Math.floor(ms/60000)+'m '+Math.floor(ms/1000)%60+'s';
+function result(code,me,mine){
+ el('h2','📊 नतीजा');const out=el('div','');let cheered=false;
+ put('rooms/'+code+'/p/'+me+'/res',mine);
+ const reward=el('div','');el('button','होम पर जाएँ','box pri',()=>go(0));
+ watch(code,out,x=>{
+  if(!x.p)return false;out.textContent='';const n=x.qs.length;
+  const T={};['a','b'].forEach(t=>{const keys=slots(x).filter(k=>k[0]===t),ps=keys.map(k=>x.p[k]||{n:'—'}),sum=f=>ps.reduce((v,p)=>v+(+p.res?.[f]||0),0);
+   T[t]={ps,s:sum('s')/keys.length,w:sum('w')/keys.length,k:sum('k')/keys.length,t:sum('t')/keys.length,done:ps.every(p=>p.res)}});
+  const sides=el('div','','agrid two',0,out);['a','b'].forEach(t=>{const c=el('div','','box side'+t,0,sides);face(T[t].ps[0].a,56,c);el('b','Squad '+t.toUpperCase(),'',0,c);el('p',String(+T[t].s.toFixed(1)),'big',0,c);
+   T[t].ps.forEach(p=>el('small',p.n+': '+(p.res?p.res.s:'⏳ खेल रहे हैं'),'',0,c))});
+  if(!T.a.done||!T.b.done)return false;
+  const win=T.a.s>T.b.s?'a':T.b.s>T.a.s?'b':'';
+  el('div',win?'🏆 Squad '+win.toUpperCase()+' जीती!':'🤝 बराबरी','box hero',0,out);
+  const tb=el('table','','box',0,out),row=(l,A,B)=>{const tr_=el('tr','','',0,tb);[l,A,B].forEach(v=>el('td',String(v),'',0,tr_))};
+  const f=v=>+v.toFixed(1),acc_=t=>Math.round(100*T[t].s/n)+'%';
+  row('तुलना','Squad A','Squad B');row('सही ✓',f(T.a.s)+'/'+n,f(T.b.s)+'/'+n);row('गलत ✗',f(T.a.w),f(T.b.w));row('छोड़े –',f(T.a.k),f(T.b.k));row('सटीकता',acc_('a'),acc_('b'));row('औसत समय',mins(T.a.t),mins(T.b.t));
+  if(win===me[0]){if(!cheered){cheered=true;fireworks();mystery(code,reward)}}
+  return true;
+ });
+}
+function mystery(code,box){
+ d.won=d.won||[];if(d.won.includes(code))return;
+ el('h2','🃏 जीत का इनाम: 1 card चुनें','',0,box);const g=el('div','','agrid',0,box);
+ [0,1,2].forEach(()=>el('button','✨ TAP','box mcard',function(){
+  if(d.won.includes(code))return;d.won=[...d.won.slice(-30),code];
+  const [type,v]=[['xp',20],['xp',50],['usd',1],['usd',5],['usd',10]][Math.floor(Math.random()*5)];
+  if(type==='xp')d.xp+=v;else d.usd=(d.usd||0)+v;save();head();sync();
+  this.textContent=type==='xp'?'⚡ +'+v+' XP':'💵 +'+v+' Dollar';this.classList.add('ok');
+  el('p','आपके account में: 💵 '+(d.usd||0)+' Dollar (सिर्फ़ खेल के)','box',0,box);
+ },g));
 }
 // online रहना और invite देखना
 let beat=0;
