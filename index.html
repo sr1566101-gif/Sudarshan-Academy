@@ -156,6 +156,15 @@ table.box{border-collapse:collapse;text-align:center;padding:8px}table.box td{pa
 .tmid{flex:1;min-height:0;overflow-y:auto;padding:4px 12px}.tmid h2{font-size:18px;margin:6px 0;min-height:3em}.tmid .box{margin:7px 0;padding:10px 12px}
 .tfoot{display:grid;grid-template-columns:1fr 1.3fr;gap:10px;padding:8px 0 calc(16px + env(safe-area-inset-bottom,0px));}.tfoot .box{margin:0!important;text-align:center;padding:12px!important}
 .tpop{position:fixed;inset:0;display:grid;place-items:center;background:#000b;padding:24px}.tpop>.box{text-align:center}
+#gbtn{position:fixed;right:12px;bottom:calc(96px + env(safe-area-inset-bottom,0px));z-index:6;width:58px;height:58px;border-radius:50%;border:3px solid #b9aefc;background:#d9d2ff;font-size:28px;box-shadow:0 0 18px #7c6cf0;animation:float 2.4s ease-in-out infinite}
+#guru{position:fixed;inset:0;z-index:9;display:flex;flex-direction:column;background:var(--bg);max-width:480px;margin:auto;padding:calc(10px + env(safe-area-inset-top,0px)) 12px calc(10px + env(safe-area-inset-bottom,0px))}
+.glog{flex:1;min-height:0;overflow-y:auto}.gm{white-space:pre-wrap;background:var(--card);border-radius:16px;padding:10px 14px;margin:8px 36px 8px 0}.gm.me{background:#5848e0;color:#fff;margin:8px 0 8px 36px}
+.gchips,.gbar{display:flex;gap:6px;overflow-x:auto;padding:4px 0}.gchips .chip{flex:none}.gbar input{flex:1;min-width:0}
+#gbtn{width:66px;height:66px;padding:0;overflow:hidden}
+.gf{display:inline-block;flex:none;border-radius:50%;box-shadow:0 0 0 2px #b9aefc,0 4px 10px #0007;animation:float 3s ease-in-out infinite}
+.gtop{padding-bottom:8px;border-bottom:1px solid var(--line)}
+.grow{display:flex;gap:8px;align-items:flex-start;margin:10px 0}.grow .gf{animation:none;margin-top:2px}.grow .gm{margin:0 28px 0 0;border-top-left-radius:4px}
+.grow.me{justify-content:flex-end}.grow.me .gm{margin:0 0 0 40px;border-radius:16px 16px 4px 16px}
 </style>
 </head>
 <body>
@@ -812,6 +821,62 @@ function submitTest(){
  el('h2','सवालों की जाँच');
  T.qs.forEach((q,i)=>{const a=T.ans[i]===undefined?null:T.o[i][T.ans[i]],c=el('div','','box');el('b',(i+1)+'. '+q[0],'',0,c);if(a!==q[1])el('small',a===null?'आपने छोड़ा':'❌ आपका जवाब: '+a,'',0,c);el('small','✅ सही जवाब: '+q[1],'',0,c)});
 }
+// SA Guru: ऐप के सवालों में से जवाब ढूँढता है (असली AI नहीं)
+const FAQ=[[['किसने बनाया','who made','who created'],'मुझे Sudarshan टीम ने बनाया है।'],
+[['html'],'HTML वेब पेज का ढाँचा बनाती है, जैसे शीर्षक, बटन और लिखावट।'],
+[['css'],'CSS वेब पेज की सजावट करती है, जैसे रंग, आकार और animation।'],
+[['javascript'],'JavaScript पेज से काम करवाती है, जैसे बटन दबने पर जवाब दिखाना।'],
+[['python'],'Python आसान programming भाषा है। उदाहरण: print("Namaste")'],
+[['hi','hello','namaste','नमस्ते'],'नमस्ते! पढ़ाई या coding का सवाल पूछिए।']];
+const STOP=['क्या','कौन','कहाँ','कब','किस','किसने','कैसे','है','हैं','था','थे','थी','की','का','के','को','में','से','और','बताओ','बताइए','what','who','is','the'];
+const words=t=>t.toLowerCase().replace(/[?।,.!‘’'"()]/g,' ').split(/\s+/).filter(w=>w.length>1&&!STOP.includes(w));
+let bank;
+async function loadBank(){
+ if(bank)return bank;
+ const files=await Promise.all(Object.keys(S).flatMap(k=>[1,2,3].map(n=>chapterQs(k,n))));
+ return bank=[...files.flat(),...ALL];
+}
+async function answer(t){
+ const low=t.toLowerCase().trim();
+ const f=FAQ.find(([keys])=>keys.some(k=>k.length<6&&/^[a-z]+$/.test(k)?words(low).includes(k):low.includes(k)));
+ if(f)return f[1];
+ const w=words(t);
+ if(w.length){
+  const hits=(await loadBank()).map(q=>{const text=(q[0]+' '+q[1]).toLowerCase();return [w.filter(x=>text.includes(x)).length,q]}).filter(h=>h[0]>=Math.ceil(w.length/2)).sort((a,b)=>b[0]-a[0]);
+  const seen=[...new Map(hits.map(h=>[h[1][0],h[1]])).values()].slice(0,3);
+  if(seen.length)return 'मुझे ये मिला:\n\n'+seen.map(q=>'• '+q[0]+'\n  👉 '+q[1]).join('\n\n');
+ }
+ return 'इसका जवाब अभी मेरे पास नहीं है। कोई एक मुख्य शब्द लिखकर पूछिए, जैसे "हड़प्पा", या अपने शिक्षक से पूछिए।';
+}
+const GURU=`<svg viewBox="0 0 100 100" class="ava" role="img" aria-label="SA Guru">
+<defs><linearGradient id="gbg" x2="0" y2="1"><stop stop-color="#efeaff"/><stop offset="1" stop-color="#a996f5"/></linearGradient><linearGradient id="gsk" x2="0" y2="1"><stop stop-color="#f6c9a2"/><stop offset="1" stop-color="#dd9f73"/></linearGradient></defs>
+<circle cx="50" cy="50" r="50" fill="url(#gbg)"/>
+<path d="M14 100Q18 72 40 69L50 76L60 69Q82 72 86 100Z" fill="#26336b"/><path d="M40 69L50 92L60 69L50 76Z" fill="#fff"/><path d="M47 78h6l3 18-6 4-6-4Z" fill="#f5b81f"/>
+<path d="M43 58h14v13l-7 6-7-6Z" fill="#d99b70"/>
+<circle cx="28" cy="46" r="5" fill="#e8ad82"/><circle cx="72" cy="46" r="5" fill="#e8ad82"/>
+<path d="M29 40Q30 18 50 18Q70 18 71 40Q71 62 50 68Q29 62 29 40Z" fill="url(#gsk)"/>
+<path d="M27 42Q20 14 46 12Q52 6 66 12Q80 18 73 44Q70 30 64 26Q52 34 33 30Q29 34 27 42Z" fill="#221712"/>
+<path d="M44 14Q58 10 70 20Q58 17 48 22Z" fill="#4a342a"/>
+<g stroke="#221712" stroke-width="2.4" fill="none" stroke-linecap="round"><path d="M35 37q6-4 11-1M54 36q6-3 11 1"/></g>
+<g class="eye"><ellipse cx="41" cy="45" rx="2.6" ry="3" fill="#2a1b14"/><ellipse cx="59" cy="45" rx="2.6" ry="3" fill="#2a1b14"/></g>
+<g fill="#ffffff22" stroke="#1d2233" stroke-width="1.8"><rect x="33" y="39" width="15" height="12" rx="5"/><rect x="52" y="39" width="15" height="12" rx="5"/><path d="M48 43q2-2 4 0M33 43l-5-1M67 43l5-1" fill="none"/></g>
+<path d="M50 46l-2 8h4" fill="none" stroke="#b97a55" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M42 57Q50 65 58 57Q50 60 42 57Z" fill="#fff" stroke="#8c3b32" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
+const gface=(size,to)=>{const e=el('span','','gf',0,to);e.style.width=e.style.height=size+'px';e.innerHTML=GURU;return e};
+function guru(){
+ $('guru')?.remove?.();
+ const o=el('div','','',0,document.body);o.id='guru';
+ const top=el('div','','f gtop',0,o);gface(48,top);const tt=el('div','','sp',0,top);el('b','SA Guru','',0,tt);el('small','🟢 पढ़ाई सहायक','',0,tt);el('button','✕','chip',()=>o.remove(),top);
+ const log=el('div','','glog',0,o),chips=el('div','','gchips',0,o),bar=el('div','','gbar',0,o);
+ const i=el('input','','',0,bar);i.placeholder='सवाल लिखें...';let busy=false;
+ const add=(t,c)=>{const row=el('div','','grow '+c,0,log);if(!c)gface(34,row);const e=el('div','','gm '+c,0,row);e.textContent=t;log.scrollTop=log.scrollHeight;return e};
+ const ask=async t=>{t=t.trim();if(!t||busy)return;busy=true;i.value='';add(t,'me');const e=add('सोच रहा हूँ...','');
+  const a=[...await answer(t)];e.textContent='';let n=0;
+  const timer=setInterval(()=>{e.textContent+=a.slice(n,n+=2).join('');log.scrollTop=log.scrollHeight;if(n>=a.length||!o.isConnected){clearInterval(timer);busy=false}},25)};
+ ['हड़प्पा सभ्यता','मौर्य साम्राज्य','अशोक','HTML क्या है?','तुम्हें किसने बनाया?'].forEach(t=>el('button',t,'chip',()=>ask(t),chips));
+ el('button','➤','chip pri',()=>ask(i.value),bar);i.onkeydown=e=>{if(e.key==='Enter')ask(i.value)};
+ add('Welcome back, '+(d.name||'दोस्त')+'! पढ़ाई या coding का सवाल पूछिए। मैं ऐप में भरे जवाब ढूँढता हूँ।','');
+}
 function home(){
  if(d.test)el('button','📝 अधूरा Test जारी रखें: '+d.test.title,'box pri',showTest);
  const due=d.wrong.filter(x=>Date.now()-(d.wt[x[0]]||0)>=2*864e5);
@@ -841,6 +906,7 @@ tabs.forEach(([i,t],n)=>{const b=el('button',t,n==2?'pow':'',()=>go(n),nav);cons
 $('av').onclick=profile;$('st').onclick=clock;$('th').onclick=()=>{d.light=!d.light;save();head()};
 el('div','','',0,nav).id='ln';
 if(d.code===ADMIN||location.hash==='#admin'){const h=el('button','👑 ADMIN','adm admtop',admin,document.querySelector('header'));document.querySelector('header').insertBefore(h,$('av'))}
+const gb=el('button','','',guru,document.body);gb.id='gbtn';gb.setAttribute('aria-label','SA Guru खोलें');gb.innerHTML=GURU;
 go(0);if(!d.name)profile();
 const vid=new URLSearchParams(location.search).get('verify');if(vid)hub('verify',vid.slice(0,6));
 </script>
