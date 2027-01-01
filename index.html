@@ -147,6 +147,10 @@ table.box{border-collapse:collapse;text-align:center;padding:8px}table.box td{pa
 .scard:active{transform:scale(.96)}.scard b{display:block;font-size:17px;margin-top:10px}.scard .ic{font-size:30px}
 .scard .ch{float:right;border:1px solid var(--c);border-radius:14px;padding:2px 9px;font-size:12px;font-weight:700}
 .scard small{color:var(--ink);opacity:.8}.scard progress{accent-color:var(--c);filter:brightness(1.3)}
+.pal{display:flex;gap:8px;overflow-x:auto;padding:8px 2px;position:relative}
+.pal button{flex:none;width:46px;height:46px;border-radius:12px;border:1px solid var(--line);background:var(--card)}
+.pal .done{background:#14804f;color:#fff}.pal .rv{background:#b45f09;color:#fff}.pal .cur{border:3px solid #ef4444}
+.pick{border:2px solid #7c6cf0;background:#5848e0;color:#fff}.sub{background:#5848e0;color:#fff;font-weight:700}
 </style>
 </head>
 <body>
@@ -224,7 +228,7 @@ async function loadChapter(k,n){
  try{const r=await fetch(file,{cache:'no-cache'});if(r.ok)qs=(await r.text()).split(/\r?\n/).map(l=>l.replace(/^\uFEFF/,'').split('|').map(x=>x.trim())).filter(q=>q.length===5&&q.every(Boolean))}catch(e){}
  if(!info.isConnected)return;
  if(!qs.length&&k==='History'&&n===1)qs=Q1;
- if(qs.length)return quiz(k+' • Chapter '+n,mix(qs));
+ if(qs.length)return startTest(k+' • Chapter '+n,mix(qs).slice(0,100));
  info.textContent='⏳ इस chapter के सवाल जल्द अपलोड होने वाले हैं। कृपया प्रतीक्षा करें।'+(d.code===ADMIN?' (Admin: फ़ाइल '+file+')':'');
  el('button','Chapter list पर जाएँ','box pri',()=>chapters(k));
 }
@@ -759,7 +763,44 @@ function study(){
   el('small',x.n?x.n+' सवाल हल किए':'अभी शुरू करें','',0,c);el('small',x.n?'🎯 Accuracy '+pc+'%':'▶ Start Now','',0,c);
   el('progress','','',0,c).value=pc/100}
 }
+const TEST_MIN=50;
+function startTest(title,qs){
+ d.test={title,qs,o:qs.map(q=>mix(q.slice(1))),ans:{},rev:{},i:0,end:Date.now()+TEST_MIN*60000};last=Date.now();save();showTest();
+}
+function showTest(){
+ const T=d.test;if(!T)return go(0);
+ if(Date.now()>=T.end)return submitTest();
+ m.textContent='';scrollTo(0,0);const i=T.i,q=T.qs[i];
+ const bar=el('div','','f');bar.style.marginTop='12px';const clock=el('span','','chip sp',0,bar);
+ let sure=false;el('button','Submit Test','chip sub',function(){if(sure)return submitTest();sure=true;const left=T.qs.length-Object.keys(T.ans).length;this.textContent=left?left+' बाकी, फिर दबाएँ':'पक्का? फिर दबाएँ'},bar);
+ el('small',T.title);
+ const pal=el('div','','pal');let now;
+ T.qs.forEach((x,n)=>{const b=el('button',String(n+1),(T.rev[n]!==undefined&&T.rev[n]?'rv ':T.ans[n]!==undefined?'done ':'')+(n===i?'cur':''),()=>{T.i=n;save();showTest()},pal);if(n===i)now=b});
+ pal.scrollLeft=Math.max(0,(now.offsetLeft||0)-140);
+ el('p','सवाल '+(i+1)+'/'+T.qs.length+' • Marks +1','chip');el('h2',q[0]);
+ const lab=el('label','','box');const cb=el('input','','',0,lab);cb.type='checkbox';cb.checked=!!T.rev[i];cb.style.cssText='width:auto;margin-right:8px';lab.append('Mark for Review');cb.onchange=()=>{T.rev[i]=cb.checked;save();showTest()};
+ const bs=T.o[i].map((o,n)=>el('button',(n+1)+'  |  '+o,'box'+(T.ans[i]===n?' pick':''),()=>{T.ans[i]=n;tick();bs.forEach((b,j)=>b.className='box'+(j===n?' pick':''))}));
+ const row=el('div','','agrid two');
+ el('button','‹ Previous','box',()=>{T.i=Math.max(0,i-1);save();showTest()},row);
+ el('button','Save & Next ›','box pri',()=>{T.i=Math.min(T.qs.length-1,i+1);save();showTest()},row);
+ const draw=()=>{const sec=Math.max(0,Math.ceil((T.end-Date.now())/1000));clock.textContent='🕒 '+String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0');return sec};
+ draw();const t=setInterval(()=>{if(!clock.isConnected||d.test!==T)return clearInterval(t);if(!draw()){clearInterval(t);submitTest()}},1000);
+}
+function submitTest(){
+ const T=d.test;if(!T)return;d.test=null;
+ let ok=0,bad=0;const sub=T.title.split(' • ')[0];
+ T.qs.forEach((q,i)=>{if(T.ans[i]===undefined)return;const right=T.o[i][T.ans[i]]===q[1];stat(right,sub);d.wrong=d.wrong.filter(x=>x[0]!==q[0]);if(right)ok++;else{bad++;d.wrong.push(q);d.wt[q[0]]=Date.now()}});
+ d.xp+=ok*10;d.co+=ok;save();head();sync();
+ const used=Math.min(TEST_MIN*60000,Date.now()-(T.end-TEST_MIN*60000));
+ m.textContent='';scrollTo(0,0);el('h2','📊 Test का नतीजा');el('p',ok+' / '+T.qs.length,'big');
+ stats([['✅ सही',ok],['❌ गलत',bad],['➖ छोड़े',T.qs.length-ok-bad],['🎯 Accuracy',(ok+bad?Math.round(100*ok/(ok+bad)):0)+'%'],['⚡ मिले XP','+'+ok*10],['⏱️ समय',Math.floor(used/60000)+'m '+Math.floor(used/1000)%60+'s']]);
+ const rk=el('p','🇮🇳 India rank: —','box');players().then(all=>{if(all&&rk.isConnected)rk.textContent='🇮🇳 India rank: #'+rankIn(Object.values(all))});
+ el('button','होम पर जाएँ','box pri',()=>go(0));
+ el('h2','सवालों की जाँच');
+ T.qs.forEach((q,i)=>{const a=T.ans[i]===undefined?null:T.o[i][T.ans[i]],c=el('div','','box');el('b',(i+1)+'. '+q[0],'',0,c);if(a!==q[1])el('small',a===null?'आपने छोड़ा':'❌ आपका जवाब: '+a,'',0,c);el('small','✅ सही जवाब: '+q[1],'',0,c)});
+}
 function home(){
+ if(d.test)el('button','📝 अधूरा Test जारी रखें: '+d.test.title,'box pri',showTest);
  const due=d.wrong.filter(x=>Date.now()-(d.wt[x[0]]||0)>=2*864e5);
  if(due.length)el('button','🔁 2 दिन पुराने गलत सवाल: '+due.length+' फिर से करें','box pri',()=>quiz('दोबारा अभ्यास',due));
  el('div','🌟 आज पढ़ेंगे, कल चमकेंगे! 🌟','box hero');
