@@ -153,8 +153,8 @@ table.box{border-collapse:collapse;text-align:center;padding:8px}table.box td{pa
 .pick{border:2px solid #7c6cf0;background:#5848e0;color:#fff}.sub{background:#5848e0;color:#fff;font-weight:700}
 #test{position:fixed;inset:0;z-index:8;display:flex;flex-direction:column;background:var(--bg);max-width:480px;margin:auto;padding-top:env(safe-area-inset-top,0px)}
 .thead{flex:none;padding:10px 12px 0;border-bottom:1px solid var(--line)}
-.tmid{flex:1;min-height:0;overflow-y:auto;padding:4px 12px}.tmid h2{font-size:19px;margin:8px 0}.tmid .box{margin:8px 0;padding:12px}
-.tfoot{flex:none;display:grid;grid-template-columns:1fr 1.3fr;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line)}.tfoot .box{margin:0;text-align:center}
+.tmid{flex:1;min-height:0;overflow-y:auto;padding:4px 12px}.tmid h2{font-size:18px;margin:6px 0;min-height:3em}.tmid .box{margin:7px 0;padding:10px 12px}
+.tfoot{display:grid;grid-template-columns:1fr 1.3fr;gap:10px;padding:8px 0 calc(16px + env(safe-area-inset-bottom,0px));}.tfoot .box{margin:0!important;text-align:center;padding:12px!important}
 .tpop{position:fixed;inset:0;display:grid;place-items:center;background:#000b;padding:24px}.tpop>.box{text-align:center}
 </style>
 </head>
@@ -778,7 +778,7 @@ function showTest(){
  if(Date.now()>=T.end)return submitTest();
  const i=T.i,q=T.qs[i];
  const o=el('div','','',0,document.body);o.id='test';
- const head_=el('div','','thead',0,o),mid=el('div','','tmid',0,o),foot=el('div','','tfoot',0,o);
+ const head_=el('div','','thead',0,o),mid=el('div','','tmid',0,o);
  const bar=el('div','','f',0,head_);el('button','✕','chip',()=>{closeTest();go(0)},bar);const clock=el('span','','chip sp',0,bar);
  el('button','Submit Test','chip sub',()=>{
   const done=Object.keys(T.ans).length,ov=el('div','','tpop',0,o),c=el('div','','box',0,ov);
@@ -790,8 +790,9 @@ function showTest(){
  T.qs.forEach((x,n)=>{const b=el('button',String(n+1),(T.rev[n]?'rv ':T.ans[n]!==undefined?'done ':'')+(n===i?'cur':''),()=>{T.i=n;save();showTest()},pal);if(n===i)now=b});
  pal.scrollLeft=Math.max(0,(now.offsetLeft||0)-140);
  el('p','सवाल '+(i+1)+'/'+T.qs.length+' • Marks +1','chip',0,mid);el('h2',q[0],'',0,mid);
- const bs=T.o[i].map((x,n)=>el('button',(n+1)+'  |  '+x,'box'+(T.ans[i]===n?' pick':''),()=>{T.ans[i]=n;tick();bs.forEach((b,j)=>b.className='box'+(j===n?' pick':''))},mid));
  const lab=el('label','','',0,mid);const cb=el('input','','',0,lab);cb.type='checkbox';cb.checked=!!T.rev[i];cb.style.cssText='width:auto;margin-right:8px';lab.append('Mark for Review');cb.onchange=()=>{T.rev[i]=cb.checked;save();showTest()};
+ const bs=T.o[i].map((x,n)=>el('button',(n+1)+'  |  '+x,'box'+(T.ans[i]===n?' pick':''),()=>{T.ans[i]=n;tick();bs.forEach((b,j)=>b.className='box'+(j===n?' pick':''))},mid));
+ const foot=el('div','','tfoot',0,mid);
  el('button','‹ Previous','box',()=>{T.i=Math.max(0,i-1);save();showTest()},foot);
  el('button',i===T.qs.length-1?'आख़िरी सवाल':'Save & Next ›','box pri',()=>{T.i=Math.min(T.qs.length-1,i+1);save();showTest()},foot);
  const draw=()=>{const sec=Math.max(0,Math.ceil((T.end-Date.now())/1000));clock.textContent='🕒 '+String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0');return sec};
