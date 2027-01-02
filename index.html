@@ -165,6 +165,24 @@ table.box{border-collapse:collapse;text-align:center;padding:8px}table.box td{pa
 .gtop{padding-bottom:8px;border-bottom:1px solid var(--line)}
 .grow{display:flex;gap:8px;align-items:flex-start;margin:10px 0}.grow .gf{animation:none;margin-top:2px}.grow .gm{margin:0 28px 0 0;border-top-left-radius:4px}
 .grow.me{justify-content:flex-end}.grow.me .gm{margin:0 0 0 40px;border-radius:16px 16px 4px 16px}
+header{gap:8px!important}header .logo{width:52px;height:52px}header b.t{font-size:17px;white-space:nowrap}header small{white-space:nowrap;font-size:12px}
+.admtop{font-size:8px!important;letter-spacing:0!important;padding:3px 4px!important;margin:0}header .av{width:44px;height:44px}
+.ny{margin:12px 0;padding:14px;border-radius:18px;text-align:center;color:#fff;background:linear-gradient(120deg,#7b1fa2,#c2185b,#e65100,#7b1fa2);background-size:250% 100%;animation:shine 6s linear infinite;border:2px solid #ffd766}
+.ny b{font-size:18px}.ny p{margin:6px 0;font-size:14px}.ny small{color:#fff}
+.stu{font-weight:700}
+.flip .side:not(.back){background:linear-gradient(135deg,#fff3c4,#f0cf6d 55%,#d3a23a);color:#3a2400;border:4px double #a87a14}
+.flip .side:not(.back) small{color:#5a3d05}.spin{height:230px!important}.side .face{box-shadow:0 0 0 3px #a87a14}
+.goal{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;border-color:#a88a22;color:var(--ink)}
+.cd{border:1px solid #2e6f93;border-radius:16px;padding:5px 10px;color:#38bdf8;font:700 13px ui-monospace,monospace}
+.go{background:linear-gradient(90deg,#4f46e5,#7c3aed);color:#fff;font-weight:700;text-align:center}
+.cap{font-size:15px;letter-spacing:1px;margin:14px 0 8px}
+.tile{position:relative;overflow:hidden;display:flex;align-items:center;gap:8px;min-height:72px;padding:10px;border-radius:18px;border:1px solid #ffffff44;color:#fff;text-align:left;background:linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 60%,#000));box-shadow:0 6px 14px #0005}
+.tile .ic{font-size:24px;background:#ffffff26;border-radius:12px;padding:6px;line-height:1}.tile b{font-size:15px;position:relative;z-index:1}
+.deco{position:absolute;right:-6px;bottom:-10px;font-size:48px;font-style:normal;opacity:.22}.tile:active,.wide:active{transform:scale(.96)}
+.wide{display:flex;align-items:center;gap:12px;width:100%;text-align:left;margin:12px 0 0;padding:14px;border-radius:18px;border:1px solid #ffffff33;color:#fff}
+.wide .ic{font-size:28px}.wide small{color:#fff;opacity:.8}.pill{border-radius:20px;padding:6px 10px;font-size:13px;font-weight:700;background:#ffffff26;white-space:nowrap}
+.wide.red{background:linear-gradient(110deg,#3b1330,#5c1630)}.wide.red .pill{background:#e11d48}.wide.blue{background:linear-gradient(110deg,#3730a3,#0b74c4)}
+.spin{transition:transform 1.4s ease-in-out!important}.rot{position:absolute;right:10px;bottom:10px;width:40px;height:40px;border-radius:50%;border:2px solid #f5b81f;background:#00000055;color:#fff;font-size:20px;padding:0}
 </style>
 </head>
 <body>
@@ -733,9 +751,11 @@ function smartCard(){
  const k=el('div','','side back',0,c);const l=el('img','','',0,k);l.src='icon-192.png';l.alt='';el('h2','SudarshanBoard Smart ID','',0,k);
  const r=el('div','','',0,k);[['🔍 Verify',()=>hub('verify')],['⚔️ 1v1',battle],['🎯 Mission',()=>hub('mission')]].forEach(([t,fn])=>el('button',t,'chip',e=>{e.stopPropagation();fn()},r));
  el('button','Open Smart ID Hub →','chip open',e=>{e.stopPropagation();hub('card')},k);
- // card को दबाने पर पलटता है
- let turn=0,timer=setInterval(()=>{if(!w.isConnected)return clearInterval(timer);c.style.transform='rotateY('+(turn+=180)+'deg)'},4000);
- w.onclick=()=>c.style.transform='rotateY('+(turn+=180)+'deg)';
+ // हर 6 सेकंड में एक बार 360°; ↻ से भी; card दबाने पर पीछे की तरफ़
+ let turn=0;const spin=deg=>c.style.transform='rotateY('+(turn+=deg)+'deg)';
+ const timer=setInterval(()=>{if(!w.isConnected)return clearInterval(timer);spin(360)},6000);
+ [f,k].forEach(side=>{const r=el('button','↻','rot',e=>{e.stopPropagation();spin(360)},side);r.setAttribute('aria-label','360 डिग्री घुमाएँ')});
+ w.onclick=()=>spin(180);
 }
 function cardPNG(){
  const c=document.createElement('canvas');c.width=900;c.height=520;const x=c.getContext('2d');
@@ -822,18 +842,24 @@ function submitTest(){
  T.qs.forEach((q,i)=>{const a=T.ans[i]===undefined?null:T.o[i][T.ans[i]],c=el('div','','box');el('b',(i+1)+'. '+q[0],'',0,c);if(a!==q[1])el('small',a===null?'आपने छोड़ा':'❌ आपका जवाब: '+a,'',0,c);el('small','✅ सही जवाब: '+q[1],'',0,c)});
 }
 function home(){
- if(d.test)el('button','📝 अधूरा Test जारी रखें: '+d.test.title,'box pri',showTest);
- const due=d.wrong.filter(x=>Date.now()-(d.wt[x[0]]||0)>=2*864e5);
- if(due.length)el('button','🔁 2 दिन पुराने गलत सवाल: '+due.length+' फिर से करें','box pri',()=>quiz('दोबारा अभ्यास',due));
- el('div','🌟 आज पढ़ेंगे, कल चमकेंगे! 🌟','box hero');
- el('button','Student: '+(d.name||'अपना नाम लिखें')+' ✏️','box',profile);
- const h=d.half;if(h&&h.i<h.qs.length)el('button','▶️ अधूरी क्विज़ जारी रखें: '+h.title+' • सवाल '+(h.i+1)+'/'+h.qs.length,'box pri',()=>quiz(h.title,h.qs,h.i,h.score));
+ const now=new Date();
+ if(now<new Date(2027,0,16)){const y=el('div','','ny');el('b','🎉 नया साल 2027 मुबारक हो! 🎉','',0,y);
+  el('p','प्यारे बच्चों, इस साल रोज़ थोड़ा पढ़ो और ख़ुद पर भरोसा रखो। गलती से डरो मत, उससे सीखो। तुम्हारी मेहनत ज़रूर रंग लाएगी। 🌟','',0,y);el('small','— Sudarshan Academy परिवार','',0,y)}
+ el('button','Student: '+(d.name||'अपना नाम लिखें')+' (12th Arts)','box stu',profile);
  smartCard();
- const left=d.exam?Math.ceil((new Date(d.exam+'T00:00')-Date.now())/864e5):-1;
- el('button',left>=0?'⏳ परीक्षा में '+left+' दिन बाकी • 🎯 लक्ष्य 90%':'🎯 लक्ष्य 90% • परीक्षा की तारीख़ डालें','box',profile);
- el('b','अपना Subject चुनें');const g=el('div','','g');g.style.marginTop='8px';
- for(const k in S)el('button',S[k][0]+' '+k,'s',()=>chapters(k),g).style.background=S[k][1];
- el('button','📓 गलत सवाल: '+d.wrong.length+' हल करें','box',()=>d.wrong.length&&quiz('गलत सवाल',[...d.wrong]));
+ const goal=el('button','','box goal',profile);el('b','🎯 लक्ष्य: 450/500 (90%)','',0,goal);const cd=el('span','','cd',0,goal);
+ const end=d.exam?new Date(d.exam+'T09:00').getTime():0;
+ const draw=()=>{let t=Math.floor((end-Date.now())/1000);if(!(t>0))return cd.textContent='⏳ परीक्षा की तारीख़ डालें';const D=Math.floor(t/86400),H=Math.floor(t/3600)%24,M=Math.floor(t/60)%60;cd.textContent='⏳ '+D+'d : '+H+'h : '+M+'m : '+t%60+'s'};
+ draw();const timer=setInterval(()=>{if(!cd.isConnected)return clearInterval(timer);draw()},1000);
+ const h=d.half;
+ if(d.test)el('button','📝 अधूरा Test: '+d.test.title+'  ›','box go',showTest);
+ else if(h&&h.i<h.qs.length)el('button','▶️ जारी रखें: '+h.title+' • '+(h.i+1)+'/'+h.qs.length,'box go',()=>quiz(h.title,h.qs,h.i,h.score));
+ el('h3','अपना Subject चुनें','cap');const g=el('div','','g');
+ for(const k in S){const c=el('button','','tile',()=>chapters(k),g);c.style.setProperty('--c',S[k][1]);el('span',S[k][0],'ic',0,c);el('b',k,'',0,c);el('i',S[k][0],'deco',0,c)}
+ const wide=(icon,title,sub,badge,cls,fn)=>{const c=el('button','','wide '+cls,fn);el('span',icon,'ic',0,c);const t=el('div','','sp',0,c);el('b',title,'',0,t);el('small',sub,'',0,t);el('span',badge,'pill',0,c)};
+ const due=d.wrong.filter(x=>Date.now()-(d.wt[x[0]]||0)>=2*864e5);
+ wide('📓','गलत सवाल कॉपी',due.length+' सवाल 2 दिन से पुराने',d.wrong.length+' हल करें','red',()=>d.wrong.length&&quiz('गलत सवाल',mix(d.wrong)));
+ wide('📄','Model Paper & Notes','PDF डाउनलोड करें','खोलें →','blue',()=>go(3));
 }
 const tabs=[['🏠','Home'],['📚','Study'],['⚡','Power'],['⬇️','Downloads'],['🏆','XP Rank']];
 function go(t){
