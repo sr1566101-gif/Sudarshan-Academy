@@ -195,6 +195,7 @@ header{gap:8px!important}header .logo{width:52px;height:52px}header b.t{font-siz
 .hubbtn{margin:14px 48px 0 0;border:0;border-radius:14px;padding:11px;font-weight:800;color:#ffe9a3;background:linear-gradient(90deg,#3a2500,#7a5200)}
 .gold .rot{z-index:2;background:#fff6;color:#3a2400;border-color:#a87a14;bottom:12px;right:12px}
 @media(prefers-reduced-motion:reduce){.gold .side::after{animation:none}}
+.gold .spin{transform-style:flat!important;filter:none!important}.gold .side,.gold .side.back{transform:none!important;backface-visibility:visible!important;-webkit-backface-visibility:visible!important}
 </style>
 </head>
 <body>
@@ -766,9 +767,14 @@ function smartCard(){
  const st=el('div','','f chips',0,k);['⚡ '+d.xp+' XP','🔥 '+streak()+' Days','🎯 '+acc()+'% Acc'].forEach(t=>el('span',t,'vchip sp',0,st));
  el('button','🪪 Open Smart ID Hub →','hubbtn',e=>{e.stopPropagation();hub('card')},k);
  // पलटकर दूसरी तरफ़ रुकता है: हर 6 सेकंड, ↻ या tap से
- let turn=0,busy=false,wait;
+ let front=true,busy=false,wait;
+ k.style.display='none';
  const auto=()=>{clearTimeout(wait);wait=setTimeout(()=>{if(w.isConnected)flip()},6000)};
- const flip=()=>{if(busy)return;busy=true;turn+=180;c.style.transform='rotateY('+turn+'deg)';w.classList.add('moving');setTimeout(()=>{busy=false;w.classList.remove('moving');auto()},1100)};
+ // आधा घूमकर (किनारे पर) तरफ़ बदलता है, इसलिए लिखावट कभी उल्टी नहीं दिखती
+ const turnTo=(deg,anim)=>{c.style.setProperty('transition',anim?'transform .45s ease-in-out':'none','important');c.style.transform='rotateY('+deg+'deg)'};
+ const flip=()=>{if(busy)return;busy=true;turnTo(90,true);
+  setTimeout(()=>{front=!front;f.style.display=front?'':'none';k.style.display=front?'none':'';turnTo(-90,false);void c.offsetWidth;turnTo(0,true);
+   setTimeout(()=>{busy=false;auto()},480)},460)};
  [f,k].forEach(side=>{const r=el('button','↻','rot',e=>{e.stopPropagation();flip()},side);r.setAttribute('aria-label','card पलटें')});
  w.onclick=flip;auto();
 }
