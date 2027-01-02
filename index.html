@@ -183,6 +183,18 @@ header{gap:8px!important}header .logo{width:52px;height:52px}header b.t{font-siz
 .wide .ic{font-size:28px}.wide small{color:#fff;opacity:.8}.pill{border-radius:20px;padding:6px 10px;font-size:13px;font-weight:700;background:#ffffff26;white-space:nowrap}
 .wide.red{background:linear-gradient(110deg,#3b1330,#5c1630)}.wide.red .pill{background:#e11d48}.wide.blue{background:linear-gradient(110deg,#3730a3,#0b74c4)}
 .spin{transition:transform 1.4s ease-in-out!important}.rot{position:absolute;right:10px;bottom:10px;width:40px;height:40px;border-radius:50%;border:2px solid #f5b81f;background:#00000055;color:#fff;font-size:20px;padding:0}
+.gold .spin{height:225px!important;transition:transform 1.1s cubic-bezier(.3,1.4,.5,1)!important}
+.gold.moving .spin{filter:brightness(1.12)}
+.gold .side,.gold .side.back{align-items:stretch;justify-content:flex-start;padding:14px;overflow:hidden;color:#3a2400;background:linear-gradient(135deg,#fff3c4,#f0cf6d 55%,#d3a23a);border:4px double #a87a14;box-shadow:0 10px 26px #f5b81f55}
+.gold .side::after{content:'';position:absolute;top:0;bottom:0;width:35%;left:-45%;background:linear-gradient(100deg,transparent,#fff9,transparent);animation:glint 3.5s ease-in-out infinite;pointer-events:none}
+@keyframes glint{40%,100%{left:130%}}
+.gold .side small{color:#5a3d05;font-size:12px}.gold .side h2{margin:10px 0 6px;font-size:23px;color:#3a2400}.ct{display:block;font-size:17px}
+.gold .side img.clogo{width:52px;height:52px;box-shadow:0 0 0 2px #a87a14}
+.vchip{align-self:flex-start;margin-top:8px;border:1px solid #a87a14;border-radius:16px;padding:3px 10px;font-size:12px;font-weight:700;background:#fff6}
+.chips .vchip{text-align:center}
+.hubbtn{margin:14px 48px 0 0;border:0;border-radius:14px;padding:11px;font-weight:800;color:#ffe9a3;background:linear-gradient(90deg,#3a2500,#7a5200)}
+.gold .rot{z-index:2;background:#fff6;color:#3a2400;border-color:#a87a14;bottom:12px;right:12px}
+@media(prefers-reduced-motion:reduce){.gold .side::after{animation:none}}
 </style>
 </head>
 <body>
@@ -745,17 +757,20 @@ setInterval(async()=>{
 const acc=()=>d.solved?Math.round(100*(d.right||0)/d.solved):0;
 // एक ही card: आगे नाम, पीछे Verify • 1v1 • Mission
 function smartCard(){
- const w=el('div','','flip'),c=el('div','','spin',0,w);
- const f=el('div','','side',0,c);face(d.dp,76,f);const nm=el('h2',d.name||'आपका नाम','',0,f);get('awards').then(a=>tags(nm,a,d.code));
- el('b','UID: '+d.code,'',0,f);el('small','Class 12 Arts • '+(d.dist||''),'',0,f);el('small','⚡ '+d.xp+' XP • 🔥 '+streak()+' दिन • 🎯 '+acc()+'%','',0,f);
- const k=el('div','','side back',0,c);const l=el('img','','',0,k);l.src='icon-192.png';l.alt='';el('h2','SudarshanBoard Smart ID','',0,k);
- const r=el('div','','',0,k);[['🔍 Verify',()=>hub('verify')],['⚔️ 1v1',battle],['🎯 Mission',()=>hub('mission')]].forEach(([t,fn])=>el('button',t,'chip',e=>{e.stopPropagation();fn()},r));
- el('button','Open Smart ID Hub →','chip open',e=>{e.stopPropagation();hub('card')},k);
- // हर 6 सेकंड में एक बार 360°; ↻ से भी; card दबाने पर पीछे की तरफ़
- let turn=0;const spin=deg=>c.style.transform='rotateY('+(turn+=deg)+'deg)';
- const timer=setInterval(()=>{if(!w.isConnected)return clearInterval(timer);spin(360)},6000);
- [f,k].forEach(side=>{const r=el('button','↻','rot',e=>{e.stopPropagation();spin(360)},side);r.setAttribute('aria-label','360 डिग्री घुमाएँ')});
- w.onclick=()=>spin(180);
+ const w=el('div','','flip gold'),c=el('div','','spin',0,w);
+ const head2=(box,title,sub)=>{const r=el('div','','f',0,box);const l=el('img','','clogo',0,r);l.src='icon-192.png';l.alt='';const t=el('div','','sp',0,r);el('b',title,'ct',0,t);el('small',sub,'',0,t)};
+ const f=el('div','','side',0,c);head2(f,'Sudarshan Pass 2027','2027 BIHAR BOARD TARGET • 450/500 (90%)');
+ el('span','✔ Verified Champion','vchip',0,f);const nm=el('h2',(d.name||'आपका नाम').toUpperCase(),'',0,f);get('awards').then(x=>tags(nm,x,d.code));
+ el('small','12th Arts • UID '+d.code+(d.dist?' • '+d.dist:''),'',0,f);
+ const k=el('div','','side back',0,c);head2(k,'Sudarshan Smart ID','VERIFY • 1v1 • MISSION • TARGET');
+ const st=el('div','','f chips',0,k);['⚡ '+d.xp+' XP','🔥 '+streak()+' Days','🎯 '+acc()+'% Acc'].forEach(t=>el('span',t,'vchip sp',0,st));
+ el('button','🪪 Open Smart ID Hub →','hubbtn',e=>{e.stopPropagation();hub('card')},k);
+ // पलटकर दूसरी तरफ़ रुकता है: हर 6 सेकंड, ↻ या tap से
+ let turn=0,busy=false,wait;
+ const auto=()=>{clearTimeout(wait);wait=setTimeout(()=>{if(w.isConnected)flip()},6000)};
+ const flip=()=>{if(busy)return;busy=true;turn+=180;c.style.transform='rotateY('+turn+'deg)';w.classList.add('moving');setTimeout(()=>{busy=false;w.classList.remove('moving');auto()},1100)};
+ [f,k].forEach(side=>{const r=el('button','↻','rot',e=>{e.stopPropagation();flip()},side);r.setAttribute('aria-label','card पलटें')});
+ w.onclick=flip;auto();
 }
 function cardPNG(){
  const c=document.createElement('canvas');c.width=900;c.height=520;const x=c.getContext('2d');
