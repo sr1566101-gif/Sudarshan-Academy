@@ -196,6 +196,7 @@ header{gap:8px!important}header .logo{width:52px;height:52px}header b.t{font-siz
 .gold .rot{z-index:2;background:#fff6;color:#3a2400;border-color:#a87a14;bottom:12px;right:12px}
 @media(prefers-reduced-motion:reduce){.gold .side::after{animation:none}}
 .gold .spin{transform-style:flat!important;filter:none!important}.gold .side,.gold .side.back{transform:none!important;backface-visibility:visible!important;-webkit-backface-visibility:visible!important}
+.upd{position:fixed;inset:0;z-index:25;display:grid;place-items:center;background:#000b;padding:24px}.upd>.box{max-width:360px;text-align:center;border:2px solid #f5b81f}
 </style>
 </head>
 <body>
@@ -882,6 +883,21 @@ function home(){
  wide('📓','गलत सवाल कॉपी',due.length+' सवाल 2 दिन से पुराने',d.wrong.length+' हल करें','red',()=>d.wrong.length&&quiz('गलत सवाल',mix(d.wrong)));
  wide('📄','Model Paper & Notes','PDF डाउनलोड करें','खोलें →','blue',()=>go(3));
 }
+// update सूचना: index.html बदले तभी, एक बार
+async function checkUpdate(){
+ if(d.test)return; // test के बीच में न रोके
+ try{const r=await fetch('index.html',{cache:'no-store'});if(!r.ok)return;const t=await r.text();
+  let h=5381;for(let i=0;i<t.length;i++)h=(h*33^t.charCodeAt(i))>>>0;
+  if(!d.sig){d.sig=h;return save()}
+  if(d.sig===h||document.querySelector('.upd'))return;
+  let note='';try{const n=await fetch('whatsnew.txt',{cache:'no-store'});if(n.ok)note=(await n.text()).trim().slice(0,200)}catch(e){}
+  const o=el('div','','upd',0,document.body),c=el('div','','box',0,o);
+  el('h2','🚀 नया Update आया है!','',0,c);el('p',note||'ऐप में नए features जोड़े गए हैं और सुधार किए गए हैं।','',0,c);
+  el('button','✨ Update करें','box hero',()=>{d.sig=h;save();location.reload()},c);
+ }catch(e){}
+}
+checkUpdate();setInterval(checkUpdate,300000);
+document.addEventListener?.('visibilitychange',()=>{if(document.visibilityState==='visible')checkUpdate()});
 const tabs=[['🏠','Home'],['📚','Study'],['⚡','Power'],['⬇️','Downloads'],['🏆','XP Rank']];
 function go(t){
  if(t==2)return reels();
